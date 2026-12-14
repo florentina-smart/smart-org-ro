@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FinantareCard from '../components/FinantareCard.astro';
+import { url } from '../lib/site';
+
+const active = (await getCollection('finantari', (f) => f.data.status !== 'inchis'))
+  .sort((a, b) => (a.data.termenLimita?.getTime() ?? Infinity) - (b.data.termenLimita?.getTime() ?? Infinity))
+  .slice(0, 3);
+const servicii = (await getCollection('servicii')).sort((a, b) => a.data.ordine - b.data.ordine);
+const inDerulare = await getCollection('proiecte', (p) => p.data.stare === 'in-derulare');
+---
+<Base titlu="Acasă">
+  <section class="relative overflow-hidden bg-brand-900 text-white">
+    <div class="absolute -right-32 -top-32 size-[28rem] rounded-full bg-brand-500/30 blur-3xl"></div>
+    <div class="container-site relative grid gap-10 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+      <div>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-accent">Galați · București</p>
+        <h1 class="text-4xl font-extrabold leading-[1.05] sm:text-6xl">Transformăm ideile în proiecte finanțate.</h1>
+        <p class="mt-6 max-w-xl text-lg text-brand-100">Consultanță pentru fonduri europene și naționale, mentorat și consiliere juridică, de la idee până la ultima raportare.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={url('/programare')} class="btn-accent px-6 py-3 text-base">Programează consultanță</a>
+          <a href={url('/finantari')} class="btn border border-white/30 px-6 py-3 text-base text-white hover:bg-white/10">Vezi finanțările active</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <!-- Cifre de completat cu date reale -->
+        {[['—', 'proiecte scrise'], ['—', 'milioane € atrase'], ['—', 'ani de experiență'], [String(inDerulare.length), 'proiecte proprii în derulare']].map(([n, t]) => (
+          <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+            <p class="text-3xl font-extrabold">{n}</p>
+            <p class="mt-1 text-xs text-brand-100">{t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-20">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-brand-500">Finanțări</p>
+        <h2 class="mt-1 text-3xl font-extrabold">Apeluri deschise acum</h2>
+      </div>
+      <a href={url('/finantari')} class="btn-ghost">Toate finanțările →</a>
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      {active.map((f) => <FinantareCard f={f} />)}
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white">
+    <div class="container-site py-20">
+      <p class="text-sm font-semibold uppercase tracking-wider text-brand-500">Servicii</p>
+      <h2 class="mt-1 text-3xl font-extrabold">Cu ce vă putem ajuta</h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        {servicii.map((s, i) => (
+          <a href={url(`/servicii/${s.id}`)} class="card flex gap-5">
+            <span class="text-3xl font-black text-brand-100">0{i + 1}</span>
+            <span>
+              <span class="block text-lg font-bold">{s.data.titlu}</span>
+              <span class="mt-1 block text-sm text-muted">{s.data.rezumat}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site py-20">
+    <div class="grid items-center gap-8 rounded-3xl bg-accent/15 p-8 sm:p-12 lg:grid-cols-[1fr_auto]">
+      <div>
+        <h2 class="text-3xl font-extrabold">Aveți o idee de proiect?</h2>
+        <p class="mt-2 max-w-xl text-muted">Rezervați o discuție cu un consultant și aflați ce finanțări se potrivesc.</p>
+      </div>
+      <a href={url('/programare')} class="btn-brand px-6 py-3 text-base">Programează consultanță</a>
+    </div>
+  </section>
+</Base>

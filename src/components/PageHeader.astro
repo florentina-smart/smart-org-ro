@@ -1,0 +1,12 @@
+---
+interface Props { titlu: string; subtitlu?: string; eticheta?: string }
+const { titlu, subtitlu, eticheta } = Astro.props;
+---
+<section class="border-b border-line bg-white">
+  <div class="container-site py-14 sm:py-20">
+    {eticheta && <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-500">{eticheta}</p>}
+    <h1 class="max-w-3xl text-4xl font-extrabold sm:text-5xl">{titlu}</h1>
+    {subtitlu && <p class="mt-4 max-w-2xl text-lg text-muted">{subtitlu}</p>}
+    <slot />
+  </div>
+</section>

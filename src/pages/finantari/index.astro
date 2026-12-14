@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import FinantareCard from '../../components/FinantareCard.astro';
+
+const toate = await getCollection('finantari');
+const ordine = { activ: 0, 'in-curand': 1, inchis: 2 } as const;
+toate.sort((a, b) => ordine[a.data.status] - ordine[b.data.status]);
+const filtre = [
+  ['toate', 'Toate'], ['national', 'Național'], ['regional', 'Regional'], ['rural', 'Rural'],
+];
+---
+<Base titlu="Finanțări" descriere="Apeluri de finanțare naționale, regionale și pentru mediul rural.">
+  <PageHeader eticheta="Finanțări" titlu="Apeluri de finanțare" subtitlu="Programe naționale, regionale și pentru mediul rural, actualizate de echipa SMART." />
+  <section class="container-site py-12">
+    <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filtrează după program">
+      {filtre.map(([v, l], i) => (
+        <button type="button" data-filtru={v} aria-pressed={i === 0 ? 'true' : 'false'} class="btn-ghost aria-pressed:border-brand-700 aria-pressed:bg-brand-700 aria-pressed:text-white">{l}</button>
+      ))}
+    </div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {toate.map((f) => <div data-program={f.data.program}><FinantareCard f={f} /></div>)}
+    </div>
+  </section>
+  <script>
+    // Filtru simplu, fără biblioteci
+    const butoane = document.querySelectorAll<HTMLButtonElement>('[data-filtru]');
+    butoane.forEach((b) => b.addEventListener('click', () => {
+      butoane.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const v = b.dataset.filtru;
+      document.querySelectorAll<HTMLElement>('[data-program]').forEach((el) => {
+        el.hidden = v !== 'toate' && el.dataset.program !== v;
+      });
+    }));
+  </script>
+</Base>

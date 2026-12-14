@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const toate = await getCollection('proiecte');
+  return toate.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const date = [['Finanțator', p.data.finantator], ['Cod proiect', p.data.codProiect], ['Perioada', p.data.perioada], ['Valoare', p.data.valoare]].filter(([, v]) => v);
+---
+<Base titlu={p.data.titlu} descriere={p.data.rezumat}>
+  <PageHeader eticheta={p.data.stare === 'finalizat' ? 'Proiect finalizat' : 'Proiect în derulare'} titlu={p.data.titlu} subtitlu={p.data.rezumat} />
+  <div class="container-site grid gap-12 py-12 lg:grid-cols-[1fr_18rem]">
+    <article class="prose-smart"><Content /></article>
+    <aside class="h-fit space-y-3 rounded-2xl border border-line bg-white p-6 text-sm">
+      {date.map(([k, v]) => <p><span class="block text-muted">{k}</span><strong>{v}</strong></p>)}
+      {p.data.documente.length > 0 && (
+        <div><p class="text-muted">Documente</p>
+          <ul class="mt-1 space-y-1">{p.data.documente.map((d) => <li><a class="text-brand-700 underline" href={url(d.fisier)}>{d.titlu}</a></li>)}</ul>
+        </div>
+      )}
+    </aside>
+  </div>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base titlu="Pagina nu a fost găsită">
+  <section class="container-site py-32 text-center">
+    <p class="text-6xl font-black text-brand-100">404</p>
+    <h1 class="mt-4 text-3xl font-extrabold">Pagina nu există</h1>
+    <a href={url('/')} class="btn-brand mt-8">Înapoi la pagina principală</a>
+  </section>
+</Base>

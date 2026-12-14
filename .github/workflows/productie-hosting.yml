@@ -1,0 +1,41 @@
+# Publică site-ul pe HOSTINGUL VOSTRU (smart.org.ro). Rulează DOAR manual:
+# GitHub → Actions → „Producție – hosting propriu” → Run workflow.
+#
+# Înainte de prima rulare, adăugați în Settings → Secrets and variables → Actions:
+#   FTP_SERVER     ex. ftp.smart.org.ro
+#   FTP_USERNAME
+#   FTP_PASSWORD
+#   FTP_DIR        folderul site-ului pe server, ex. /public_html/  (cu / la final)
+# Faceți backup la site-ul WordPress înainte de prima publicare!
+name: Producție – hosting propriu
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmare:
+        description: 'Scrieți PUBLICA pentru a confirma publicarea pe smart.org.ro'
+        required: true
+
+jobs:
+  deploy:
+    if: ${{ github.event.inputs.confirmare == 'PUBLICA' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: https://smart.org.ro
+          BASE_PATH: /
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_DIR }}

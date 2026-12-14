@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url, formatData, etichetaStatus, etichetaProgram } from '../lib/site';
+
+interface Props { f: CollectionEntry<'finantari'> }
+const { f } = Astro.props;
+const culoare = {
+  activ: 'bg-ok/10 text-ok',
+  'in-curand': 'bg-warn/10 text-warn',
+  inchis: 'bg-off/10 text-off',
+}[f.data.status];
+---
+<a href={url(`/finantari/${f.id}`)} class="card flex flex-col gap-3">
+  <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+    <span class:list={['rounded-full px-2.5 py-1 uppercase tracking-wide', culoare]}>{etichetaStatus[f.data.status]}</span>
+    <span class="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">{etichetaProgram[f.data.program]}</span>
+  </div>
+  <h3 class="text-lg font-bold leading-snug">{f.data.titlu}</h3>
+  <p class="text-sm text-muted">{f.data.rezumat}</p>
+  <dl class="mt-auto grid grid-cols-2 gap-2 border-t border-line pt-3 text-xs">
+    {f.data.termenLimita && (<div><dt class="text-muted">Termen limită</dt><dd class="font-semibold">{formatData(f.data.termenLimita)}</dd></div>)}
+    {f.data.buget && (<div><dt class="text-muted">Buget</dt><dd class="font-semibold">{f.data.buget}</dd></div>)}
+  </dl>
+</a>

@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url, formatData, etichetaAchizitie } from '../../lib/site';
+
+const toate = (await getCollection('achizitii')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+const randate = await Promise.all(toate.map(async (a) => ({ a, Content: (await render(a)).Content })));
+---
+<Base titlu="Anunțuri achiziții">
+  <PageHeader eticheta="Proiecte" titlu="Anunțuri de achiziții" subtitlu="Anunțuri de participare, de atribuire și clarificări pentru proiectele în derulare." />
+  <section class="container-site py-12">
+    <ul class="space-y-4">
+      {randate.map(({ a, Content }) => (
+        <li id={a.id} class="card scroll-mt-24">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">{etichetaAchizitie[a.data.tip]}</span>
+            <span class="text-muted">{formatData(a.data.data)}</span>
+            {a.data.termenOferte && <span class="text-warn">Termen oferte: {formatData(a.data.termenOferte)}</span>}
+          </div>
+          <h2 class="mt-2 text-lg font-bold">{a.data.titlu}</h2>
+          {a.data.proiect && <p class="text-sm text-muted">Proiect: {a.data.proiect}</p>}
+          <div class="prose-smart mt-3 text-sm"><Content /></div>
+          {a.data.documente.length > 0 && (
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {a.data.documente.map((d) => <li><a class="btn-ghost py-1.5 text-xs" href={url(d.fisier)}>📄 {d.titlu}</a></li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

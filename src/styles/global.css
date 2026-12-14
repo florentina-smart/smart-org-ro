@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+  Identitatea vizuală SMART — schimbați culorile aici și se schimbă tot site-ul.
+  Sunt valori provizorii, de înlocuit cu culorile oficiale din logo.
+*/
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --color-ink: #13232b;        /* text principal */
+  --color-muted: #5b6b73;      /* text secundar */
+  --color-paper: #f7f6f2;      /* fundal */
+  --color-line: #e3e1da;       /* linii, borduri */
+
+  --color-brand-50: #eef6f6;
+  --color-brand-100: #d3e9e9;
+  --color-brand-500: #1d7a7a;
+  --color-brand-700: #145a5c;
+  --color-brand-900: #0c3436;
+
+  --color-accent: #f2a541;     /* butoane de acțiune */
+  --color-accent-ink: #3a2405;
+
+  --color-ok: #2f7d32;
+  --color-warn: #b26a00;
+  --color-off: #8a8f93;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+  h1, h2, h3 { @apply tracking-tight text-balance; }
+}
+
+/* Clase proprii (Tailwind v4: @utility permite și variante, ex. hover:, sm:) */
+@utility container-site { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors; }
+@utility btn-accent { @apply btn bg-accent text-accent-ink hover:brightness-95; }
+@utility btn-brand { @apply btn bg-brand-700 text-white hover:bg-brand-900; }
+@utility btn-ghost { @apply btn border border-line bg-white hover:border-brand-500; }
+@utility card { @apply rounded-2xl border border-line bg-white p-6 transition-shadow hover:shadow-md; }
+
+@layer components {
+  .prose-smart { @apply max-w-3xl leading-relaxed text-ink; }
+  .prose-smart h2 { @apply mt-10 mb-3 text-2xl font-bold; }
+  .prose-smart h3 { @apply mt-8 mb-2 text-xl font-semibold; }
+  .prose-smart p, .prose-smart ul, .prose-smart ol { @apply mb-4; }
+  .prose-smart ul { @apply list-disc pl-6; }
+  .prose-smart ol { @apply list-decimal pl-6; }
+  .prose-smart a { @apply text-brand-700 underline underline-offset-2; }
+  .prose-smart code { @apply rounded bg-brand-50 px-1 py-0.5 text-sm; }
+}

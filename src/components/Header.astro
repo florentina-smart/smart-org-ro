@@ -1,0 +1,68 @@
+---
+import { meniu } from '../data/navigatie';
+import { url } from '../lib/site';
+
+const curent = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const activ = (href: string) => href !== '/' && curent.startsWith(href.split('#')[0]);
+---
+<header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
+  <div class="container-site flex h-16 items-center justify-between gap-6">
+    <a href={url('/')} class="flex items-center gap-2.5" aria-label="SMART — pagina principală">
+      <span class="grid size-9 place-items-center rounded-xl bg-brand-700 text-sm font-black text-white">S</span>
+      <span class="leading-tight">
+        <span class="block text-base font-extrabold tracking-tight">SMART</span>
+        <span class="block text-[11px] text-muted">Centrul de Dezvoltare</span>
+      </span>
+    </a>
+
+    <!-- Meniu desktop -->
+    <nav aria-label="Meniu principal" class="hidden lg:block">
+      <ul class="flex items-center gap-1 text-sm font-medium">
+        {meniu.map((item) => (
+          <li class="group relative">
+            <a
+              href={url(item.href)}
+              class:list={['rounded-full px-3 py-2 hover:bg-brand-50', activ(item.href) && 'text-brand-700']}
+              aria-current={activ(item.href) ? 'page' : undefined}
+            >{item.label}</a>
+            {item.copii && (
+              <ul class="invisible absolute left-0 top-full min-w-56 translate-y-1 rounded-xl border border-line bg-white p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                {item.copii.map((c) => (
+                  <li><a href={url(c.href)} class="block rounded-lg px-3 py-2 hover:bg-brand-50">{c.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-2 lg:flex">
+      <a href={url('/doneaza')} class="btn-ghost">Donează</a>
+      <a href={url('/programare')} class="btn-accent">Programează consultanță</a>
+    </div>
+
+    <!-- Meniu mobil (fără JavaScript) -->
+    <details class="group lg:hidden">
+      <summary class="btn-ghost cursor-pointer list-none" aria-label="Deschide meniul">Meniu</summary>
+      <div class="absolute inset-x-0 top-16 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-line bg-paper p-5 shadow-lg">
+        <ul class="space-y-1">
+          {meniu.map((item) => (
+            <li>
+              <a href={url(item.href)} class="block rounded-lg px-3 py-2 font-semibold hover:bg-brand-50">{item.label}</a>
+              {item.copii && (
+                <ul class="mb-2 ml-3 border-l border-line pl-3">
+                  {item.copii.map((c) => <li><a href={url(c.href)} class="block px-2 py-1.5 text-sm text-muted">{c.label}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-4 flex flex-col gap-2">
+          <a href={url('/programare')} class="btn-accent">Programează consultanță</a>
+          <a href={url('/doneaza')} class="btn-ghost">Donează</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>

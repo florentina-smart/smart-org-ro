@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url, formatData, etichetaStatus, etichetaProgram } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const toate = await getCollection('finantari');
+  return toate.map((f) => ({ params: { id: f.id }, props: { f } }));
+}
+const { f } = Astro.props;
+const { Content } = await render(f);
+---
+<Base titlu={f.data.titlu} descriere={f.data.rezumat}>
+  <PageHeader eticheta={`${etichetaProgram[f.data.program]} · ${etichetaStatus[f.data.status]}`} titlu={f.data.titlu} subtitlu={f.data.rezumat} />
+  <div class="container-site grid gap-12 py-12 lg:grid-cols-[1fr_18rem]">
+    <article class="prose-smart"><Content /></article>
+    <aside class="h-fit space-y-4 rounded-2xl border border-line bg-white p-6 text-sm lg:sticky lg:top-24">
+      {f.data.termenLimita && <p><span class="block text-muted">Termen limită</span><strong>{formatData(f.data.termenLimita)}</strong></p>}
+      {f.data.buget && <p><span class="block text-muted">Buget</span><strong>{f.data.buget}</strong></p>}
+      {f.data.beneficiari && <p><span class="block text-muted">Beneficiari</span><strong>{f.data.beneficiari}</strong></p>}
+      {f.data.linkOficial && <a class="block text-brand-700 underline" href={f.data.linkOficial} rel="noopener" target="_blank">Ghidul oficial ↗</a>}
+      <a href={url('/programare')} class="btn-accent w-full">Verifică eligibilitatea</a>
+    </aside>
+  </div>
+</Base>
