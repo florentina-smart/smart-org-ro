@@ -2,7 +2,7 @@
 titlu: "NOVOCOM – Intervenții integrate pentru educație, ocupare și incluziune socială în teritoriul SDL GAL Anton Cincu Tecuci"
 stare: in-derulare
 ordine: 2
-imagine: "https://www.smart.org.ro/wp-content/uploads/novocom-inclusion-1024x551.png"
+imagine: "https://www.smart.org.ro/wp-content/uploads/novocom-inclusion-1024x551.jpg"
 codProiect: "SMIS 356963"
 program: "Programul Incluziune și Demnitate Socială 2021–2027, FSE+"
 perioada: "36 de luni"
