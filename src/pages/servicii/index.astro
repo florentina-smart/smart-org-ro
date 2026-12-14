@@ -6,12 +6,14 @@ import { url } from '../../lib/site';
 const servicii = (await getCollection('servicii')).sort((a, b) => a.data.ordine - b.data.ordine);
 ---
 <Base titlu="Servicii">
-  <PageHeader eticheta="Servicii" titlu="Serviciile noastre" />
-  <section class="container-site grid gap-5 py-12 sm:grid-cols-2">
+  <PageHeader titlu="Servicii" subtitlu="Consultanță pentru fonduri nerambursabile, consiliere juridică, securitate cibernetică și amprenta de carbon." />
+  <section class="container-site grid gap-x-8 gap-y-12 py-12 sm:grid-cols-2">
     {servicii.map((s) => (
-      <a href={url(`/servicii/${s.id}`)} class="card">
-        <h2 class="text-xl font-bold">{s.data.titlu}</h2>
-        <p class="mt-2 text-sm text-muted">{s.data.rezumat}</p>
+      <a href={url(`/servicii/${s.id}`)} class="group">
+        <img src={url(s.data.imagine)} alt="" loading="lazy" class="aspect-[3/2] w-full rounded-brand object-cover" />
+        <p class="mt-4 font-display text-[14px] font-bold text-blue-dark">{s.data.motto}</p>
+        <h2 class="mt-1 text-2xl font-semibold group-hover:text-blue-dark">{s.data.titlu}</h2>
+        <p class="mt-2">{s.data.rezumat}</p>
       </a>
     ))}
   </section>

@@ -1,12 +1,43 @@
 ---
+import { url } from '../lib/site';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { contact, linkuriExterne } from '../data/site';
+const U = 'https://www.smart.org.ro/wp-content/uploads/';
+const moduri = [
+  { titlu: 'Donare online', text: 'Alegi suma care ți se potrivește și donezi online.', link: linkuriExterne.donatieOnline, buton: 'Donează online', img: U + 'financial-transactions-individual-holding-a-credi-2025-07-06-08-36-01-utc-1024x683.jpg' },
+  { titlu: 'Sponsorizare', text: 'Companiile pot sponsoriza SMART, inclusiv online, pe bază de contract.', link: linkuriExterne.donatieOnline, buton: 'Devino sponsor', img: U + 'business-internet-and-technology-concept-busine-2025-10-01-23-16-08-utc-1024x741.jpg' },
+  { titlu: 'Redirecționare 3,5%', text: 'Redirecționezi 3,5% din impozitul pe venit prin Declarația 230, fără niciun cost.', link: linkuriExterne.redirectioneaza, buton: 'Completează Declarația 230', img: U + 'redirectioneaza-3.5-smart.org_.ro_-1024x683.jpg' },
+];
 ---
-<Base titlu="Donează">
-  <PageHeader titlu="Donează" subtitlu="Susțineți activitatea asociației" />
+<Base titlu="Donează sau sponsorizează">
+  <PageHeader motto="#Susține viitorul SMART" titlu="Împreună transformăm comunități prin educație, incluziune și solidaritate" subtitlu="Prin donația ta, tinerii fac primii pași în digitalizare și antreprenoriat, iar antreprenorii din medii vulnerabile își transformă ideile în afaceri viabile." />
   <section class="container-site py-12">
-    <div class="prose-smart">
-      <p>Conținut de completat (sau importat din site-ul actual cu <code>npm run import:wp</code>).</p>
+    <div class="grid gap-8 md:grid-cols-3">
+      {moduri.map((m) => (
+        <div class="flex flex-col">
+          <img src={url(m.img)} alt="" loading="lazy" class="aspect-[3/2] w-full rounded-brand object-cover" />
+          <h2 class="mt-5 text-xl font-semibold">{m.titlu}</h2>
+          <p class="mt-2 flex-1">{m.text}</p>
+          <a href={m.link} class="btn-primary mt-5 self-start">{m.buton}</a>
+        </div>
+      ))}
+    </div>
+    <div class="mt-16 grid gap-6 md:grid-cols-2">
+      <div class="rounded-brand border border-line p-8">
+        <h2 class="text-xl font-semibold">Transfer bancar</h2>
+        <dl class="mt-4 space-y-3">
+          <div><dt class="text-[14px]">Beneficiar</dt><dd class="font-semibold text-ink">Asociația Centrul de Dezvoltare SMART</dd></div>
+          <div><dt class="text-[14px]">IBAN</dt><dd class="font-display font-semibold tracking-wide text-ink">{contact.iban}</dd></div>
+          <div><dt class="text-[14px]">Banca</dt><dd class="text-ink">{contact.banca}</dd></div>
+          <div><dt class="text-[14px]">CUI</dt><dd class="text-ink">{contact.cui}</dd></div>
+        </dl>
+      </div>
+      <div class="rounded-brand bg-panel p-8">
+        <h2 class="text-xl font-semibold">Voluntariat</h2>
+        <p class="mt-2">Recomandă inițiativele noastre sau implică-te ca voluntar în proiectele SMART. Spune-ne câte ceva despre tine și te contactăm.</p>
+        <a href={linkuriExterne.voluntar} class="btn-outline mt-5">Devino voluntar</a>
+      </div>
     </div>
   </section>
 </Base>

@@ -1,12 +1,36 @@
 ---
+import { url } from '../lib/site';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { contact } from '../data/site';
+const U = 'https://www.smart.org.ro/wp-content/uploads/';
+const huburi = [
+  { id: 'galati', titlu: 'Smart Hub Galați', img: U + '2019/02/smart-hub-2017-03-300x225.jpg', birou: contact.birouri[0] },
+  { id: 'bucuresti', titlu: 'Smart Hub București', img: U + 'smart-hub-bucuresti-13-300x225.jpg', birou: contact.birouri[1] },
+];
+const spatii = [
+  ['Loc de întâlnire', 'O locație centrală pentru întâlniri cu parteneri sau clienți.'],
+  ['Sală de prezentare', 'Pentru instruiri, prezentări și ședințe.'],
+  ['Birou local', 'Un sediu permanent pentru afacerea ta.'],
+];
 ---
 <Base titlu="SMART Hub">
-  <PageHeader titlu="SMART Hub" subtitlu="Galați și București" />
+  <PageHeader titlu="SMART Hub" subtitlu="Un loc pentru afacerea ta: spații de lucru full-time și part-time, întâlniri, mentorat, training, networking și evenimente." />
   <section class="container-site py-12">
-    <div class="prose-smart">
-      <p>Conținut de completat (sau importat din site-ul actual cu <code>npm run import:wp</code>).</p>
+    <ul class="grid gap-6 md:grid-cols-3">
+      {spatii.map(([t, d]) => <li class="rounded-brand bg-panel p-6"><h2 class="text-lg font-semibold">{t}</h2><p class="mt-1">{d}</p></li>)}
+    </ul>
+    <div class="mt-14 grid gap-8 md:grid-cols-2">
+      {huburi.map((h) => (
+        <article id={h.id} class="scroll-mt-24 overflow-hidden rounded-brand border border-line">
+          <img src={url(h.img)} alt={h.titlu} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+          <div class="p-6">
+            <h2 class="text-2xl font-semibold">{h.titlu}</h2>
+            <p class="mt-2">{h.birou.adresa}</p>
+            <a class="font-semibold text-blue-dark" href={`tel:${h.birou.telefon.replace(/\s/g, '')}`}>{h.birou.telefon}</a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 </Base>

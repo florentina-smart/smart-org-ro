@@ -1,12 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { url } from '../lib/site';
+
+const obiective = [
+  'Dezvoltăm parteneriate cu instituțiile publice pentru proiecte de interes comunitar, local sau regional, în domeniul integrării sociale.',
+  'Dezvoltăm centre sociale de informare și parteneriat în instituții publice și colaborăm cu autoritățile statului și cu alte organizații neguvernamentale.',
+  'Organizăm seminarii, cursuri, mese rotunde și conferințe la nivel local, național și internațional.',
+  'Echipăm și susținem centrele sociale.',
+  'Promovăm tehnologiile moderne de prelucrare a informațiilor și elaborăm studii, module și cursuri în acest sens.',
+  'Susținem schimburile de experiență și know-how între tinerii din diferite regiuni.',
+  'Ne asociem cu fundații, asociații și persoane care susțin proiecte cu impact comunitar.',
+  'Sprijinim inițiativele pentru protejarea mediului și promovăm interesele comunității locale.',
+  'Edităm și traducem studii de specialitate și sprijinim conceperea strategiilor de dezvoltare durabilă.',
+  'Concepem și gestionăm proiecte de investiții și proiecte sociale.',
+];
+const programe = ['Programul Start-Up Nation', 'Erasmus+', 'Programul de Cooperare Transfrontalieră România–Bulgaria', 'Programul Operațional Regional (POR)', 'Programul Național de Dezvoltare Rurală (PNDR)', 'Programul Operațional Competitivitate (POC)', 'Programul Operațional Infrastructură Mare (POIM)', 'Programul Operațional Capital Uman (POCU)', 'Programul Operațional Capacitate Administrativă (POCA)', 'Programul Operațional Ajutorarea Persoanelor Defavorizate (POAD)'];
 ---
-<Base titlu="Despre asociație">
-  <PageHeader titlu="Despre asociație" subtitlu="Centrul de Dezvoltare SMART" />
-  <section class="container-site py-12">
+<Base titlu="Asociația">
+  <PageHeader titlu="Centrul de Dezvoltare SMART" subtitlu="Consultanță pentru fonduri nerambursabile, implementare de proiecte, antreprenoriat și cursuri de formare profesională." />
+  <section class="container-site grid gap-12 py-12 lg:grid-cols-[1fr_22rem]">
     <div class="prose-smart">
-      <p>Conținut de completat (sau importat din site-ul actual cu <code>npm run import:wp</code>).</p>
+      <p class="text-lg text-ink">Investim în mod activ în sprijinirea comunității, ca să dezvoltăm afaceri și oameni de succes, pentru că este posibil, firesc pentru o societate care se respectă și, cel mai important, SMART.</p>
+      <p>Funcționăm pe un principiu simplu: dacă vrei să trăiești într-o comunitate mai bună, trebuie să contribui la formarea ei. De aceea, tot ceea ce facem începe cu soluții de interes comunitar care se traduc în afaceri cu un câștig măsurabil.</p>
+      <p>Pe lângă sprijinul pentru obținerea finanțărilor nerambursabile și programele de dezvoltare personală și profesională, oferim mentorat, consultanță pentru planul de afaceri și suport juridic specific proiectelor cu fonduri europene. Suntem convinși că sprijinirea comunității și succesul în afaceri merg mână în mână.</p>
+      <h2>Ce ne propunem</h2>
+      <ul>{obiective.map((o) => <li>{o}</li>)}</ul>
+      <h2>Programe cu care lucrăm</h2>
+      <ul>{programe.map((o) => <li>{o}</li>)}</ul>
     </div>
+    <aside class="h-fit space-y-3">
+      <a href={url('/echipa')} class="block rounded-brand border border-line p-5 hover:border-blue"><span class="font-display text-lg font-semibold text-ink">Echipa</span><span class="mt-1 block text-[15px]">Oamenii din spatele proiectelor</span></a>
+      <a href={url('/parteneri')} class="block rounded-brand border border-line p-5 hover:border-blue"><span class="font-display text-lg font-semibold text-ink">Parteneri</span><span class="mt-1 block text-[15px]">Organizațiile cu care lucrăm</span></a>
+      <a href={url('/proiecte')} class="block rounded-brand border border-line p-5 hover:border-blue"><span class="font-display text-lg font-semibold text-ink">Proiecte</span><span class="mt-1 block text-[15px]">În derulare și finalizate</span></a>
+      <a href={url('/hub')} class="block rounded-brand border border-line p-5 hover:border-blue"><span class="font-display text-lg font-semibold text-ink">SMART Hub</span><span class="mt-1 block text-[15px]">Spațiile din Galați și București</span></a>
+    </aside>
   </section>
 </Base>

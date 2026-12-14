@@ -1,12 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+const stiri = [
+  { titlu: 'Comunicat de presă: lansarea proiectului INTEGAL ID 363095', text: 'Asociația Centrul de Dezvoltare SMART, împreună cu Direcția de Asistență Socială a Municipiului Galați, Liceul de Arte „Dimitrie Cuclin” și RD Capital Tex SRL, a început implementarea unui proiect pentru sute de oameni din cartierele Port, Drumul Viilor și Micro 38–39 ale Galațiului. Proiectul este cofinanțat de Uniunea Europeană prin FSE+, în cadrul Programului Incluziune și Demnitate Socială 2021–2027.' },
+  { titlu: 'PR București-Ilfov: consultare pentru apelul de transformare digitală avansată a IMM-urilor', text: 'ADR București-Ilfov a anunțat pregătirea documentației pentru Acțiunea 1.7 „Sprijin pentru transformarea digitală avansată a IMM-urilor”, finanțată prin Programul Regional București-Ilfov 2021-2027.' },
+];
 ---
 <Base titlu="Media">
-  <PageHeader titlu="Media" subtitlu="" />
+  <PageHeader titlu="Media" subtitlu="Comunicate de presă și noutăți despre finanțări și proiectele SMART." />
   <section class="container-site py-12">
-    <div class="prose-smart">
-      <p>Conținut de completat (sau importat din site-ul actual cu <code>npm run import:wp</code>).</p>
-    </div>
+    <ul class="max-w-[72ch] divide-y divide-line border-y border-line">
+      {stiri.map((s) => <li class="py-8"><h2 class="text-xl font-semibold">{s.titlu}</h2><p class="mt-2">{s.text}</p></li>)}
+    </ul>
+    <p class="mt-6 text-[15px]">Arhiva completă a articolelor se mută din site-ul vechi; până atunci este disponibilă pe <a class="text-blue-dark underline" href="https://www.smart.org.ro/media/">smart.org.ro/media</a>.</p>
   </section>
 </Base>

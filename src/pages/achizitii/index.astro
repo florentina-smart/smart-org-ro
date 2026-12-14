@@ -2,32 +2,43 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { url, formatData, etichetaAchizitie } from '../../lib/site';
+import { url, formatData } from '../../lib/site';
 
-const toate = (await getCollection('achizitii')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+const toate = (await getCollection('achizitii')).sort((a, b) => (b.data.data?.getTime() ?? 0) - (a.data.data?.getTime() ?? 0));
+const grupuri = [
+  { id: 'participare', titlu: 'Anunțuri de participare' },
+  { id: 'atribuire', titlu: 'Anunțuri de atribuire' },
+  { id: 'clarificare', titlu: 'Clarificări' },
+] as const;
 const randate = await Promise.all(toate.map(async (a) => ({ a, Content: (await render(a)).Content })));
 ---
 <Base titlu="Anunțuri achiziții">
-  <PageHeader eticheta="Proiecte" titlu="Anunțuri de achiziții" subtitlu="Anunțuri de participare, de atribuire și clarificări pentru proiectele în derulare." />
-  <section class="container-site py-12">
-    <ul class="space-y-4">
-      {randate.map(({ a, Content }) => (
-        <li id={a.id} class="card scroll-mt-24">
-          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span class="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">{etichetaAchizitie[a.data.tip]}</span>
-            <span class="text-muted">{formatData(a.data.data)}</span>
-            {a.data.termenOferte && <span class="text-warn">Termen oferte: {formatData(a.data.termenOferte)}</span>}
-          </div>
-          <h2 class="mt-2 text-lg font-bold">{a.data.titlu}</h2>
-          {a.data.proiect && <p class="text-sm text-muted">Proiect: {a.data.proiect}</p>}
-          <div class="prose-smart mt-3 text-sm"><Content /></div>
-          {a.data.documente.length > 0 && (
-            <ul class="mt-2 flex flex-wrap gap-2">
-              {a.data.documente.map((d) => <li><a class="btn-ghost py-1.5 text-xs" href={url(d.fisier)}>📄 {d.titlu}</a></li>)}
+  <PageHeader titlu="Anunțuri de achiziții" subtitlu="Anunțuri de participare, de atribuire și clarificări pentru achizițiile din proiectele asociației." />
+  <div class="container-site py-10">
+    <nav class="flex flex-wrap gap-2" aria-label="Tipuri de anunțuri">
+      {grupuri.map((g) => <a href={`#${g.id}`} class="btn-outline py-2">{g.titlu}</a>)}
+    </nav>
+    {grupuri.map((g) => {
+      const lista = randate.filter(({ a }) => a.data.tip === g.id);
+      return (
+        <section id={g.id} class="scroll-mt-24 pt-12">
+          <h2 class="text-[1.6rem] font-bold">{g.titlu}</h2>
+          {lista.length === 0 ? <p class="mt-4">Nu există clarificări publicate în acest moment.</p> : (
+            <ul class="mt-6 divide-y divide-line border-y border-line">
+              {lista.map(({ a, Content }) => (
+                <li class="grid gap-2 py-5 md:grid-cols-[9rem_1fr]">
+                  <span class="text-[14px] font-semibold text-slate">{a.data.data ? formatData(a.data.data) : ''}</span>
+                  <div>
+                    <h3 class="font-semibold leading-snug">{a.data.titlu}</h3>
+                    <div class="prose-smart mt-1 text-[15px] [&_p]:mb-1"><Content /></div>
+                    {a.data.documente.map((d) => <a class="mt-1 inline-block font-semibold text-blue-dark underline underline-offset-2" href={url(d.fisier)}>{d.titlu}</a>)}
+                  </div>
+                </li>
+              ))}
             </ul>
           )}
-        </li>
-      ))}
-    </ul>
-  </section>
+        </section>
+      );
+    })}
+  </div>
 </Base>

@@ -1,37 +1,67 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import FinantareCard from '../../components/FinantareCard.astro';
+import ApelCard from '../../components/ApelCard.astro';
+import ZileScript from '../../components/ZileScript.astro';
+import { getFinantari } from '../../lib/finantari';
+import { linkuriExterne } from '../../data/site';
 
-const toate = await getCollection('finantari');
-const ordine = { activ: 0, 'in-curand': 1, inchis: 2 } as const;
-toate.sort((a, b) => ordine[a.data.status] - ordine[b.data.status]);
-const filtre = [
-  ['toate', 'Toate'], ['national', 'Național'], ['regional', 'Regional'], ['rural', 'Rural'],
-];
+const { apeluri, actualizat } = await getFinantari();
+const azi = new Date().toISOString().slice(0, 10);
+const deschise = apeluri.filter((a) => !a.termen || a.termen >= azi);
+const programe = [...new Set(deschise.map((a) => a.program))].sort();
+const regiuni = [...new Set(deschise.map((a) => a.regiune).filter(Boolean))].sort() as string[];
+const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base titlu="Finanțări" descriere="Apeluri de finanțare naționale, regionale și pentru mediul rural.">
-  <PageHeader eticheta="Finanțări" titlu="Apeluri de finanțare" subtitlu="Programe naționale, regionale și pentru mediul rural, actualizate de echipa SMART." />
-  <section class="container-site py-12">
-    <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filtrează după program">
-      {filtre.map(([v, l], i) => (
-        <button type="button" data-filtru={v} aria-pressed={i === 0 ? 'true' : 'false'} class="btn-ghost aria-pressed:border-brand-700 aria-pressed:bg-brand-700 aria-pressed:text-white">{l}</button>
-      ))}
+<Base titlu="Finanțări active" descriere={`${deschise.length} apeluri de finanțare deschise în România, verificate de echipa SMART.`}>
+  <PageHeader titlu="Finanțări active în România" subtitlu={`${deschise.length} apeluri deschise, verificate de echipa SMART din surse oficiale. Lista a fost actualizată pe ${data}.`} />
+
+  <section class="container-site py-10">
+    <form class="grid gap-3 rounded-brand border border-line bg-white p-4 md:grid-cols-[2fr_1fr_1fr]" role="search" onsubmit="return false">
+      <label class="sr-only" for="cauta">Caută</label>
+      <input id="cauta" type="search" placeholder="Caută după titlu, beneficiari, program…" class="rounded-brand border border-line px-4 py-2.5 focus:border-blue focus:outline-none" />
+      <label class="sr-only" for="program">Program</label>
+      <select id="program" class="rounded-brand border border-line bg-white px-3 py-2.5">
+        <option value="">Toate programele</option>
+        {programe.map((p) => <option value={p}>{p}</option>)}
+      </select>
+      <label class="sr-only" for="regiune">Regiune</label>
+      <select id="regiune" class="rounded-brand border border-line bg-white px-3 py-2.5">
+        <option value="">Toate regiunile</option>
+        {regiuni.map((r) => <option value={r}>{r}</option>)}
+      </select>
+    </form>
+    <p class="mt-4 text-[15px]" aria-live="polite"><span id="numar">{deschise.length}</span> apeluri afișate</p>
+
+    <div id="lista" class="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {deschise.map((a) => <ApelCard a={a} />)}
     </div>
-    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {toate.map((f) => <div data-program={f.data.program}><FinantareCard f={f} /></div>)}
+    <p id="gol" hidden class="mt-8 rounded-brand bg-panel p-6">Niciun apel nu se potrivește filtrelor. Schimbă programul sau regiunea, ori șterge textul căutat.</p>
+
+    <div class="mt-14 grid gap-6 rounded-[10px] bg-navy p-8 text-white md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h2 class="text-xl font-semibold text-white">Nu ești sigur dacă te încadrezi?</h2>
+        <p class="mt-1 text-white/75">Verificăm eligibilitatea împreună și îți spunem ce apel ți se potrivește.</p>
+      </div>
+      <a href={linkuriExterne.verificaEligibilitatea} class="btn bg-blue-dark text-white hover:bg-blue">Verifică eligibilitatea</a>
     </div>
   </section>
+  <ZileScript />
   <script>
-    // Filtru simplu, fără biblioteci
-    const butoane = document.querySelectorAll<HTMLButtonElement>('[data-filtru]');
-    butoane.forEach((b) => b.addEventListener('click', () => {
-      butoane.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      const v = b.dataset.filtru;
-      document.querySelectorAll<HTMLElement>('[data-program]').forEach((el) => {
-        el.hidden = v !== 'toate' && el.dataset.program !== v;
-      });
-    }));
+    const cauta = document.getElementById('cauta') as HTMLInputElement;
+    const program = document.getElementById('program') as HTMLSelectElement;
+    const regiune = document.getElementById('regiune') as HTMLSelectElement;
+    const carduri = [...document.querySelectorAll<HTMLElement>('#lista > article')];
+    function filtreaza() {
+      const q = cauta.value.trim().toLowerCase();
+      let n = 0;
+      for (const c of carduri) {
+        const ok = (!q || c.dataset.cauta!.includes(q)) && (!program.value || c.dataset.program === program.value) && (!regiune.value || c.dataset.regiune === regiune.value);
+        c.hidden = !ok; if (ok) n++;
+      }
+      document.getElementById('numar')!.textContent = String(n);
+      document.getElementById('gol')!.hidden = n > 0;
+    }
+    [cauta, program, regiune].forEach((el) => el.addEventListener('input', filtreaza));
   </script>
 </Base>

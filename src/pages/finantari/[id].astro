@@ -1,26 +1,51 @@
 ---
-import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { url, formatData, etichetaStatus, etichetaProgram } from '../../lib/site';
+import ZileScript from '../../components/ZileScript.astro';
+import { getFinantari, formatTermen, type Apel } from '../../lib/finantari';
+import { linkuriExterne } from '../../data/site';
+import { url } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const toate = await getCollection('finantari');
-  return toate.map((f) => ({ params: { id: f.id }, props: { f } }));
+  const { apeluri } = await getFinantari();
+  return apeluri.map((a) => ({ params: { id: a.id }, props: { a } }));
 }
-const { f } = Astro.props;
-const { Content } = await render(f);
+const { a } = Astro.props as { a: Apel };
+const s = a.sinteza;
 ---
-<Base titlu={f.data.titlu} descriere={f.data.rezumat}>
-  <PageHeader eticheta={`${etichetaProgram[f.data.program]} · ${etichetaStatus[f.data.status]}`} titlu={f.data.titlu} subtitlu={f.data.rezumat} />
-  <div class="container-site grid gap-12 py-12 lg:grid-cols-[1fr_18rem]">
-    <article class="prose-smart"><Content /></article>
-    <aside class="h-fit space-y-4 rounded-2xl border border-line bg-white p-6 text-sm lg:sticky lg:top-24">
-      {f.data.termenLimita && <p><span class="block text-muted">Termen limită</span><strong>{formatData(f.data.termenLimita)}</strong></p>}
-      {f.data.buget && <p><span class="block text-muted">Buget</span><strong>{f.data.buget}</strong></p>}
-      {f.data.beneficiari && <p><span class="block text-muted">Beneficiari</span><strong>{f.data.beneficiari}</strong></p>}
-      {f.data.linkOficial && <a class="block text-brand-700 underline" href={f.data.linkOficial} rel="noopener" target="_blank">Ghidul oficial ↗</a>}
-      <a href={url('/programare')} class="btn-accent w-full">Verifică eligibilitatea</a>
+<Base titlu={a.titlu} descriere={a.descriere?.slice(0, 160)}>
+  <PageHeader titlu={a.titlu}>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <span class="chip bg-white">{a.program}</span>
+      {a.regiune && <span class="chip bg-sky text-navy">{a.regiune}</span>}
+    </div>
+  </PageHeader>
+
+  <div class="container-site grid gap-12 py-10 lg:grid-cols-[1fr_20rem]">
+    <article class="prose-smart">
+      {a.descriere && <p class="text-lg">{a.descriere}</p>}
+      {s?.obiectiv && <><h2>Obiectiv</h2><p>{s.obiectiv}</p></>}
+      {s?.sectiuni?.map((sec) => (
+        <>
+          <h2>{sec.titlu}</h2>
+          {sec.blocuri.map((b) => b.ul ? <ul>{b.ul.map((li) => <li>{li}</li>)}</ul> : b.b ? <p><strong>{b.b}</strong></p> : <p>{b.p}</p>)}
+        </>
+      ))}
+      <p class="mt-10 text-[15px] text-muted">Sinteză realizată de Centrul de Dezvoltare SMART. Documentele oficiale ale apelului prevalează.</p>
+    </article>
+
+    <aside class="h-fit space-y-5 rounded-brand border border-line p-6 text-[15px] lg:sticky lg:top-24">
+      <div>
+        <p class="text-muted">Termen</p>
+        <p class="font-semibold text-ink">{a.termen ? <>{formatTermen(a.termen)} <span class="font-normal text-urgent" data-zile={a.termen}></span></> : 'Depunere continuă'}</p>
+      </div>
+      {a.suma && <div><p class="text-muted">Valoare</p><p class="font-semibold text-ink">{a.suma}</p></div>}
+      {a.beneficiari && <div><p class="text-muted">Beneficiari</p><p class="text-ink">{a.beneficiari}</p></div>}
+      {s?.perioada && <div><p class="text-muted">Perioada de depunere</p><p class="text-ink">{s.perioada}</p></div>}
+      <a href={a.url} target="_blank" rel="noopener" class="block font-semibold text-blue-dark underline underline-offset-2">Pagina oficială a apelului</a>
+      <a href={linkuriExterne.verificaEligibilitatea} class="btn-primary w-full">Verifică eligibilitatea</a>
+      <a href={url('/finantari')} class="block text-center font-display text-[14px] font-semibold text-blue-dark">Înapoi la toate finanțările</a>
     </aside>
   </div>
+  <ZileScript />
 </Base>

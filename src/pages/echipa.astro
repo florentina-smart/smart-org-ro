@@ -1,12 +1,29 @@
 ---
+import { url } from '../lib/site';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { echipa } from '../data/echipa';
+const [presedinte, ...restul] = echipa;
 ---
 <Base titlu="Echipa">
-  <PageHeader titlu="Echipa" subtitlu="Oamenii din spatele proiectelor" />
+  <PageHeader titlu="Echipa SMART" subtitlu="Consultanți, manageri de proiect, juriști și specialiști care lucrează împreună de peste 15 ani." />
   <section class="container-site py-12">
-    <div class="prose-smart">
-      <p>Conținut de completat (sau importat din site-ul actual cu <code>npm run import:wp</code>).</p>
-    </div>
+    <figure class="grid items-center gap-8 md:grid-cols-[14rem_1fr]">
+      <img src={url(presedinte.foto)} alt={presedinte.nume} class="aspect-square w-56 rounded-brand object-cover" />
+      <div>
+        <blockquote class="max-w-[60ch] font-display text-xl font-medium leading-relaxed text-ink">„{presedinte.citat}”</blockquote>
+        <figcaption class="mt-4"><span class="font-semibold text-ink">{presedinte.nume}</span>, {presedinte.rol.toLowerCase()}</figcaption>
+      </div>
+    </figure>
+    <ul class="mt-16 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {restul.map((m) => (
+        <li>
+          <img src={url(m.foto)} alt={m.nume} loading="lazy" class="aspect-[4/5] w-full rounded-brand bg-panel object-cover" />
+          <h2 class="mt-4 text-lg font-semibold">{m.nume}</h2>
+          {m.rol && <p class="text-[15px] text-blue-dark">{m.rol}</p>}
+          {m.citat && <p class="mt-2 text-[15px] leading-relaxed">{m.citat.startsWith('„') ? m.citat : `„${m.citat}”`}</p>}
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>

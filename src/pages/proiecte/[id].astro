@@ -5,24 +5,26 @@ import PageHeader from '../../components/PageHeader.astro';
 import { url } from '../../lib/site';
 
 export async function getStaticPaths() {
-  const toate = await getCollection('proiecte');
-  return toate.map((p) => ({ params: { id: p.id }, props: { p } }));
+  return (await getCollection('proiecte')).map((p) => ({ params: { id: p.id }, props: { p } }));
 }
 const { p } = Astro.props;
 const { Content } = await render(p);
-const date = [['Finanțator', p.data.finantator], ['Cod proiect', p.data.codProiect], ['Perioada', p.data.perioada], ['Valoare', p.data.valoare]].filter(([, v]) => v);
+const fise = [
+  ['Cod proiect', p.data.codProiect], ['Program', p.data.program], ['Perioada', p.data.perioada],
+  ['Valoare', p.data.valoare], ['Parteneri', p.data.parteneri],
+].filter(([, v]) => v);
 ---
-<Base titlu={p.data.titlu} descriere={p.data.rezumat}>
-  <PageHeader eticheta={p.data.stare === 'finalizat' ? 'Proiect finalizat' : 'Proiect în derulare'} titlu={p.data.titlu} subtitlu={p.data.rezumat} />
-  <div class="container-site grid gap-12 py-12 lg:grid-cols-[1fr_18rem]">
-    <article class="prose-smart"><Content /></article>
-    <aside class="h-fit space-y-3 rounded-2xl border border-line bg-white p-6 text-sm">
-      {date.map(([k, v]) => <p><span class="block text-muted">{k}</span><strong>{v}</strong></p>)}
-      {p.data.documente.length > 0 && (
-        <div><p class="text-muted">Documente</p>
-          <ul class="mt-1 space-y-1">{p.data.documente.map((d) => <li><a class="text-brand-700 underline" href={url(d.fisier)}>{d.titlu}</a></li>)}</ul>
-        </div>
-      )}
+<Base titlu={p.data.titlu} descriere={p.data.rezumat} imagine={p.data.imagine}>
+  <PageHeader motto={p.data.stare === 'finalizat' ? 'Proiect finalizat' : 'Proiect în derulare'} titlu={p.data.titlu} />
+  <div class="container-site grid gap-12 py-10 lg:grid-cols-[1fr_20rem]">
+    <article>
+      {p.data.imagine && <img src={url(p.data.imagine)} alt="" class="mb-8 aspect-[16/9] w-full max-w-[68ch] rounded-brand object-cover" />}
+      <div class="prose-smart"><Content /></div>
+    </article>
+    <aside class="h-fit space-y-4 rounded-brand border border-line p-6 text-[15px]">
+      {fise.map(([k, v]) => <div><p class="text-muted">{k}</p><p class="text-ink">{v}</p></div>)}
+      {p.data.documente.map((d) => <a class="block font-semibold text-blue-dark underline" href={url(d.fisier)}>{d.titlu}</a>)}
+      <a href={url('/proiecte')} class="block font-display text-[14px] font-semibold text-blue-dark">Toate proiectele</a>
     </aside>
   </div>
 </Base>

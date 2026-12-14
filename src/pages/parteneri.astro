@@ -1,12 +1,21 @@
 ---
+import { url } from '../lib/site';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { parteneri } from '../data/echipa';
+import { contact } from '../data/site';
 ---
 <Base titlu="Parteneri">
-  <PageHeader titlu="Parteneri" subtitlu="" />
+  <PageHeader titlu="Parteneri" subtitlu="Instituții publice, organizații și companii alături de care am implementat proiecte." />
   <section class="container-site py-12">
-    <div class="prose-smart">
-      <p>Conținut de completat (sau importat din site-ul actual cu <code>npm run import:wp</code>).</p>
-    </div>
+    <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-brand bg-line sm:grid-cols-3 lg:grid-cols-6">
+      {parteneri.map((p) => (
+        <li class="grid place-items-center bg-white p-6"><img src={url(p)} alt="Logo partener" loading="lazy" class="max-h-20 w-auto object-contain" /></li>
+      ))}
+    </ul>
+    <h2 class="mt-16 text-[1.6rem] font-bold">Parteneri regionali</h2>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+      {contact.parteneriRegionali.map((p) => <li class="rounded-brand border border-line p-5"><span class="block text-[15px]">{p.oras}</span><span class="font-display text-lg font-semibold text-ink">{p.nume}</span></li>)}
+    </ul>
   </section>
 </Base>

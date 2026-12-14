@@ -1,5 +1,6 @@
 # Publică varianta de TEST pe GitHub Pages la fiecare push pe ramura main.
 # Adresa: https://florentina-smart.github.io/smart-org-ro/
+# Lista de finanțări se preia din finantari.smart.org.ro la fiecare build.
 # Site-ul de test are noindex (Google nu îl indexează) și o bandă „Variantă de test”.
 name: Test – GitHub Pages
 
@@ -7,6 +8,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Reconstruiește zilnic (07:17 ora României), ca lista de finanțări să fie la zi.
+    - cron: '17 5 * * *'
 
 permissions:
   contents: read

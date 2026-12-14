@@ -1,54 +1,66 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/open-sans";
+@import "@fontsource-variable/montserrat";
 
 /*
-  Identitatea vizuală SMART — schimbați culorile aici și se schimbă tot site-ul.
-  Sunt valori provizorii, de înlocuit cu culorile oficiale din logo.
+  Identitatea vizuală SMART (preluată de pe smart.org.ro și din finantari.smart.org.ro):
+  bleumarin #0c1239, albastru #00baff (închis la #0087c7 când are text alb pe el),
+  albastrul siglei #007ac0, verde #36b04a, titluri #222, text gri.
+  Fonturi: Montserrat pentru titluri și cifre, Open Sans pentru text.
 */
 @theme {
-  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Open Sans Variable", "Open Sans", Arial, sans-serif;
+  --font-display: "Montserrat Variable", Montserrat, Arial, sans-serif;
 
-  --color-ink: #13232b;        /* text principal */
-  --color-muted: #5b6b73;      /* text secundar */
-  --color-paper: #f7f6f2;      /* fundal */
-  --color-line: #e3e1da;       /* linii, borduri */
+  --color-navy: #0c1239;
+  --color-navy-2: #1d2a6e;
+  --color-slate: #3f4463;
+  --color-blue: #00baff;
+  --color-blue-dark: #0087c7;
+  --color-logo: #007ac0;
+  --color-sky: #eaf8ff;
+  --color-green: #36b04a;
+  --color-green-dark: #2e9a42;
+  --color-ink: #222222;
+  --color-muted: #5f636d;
+  --color-line: #e3e6ec;
+  --color-panel: #f5f7fa;
+  --color-urgent: #c0392b;
 
-  --color-brand-50: #eef6f6;
-  --color-brand-100: #d3e9e9;
-  --color-brand-500: #1d7a7a;
-  --color-brand-700: #145a5c;
-  --color-brand-900: #0c3436;
-
-  --color-accent: #f2a541;     /* butoane de acțiune */
-  --color-accent-ink: #3a2405;
-
-  --color-ok: #2f7d32;
-  --color-warn: #b26a00;
-  --color-off: #8a8f93;
+  --radius-brand: 6px;
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-paper text-ink font-sans antialiased; }
-  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
-  h1, h2, h3 { @apply tracking-tight text-balance; }
+  body { @apply bg-white font-sans text-[16px] leading-relaxed text-muted antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-ink text-balance; letter-spacing: -0.015em; }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+  ::selection { background: var(--color-sky); color: var(--color-navy); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 }
 
-/* Clase proprii (Tailwind v4: @utility permite și variante, ex. hover:, sm:) */
-@utility container-site { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors; }
-@utility btn-accent { @apply btn bg-accent text-accent-ink hover:brightness-95; }
-@utility btn-brand { @apply btn bg-brand-700 text-white hover:bg-brand-900; }
-@utility btn-ghost { @apply btn border border-line bg-white hover:border-brand-500; }
-@utility card { @apply rounded-2xl border border-line bg-white p-6 transition-shadow hover:shadow-md; }
+@utility container-site { @apply mx-auto w-full max-w-[72rem] px-5 sm:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-brand px-5 py-3 font-display text-[15px] font-semibold transition-colors; }
+@utility btn-primary { @apply btn bg-navy text-white hover:bg-blue-dark; }
+@utility btn-blue { @apply btn bg-blue-dark text-white hover:bg-navy; }
+@utility btn-outline { @apply btn border border-line bg-white text-navy hover:border-blue; }
+@utility btn-on-dark { @apply btn border border-white/30 text-white hover:bg-white/10; }
+@utility chip { @apply inline-flex items-center rounded-full bg-panel px-2.5 py-0.5 text-[13px] font-semibold text-slate; }
 
 @layer components {
-  .prose-smart { @apply max-w-3xl leading-relaxed text-ink; }
-  .prose-smart h2 { @apply mt-10 mb-3 text-2xl font-bold; }
-  .prose-smart h3 { @apply mt-8 mb-2 text-xl font-semibold; }
+  .prose-smart { @apply max-w-[68ch] text-[17px] leading-[1.75]; }
+  .prose-smart h2 { @apply mt-10 mb-3 text-[1.5rem] font-bold; }
+  .prose-smart h3 { @apply mt-8 mb-2 text-[1.2rem] font-semibold; }
   .prose-smart p, .prose-smart ul, .prose-smart ol { @apply mb-4; }
-  .prose-smart ul { @apply list-disc pl-6; }
+  .prose-smart ul { @apply list-disc pl-6 marker:text-blue; }
   .prose-smart ol { @apply list-decimal pl-6; }
-  .prose-smart a { @apply text-brand-700 underline underline-offset-2; }
-  .prose-smart code { @apply rounded bg-brand-50 px-1 py-0.5 text-sm; }
+  .prose-smart li { @apply mb-1.5; }
+  .prose-smart a { @apply text-blue-dark underline underline-offset-2; }
+  .prose-smart strong, .prose-smart b { @apply text-ink; }
 }
+
+/* Unica animație a site-ului: rândurile cu termene intră pe rând la încărcare */
+@keyframes rand-intra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.termen-rand { animation: rand-intra .5s cubic-bezier(.2,.7,.2,1) both; }

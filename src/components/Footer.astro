@@ -1,41 +1,38 @@
 ---
+import { contact } from '../data/site';
 import { url } from '../lib/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const an = new Date().getFullYear();
 ---
-<footer class="mt-20 bg-brand-900 text-brand-100">
-  <div class="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+<footer class="mt-24 bg-navy text-[15px] text-white/75">
+  <div class="container-site grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
     <div>
-      <p class="text-lg font-extrabold text-white">Centrul de Dezvoltare SMART</p>
-      <p class="mt-2 text-sm">Consultanță pentru fonduri europene, mentorat și consiliere juridică pentru proiecte finanțate.</p>
+      <img src={`${base}/smart-logo-alb.svg`} alt="SMART" width="110" height="44" class="h-11 w-auto" />
+      <p class="mt-5 max-w-xs">Asociația Centrul de Dezvoltare SMART. Consultanță pentru fonduri nerambursabile, proiecte cu impact în comunitate, cursuri și mentorat.</p>
+      <p class="mt-4 text-[13px] text-white/50">CUI {contact.cui}</p>
     </div>
+    {contact.birouri.map((b) => (
+      <div>
+        <h2 class="font-display text-base font-semibold text-white">Biroul {b.oras}</h2>
+        <p class="mt-3">{b.adresa}</p>
+        <a class="mt-1 block hover:text-white" href={`tel:${b.telefon.replace(/\s/g, '')}`}>{b.telefon}</a>
+      </div>
+    ))}
     <div>
-      <p class="font-semibold text-white">Birouri</p>
-      <ul class="mt-2 space-y-1 text-sm">
-        <li>Galați <span class="opacity-60">— adresa de completat</span></li>
-        <li>București <span class="opacity-60">— adresa de completat</span></li>
+      <h2 class="font-display text-base font-semibold text-white">Scrie-ne</h2>
+      <a class="mt-3 block hover:text-white" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+        {contact.social.map((s) => <li><a class="underline-offset-4 hover:text-white hover:underline" href={s.url} rel="noopener">{s.nume}</a></li>)}
       </ul>
-    </div>
-    <div>
-      <p class="font-semibold text-white">Linkuri utile</p>
-      <ul class="mt-2 space-y-1 text-sm">
-        <li><a class="hover:text-white" href={url('/finantari')}>Finanțări active</a></li>
-        <li><a class="hover:text-white" href={url('/proiecte')}>Proiecte</a></li>
-        <li><a class="hover:text-white" href={url('/achizitii')}>Anunțuri achiziții</a></li>
-        <li><a class="hover:text-white" href={url('/confidentialitate')}>Politica de confidențialitate</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="font-semibold text-white">Newsletter</p>
-      <p class="mt-2 text-sm">Primiți apelurile de finanțare noi pe e-mail.</p>
-      <!-- Înlocuiți action cu adresa formularului din serviciul vostru de newsletter (Mailchimp, Brevo etc.) -->
-      <form class="mt-3 flex gap-2" action="#" method="post">
-        <label class="sr-only" for="nl-email">Adresa de e-mail</label>
-        <input id="nl-email" type="email" required placeholder="email@exemplu.ro" class="min-w-0 flex-1 rounded-full border-0 bg-white/10 px-4 py-2 text-sm text-white placeholder:text-brand-100/60" />
-        <button class="btn-accent px-4" type="submit">Abonare</button>
-      </form>
     </div>
   </div>
   <div class="border-t border-white/10">
-    <div class="container-site py-5 text-xs opacity-70">© {an} Centrul de Dezvoltare SMART</div>
+    <div class="container-site flex flex-wrap justify-between gap-4 py-5 text-[13px] text-white/50">
+      <span>© {an} Centrul de Dezvoltare SMART</span>
+      <span class="flex gap-5">
+        <a class="hover:text-white" href={url('/confidentialitate')}>Confidențialitate</a>
+        <a class="hover:text-white" href={url('/contact')}>Contact</a>
+      </span>
+    </div>
   </div>
 </footer>

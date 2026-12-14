@@ -1,12 +1,16 @@
 ---
-interface Props { titlu: string; subtitlu?: string; eticheta?: string }
-const { titlu, subtitlu, eticheta } = Astro.props;
+// Antetul paginilor interioare: titlu, text scurt, curba din siglă ca element grafic.
+interface Props { titlu: string; subtitlu?: string; motto?: string }
+const { titlu, subtitlu, motto } = Astro.props;
 ---
-<section class="border-b border-line bg-white">
-  <div class="container-site py-14 sm:py-20">
-    {eticheta && <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-500">{eticheta}</p>}
-    <h1 class="max-w-3xl text-4xl font-extrabold sm:text-5xl">{titlu}</h1>
-    {subtitlu && <p class="mt-4 max-w-2xl text-lg text-muted">{subtitlu}</p>}
+<section class="relative overflow-hidden bg-panel">
+  <svg class="pointer-events-none absolute -bottom-1 left-0 h-16 w-full text-white" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 64V44C260 14 560 4 860 22c130 8 240 20 340 32v10Z" fill="currentColor" />
+  </svg>
+  <div class="container-site relative pb-20 pt-14 sm:pb-24 sm:pt-16">
+    {motto && <p class="mb-3 font-display text-[15px] font-bold text-blue-dark">{motto}</p>}
+    <h1 class="max-w-[22ch] text-[2.1rem] font-bold leading-[1.12] sm:text-[2.75rem]">{titlu}</h1>
+    {subtitlu && <p class="mt-4 max-w-[60ch] text-lg">{subtitlu}</p>}
     <slot />
   </div>
 </section>

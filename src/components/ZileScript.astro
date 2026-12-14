@@ -1,0 +1,12 @@
+<script>
+  // Calculează „mai sunt N zile” în browser, ca textul să fie corect în fiecare zi, nu doar în ziua build-ului.
+  const azi = new Date();
+  document.querySelectorAll<HTMLElement>('[data-zile]').forEach((el) => {
+    const t = new Date(el.dataset.zile + 'T23:59:59');
+    const z = Math.ceil((t.getTime() - azi.getTime()) / 86400000);
+    const mod = el.dataset.mod;
+    if (mod === 'numar') { el.textContent = z < 0 ? '–' : String(z); return; }
+    if (mod === 'eticheta') { el.textContent = z === 1 ? 'zi rămasă' : z < 0 ? 'închis' : 'zile rămase'; return; }
+    el.textContent = z < 0 ? '(închis)' : z === 0 ? '(azi)' : z === 1 ? '(mâine)' : `(${z} zile)`;
+  });
+</script>

@@ -1,12 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+const articole = [
+  ['Personal Branding – ciclul de viață al conținutului', 'Pentru un personal branding credibil și influent, ai nevoie de conținut remarcabil. O diagramă cu etapele prin care trece conținutul tău.'],
+  ['8 tool-uri folositoare pentru orice start-up', 'Instrumente care te ajută să pornești și să conduci afacerea mai ușor, chiar fără experiență sau resurse mari.'],
+  ['Top 8 tool-uri pentru social media', 'De la Google Trends la planificarea postărilor: instrumente gratuite pentru prezența online a afacerii.'],
+  ['Forumul Anual SUERD de la București, ediția a 8-a', 'Echipa SMART a participat, în perioada 26–28 iunie 2019, la Forumul Strategiei UE pentru regiunea Dunării.'],
+  ['Conferința Innovative Enterprise Week 2019', 'Echipa SMART a participat, în perioada 19–21 iunie 2019, la conferința Innovative Enterprise Week.'],
+];
 ---
 <Base titlu="SMART 500">
-  <PageHeader titlu="SMART 500" subtitlu="" />
+  <PageHeader titlu="SMART 500" subtitlu="Articole și resurse pentru antreprenori." />
   <section class="container-site py-12">
-    <div class="prose-smart">
-      <p>Conținut de completat (sau importat din site-ul actual cu <code>npm run import:wp</code>).</p>
-    </div>
+    <ul class="grid gap-6 md:grid-cols-2">
+      {articole.map(([t, d]) => <li class="rounded-brand border border-line p-6"><h2 class="text-lg font-semibold">{t}</h2><p class="mt-2">{d}</p></li>)}
+    </ul>
   </section>
 </Base>
