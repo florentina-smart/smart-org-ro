@@ -1,12 +1,25 @@
 <script>
-  // Calculează „mai sunt N zile” în browser, ca textul să fie corect în fiecare zi, nu doar în ziua build-ului.
-  const azi = new Date();
+  // Zilele rămase se calculează în browser, ca să fie corecte în fiecare zi, nu doar în ziua build-ului.
+  const azi = new Date(); azi.setHours(0, 0, 0, 0);
   document.querySelectorAll<HTMLElement>('[data-zile]').forEach((el) => {
-    const t = new Date(el.dataset.zile + 'T23:59:59');
-    const z = Math.ceil((t.getTime() - azi.getTime()) / 86400000);
+    const z = Math.round((new Date(el.dataset.zile + 'T00:00:00').getTime() - azi.getTime()) / 86400000);
     const mod = el.dataset.mod;
     if (mod === 'numar') { el.textContent = z < 0 ? '–' : String(z); return; }
     if (mod === 'eticheta') { el.textContent = z === 1 ? 'zi rămasă' : z < 0 ? 'închis' : 'zile rămase'; return; }
-    el.textContent = z < 0 ? '(închis)' : z === 0 ? '(azi)' : z === 1 ? '(mâine)' : `(${z} zile)`;
+    const text = z < 0 ? 'Expirat' : z === 0 ? 'Ultima zi' : z === 1 ? 'Mâine' : `${z} zile`;
+    if (el.classList.contains('termen-badge')) {
+      el.textContent = text;
+      if (z <= 7) el.classList.add('!bg-urgent', '!text-white');
+      else if (z <= 30) el.classList.add('!bg-[#FEF3C7]', '!text-[#854D0E]');
+    } else el.textContent = `(${text.toLowerCase()})`;
   });
+  // „Ce se poate finanța”
+  document.querySelectorAll<HTMLButtonElement>('.ce-se-finanteaza').forEach((b) => b.addEventListener('click', () => {
+    const p = b.nextElementSibling as HTMLElement;
+    const deschis = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!deschis));
+    b.querySelector('svg')!.style.transform = deschis ? '' : 'rotate(180deg)';
+    p.classList.toggle('hidden', deschis);
+    if (!deschis) p.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 250 });
+  }));
 </script>

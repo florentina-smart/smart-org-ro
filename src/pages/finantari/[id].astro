@@ -1,51 +1,136 @@
 ---
+// Pagina unui apel: aceleași informații ca pe finantari.smart.org.ro/apel.html,
+// cu fotografie, rezumat vizual, cuprins și formularul de înscriere Bitrix24 (formularul CRM nr. 14).
 import Base from '../../layouts/Base.astro';
-import PageHeader from '../../components/PageHeader.astro';
+import ApelCard from '../../components/ApelCard.astro';
 import ZileScript from '../../components/ZileScript.astro';
+import FormularInscriere from '../../components/FormularInscriere.astro';
 import { getFinantari, formatTermen, type Apel } from '../../lib/finantari';
-import { linkuriExterne } from '../../data/site';
+import { imagineApel, culoare } from '../../lib/imagini-finantari';
 import { url } from '../../lib/site';
 
 export async function getStaticPaths() {
   const { apeluri } = await getFinantari();
-  return apeluri.map((a) => ({ params: { id: a.id }, props: { a } }));
+  return apeluri.map((a) => ({ params: { id: a.id }, props: { a, toate: apeluri } }));
 }
-const { a } = Astro.props as { a: Apel };
+const { a, toate } = Astro.props as { a: Apel; toate: Apel[] };
 const s = a.sinteza;
+const sectiuni = s?.sectiuni ?? [];
+const slug = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const azi = new Date().toISOString().slice(0, 10);
+const similare = toate
+  .filter((x) => x.id !== a.id && (!x.termen || x.termen >= azi) && (x.program === a.program || (a.regiune && x.regiune === a.regiune)))
+  .slice(0, 3);
+const imagine = imagineApel(a);
 ---
-<Base titlu={a.titlu} descriere={a.descriere?.slice(0, 160)}>
-  <PageHeader titlu={a.titlu}>
-    <div class="mt-5 flex flex-wrap gap-2">
-      <span class="chip bg-white">{a.program}</span>
-      {a.regiune && <span class="chip bg-sky text-navy">{a.regiune}</span>}
+<Base titlu={a.titlu} descriere={a.descriere?.slice(0, 160)} imagine={imagine}>
+  <!-- ANTET cu fotografie -->
+  <section class="relative overflow-hidden bg-navy text-white">
+    <img src={url(imagine)} alt="" class="kenburns absolute inset-0 size-full object-cover opacity-45" />
+    <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/30"></div>
+    <div class="container-site relative pb-28 pt-10 sm:pb-32">
+      <a href={url('/finantari')} class="inline-flex items-center gap-2 font-ui text-[13px] font-semibold text-white/75 transition-colors hover:text-cyan">
+        <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg> Toate finanțările active
+      </a>
+      <div class="mt-8 flex flex-wrap gap-2" data-reveal>
+        <span class:list={['chip', culoare(a.program)]}>{a.program}</span>
+        {a.regiune && <span class="chip bg-white/15 text-white backdrop-blur">{a.regiune}</span>}
+        <span class="chip bg-green text-white"><span class="size-1.5 rounded-full bg-white puls"></span>Deschis</span>
+      </div>
+      <h1 class="mt-4 max-w-[28ch] text-[1.9rem] font-bold leading-[1.15] text-white sm:text-[2.7rem]" data-reveal style="--d:80ms">{a.titlu}</h1>
     </div>
-  </PageHeader>
+  </section>
 
-  <div class="container-site grid gap-12 py-10 lg:grid-cols-[1fr_20rem]">
-    <article class="prose-smart">
-      {a.descriere && <p class="text-lg">{a.descriere}</p>}
-      {s?.obiectiv && <><h2>Obiectiv</h2><p>{s.obiectiv}</p></>}
-      {s?.sectiuni?.map((sec) => (
-        <>
-          <h2>{sec.titlu}</h2>
-          {sec.blocuri.map((b) => b.ul ? <ul>{b.ul.map((li) => <li>{li}</li>)}</ul> : b.b ? <p><strong>{b.b}</strong></p> : <p>{b.p}</p>)}
-        </>
-      ))}
-      <p class="mt-10 text-[15px] text-muted">Sinteză realizată de Centrul de Dezvoltare SMART. Documentele oficiale ale apelului prevalează.</p>
+  <!-- REZUMAT în cifre, peste antet -->
+  <div class="container-site relative z-10 -mt-20">
+    <div class="grid overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-30px_rgba(12,18,57,.45)] sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      <div class="border-b border-line p-5 sm:border-r lg:border-b-0">
+        <p class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Termen limită</p>
+        {a.termen ? (
+          <>
+            <p class="mt-1 font-ui text-lg font-extrabold text-ink">{formatTermen(a.termen)}</p>
+            <span class="termen-badge mt-1 inline-block rounded-full bg-panel px-2.5 py-0.5 font-ui text-[12px] font-bold" data-zile={a.termen}></span>
+          </>
+        ) : <p class="mt-1 font-ui text-lg font-extrabold text-ink">Depunere continuă</p>}
+      </div>
+      <div class="border-b border-line p-5 lg:border-b-0 lg:border-r">
+        <p class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Valoare / proiect</p>
+        <p class="mt-1 font-ui text-[15px] font-extrabold leading-snug text-blue">{a.suma ?? '—'}</p>
+      </div>
+      <div class="border-b border-line p-5 sm:border-b-0 sm:border-r">
+        <p class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Perioada de depunere</p>
+        <p class="mt-1 text-[14px] text-ink">{s?.perioada ?? '—'}</p>
+      </div>
+      <div class="p-5">
+        <p class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Beneficiari eligibili</p>
+        <p class="mt-1 line-clamp-4 text-[14px] text-ink">{a.beneficiari ?? '—'}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <article>
+      {a.descriere && (
+        <section id="pe-scurt" class="scroll-mt-28" data-reveal>
+          <h2 class="titlu-sectiune linie text-[1.6rem] sm:text-[1.8rem]">Pe scurt</h2>
+          <p class="mt-5 max-w-[68ch] text-[17px] leading-[1.8] text-ink">{a.descriere}</p>
+        </section>
+      )}
+
+      {(s?.program || s?.obiectiv) && (
+        <div class="mt-8 rounded-[12px] border-l-4 border-cyan bg-sky p-5 text-[15px] leading-relaxed text-ink" data-reveal>
+          {s?.program && <p class="font-ui text-[13px] font-bold uppercase tracking-wide text-blue">{s.program}</p>}
+          {s?.obiectiv && <p class="mt-2">{s.obiectiv}</p>}
+        </div>
+      )}
+
+      {sectiuni.length > 0 && (
+        <nav class="mt-10 rounded-[12px] bg-panel p-5" aria-label="Cuprins" data-reveal>
+          <p class="font-ui text-[12px] font-bold uppercase tracking-widest text-muted">Pe această pagină</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {sectiuni.map((sec) => <li><a href={`#${slug(sec.titlu)}`} class="block rounded-full bg-white px-3.5 py-1.5 font-ui text-[13px] font-semibold text-blue transition-colors hover:bg-cyan hover:text-white">{sec.titlu}</a></li>)}
+          </ul>
+        </nav>
+      )}
+
+      <div class="prose-smart mt-4">
+        {sectiuni.map((sec) => (
+          <section id={slug(sec.titlu)} class="scroll-mt-28">
+            <h2>{sec.titlu}</h2>
+            {sec.blocuri.map((b) => b.ul ? <ul>{b.ul.map((li) => <li>{li}</li>)}</ul> : b.b ? <p><strong>{b.b}</strong></p> : <p>{b.p}</p>)}
+          </section>
+        ))}
+      </div>
+
+      <!-- Cum te ajutăm -->
+      <section class="mt-14 rounded-[14px] bg-navy p-7 text-white sm:p-9" data-reveal>
+        <h2 class="text-2xl font-bold text-white">Cum te ajutăm</h2>
+        <ol class="mt-6 grid gap-5 sm:grid-cols-3">
+          {['Verificăm gratuit eligibilitatea firmei sau instituției tale pentru acest apel.', 'Îți trimitem fișa de sinteză a apelului și grila de evaluare, pregătite de consultanții SMART.', 'Stabilim împreună investiția, bugetul și documentele necesare până la termenul de depunere.'].map((t, i) => (
+            <li class="rounded-[10px] bg-white/10 p-5">
+              <span class="grid size-9 place-items-center rounded-full bg-cyan font-ui font-extrabold">{i + 1}</span>
+              <p class="mt-3 text-[15px] text-white/90">{t}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <p class="mt-6 text-[13px]">Informațiile sunt un rezumat orientativ, actualizat zilnic din sursele oficiale. Condițiile complete și eventualele modificări se regăsesc în ghidul solicitantului și pe <a href={a.url} target="_blank" rel="noopener" class="text-blue underline">pagina oficială a apelului</a>.</p>
     </article>
 
-    <aside class="h-fit space-y-5 rounded-brand border border-line p-6 text-[15px] lg:sticky lg:top-24">
-      <div>
-        <p class="text-muted">Termen</p>
-        <p class="font-semibold text-ink">{a.termen ? <>{formatTermen(a.termen)} <span class="font-normal text-urgent" data-zile={a.termen}></span></> : 'Depunere continuă'}</p>
-      </div>
-      {a.suma && <div><p class="text-muted">Valoare</p><p class="font-semibold text-ink">{a.suma}</p></div>}
-      {a.beneficiari && <div><p class="text-muted">Beneficiari</p><p class="text-ink">{a.beneficiari}</p></div>}
-      {s?.perioada && <div><p class="text-muted">Perioada de depunere</p><p class="text-ink">{s.perioada}</p></div>}
-      <a href={a.url} target="_blank" rel="noopener" class="block font-semibold text-blue underline underline-offset-2">Pagina oficială a apelului</a>
-      <a href={linkuriExterne.verificaEligibilitatea} class="btn-blue w-full">Verifică eligibilitatea</a>
-      <a href={url('/finantari')} class="block text-center font-display text-[14px] font-semibold text-blue">Înapoi la toate finanțările</a>
+    <aside class="lg:sticky lg:top-28 lg:h-fit">
+      <FormularInscriere a={a} />
     </aside>
   </div>
+
+  {similare.length > 0 && (
+    <section class="bg-panel py-16">
+      <div class="container-site">
+        <h2 class="titlu-sectiune linie" data-reveal>Alte apeluri care te-ar putea interesa</h2>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {similare.map((x) => <ApelCard a={x} />)}
+        </div>
+      </div>
+    </section>
+  )}
   <ZileScript />
 </Base>

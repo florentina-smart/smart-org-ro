@@ -1,0 +1,74 @@
+---
+// Formularul de înscriere pentru un apel: același formular CRM Bitrix24 (nr. 14) ca pe finantari.smart.org.ro.
+// Apelul se trimite în CRM ca proprietăți ale formularului și în câmpul „Detalii suplimentare” (ascuns vizitatorului).
+// Setările de mai jos sunt copiate din apel.html al platformei de finanțări; dacă se schimbă acolo, schimbați-le și aici.
+import type { Apel } from '../lib/finantari';
+import { contact } from '../data/site';
+interface Props { a: Apel }
+const { a } = Astro.props;
+const B24 = {
+  id: 14,
+  form: 'inline/14/68oc86',
+  sign: 'v1:14:site.52bbb7cf188841b249df44434b1aacd5258d03f5537d5ff524751019792b7f9e',
+  loader: 'https://cdn.bitrix24.com/b38423265/crm/form/loader_14.js',
+  campDetalii: 'DYNAMIC_1042_UF_CRM_10_1790782899',
+};
+const apel = { id: a.id, titlu: a.titlu, program: a.program, regiune: a.regiune };
+---
+<div id="inscriere" class="overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_30px_60px_-35px_rgba(12,18,57,.5)]">
+  <div class="relative overflow-hidden bg-blue p-6 text-white">
+    <svg class="pointer-events-none absolute -bottom-6 -right-8 h-28 w-64 text-white/15" viewBox="0 0 260 110" aria-hidden="true"><path d="M0 95C70 45 160 35 260 60" stroke="currentColor" stroke-width="22" fill="none" stroke-linecap="round"/></svg>
+    <h2 class="relative text-[1.3rem] font-bold text-white">Înscrie-te pentru această finanțare</h2>
+    <p class="relative mt-1.5 text-[14px] text-white/85">Lasă-ne datele de contact, iar un consultant SMART te sună pentru a verifica eligibilitatea și pașii următori.</p>
+  </div>
+  <p class="border-b border-line px-6 py-3 text-[13px] text-ink"><span class="block font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Apel selectat</span>{a.titlu}</p>
+  <div id="b24-holder" class="min-h-32 px-3 py-3">
+    <p id="b24-wait" class="px-3 py-2 text-[14px]">Se încarcă formularul…</p>
+  </div>
+  <p class="px-6 pb-5 text-[12px]">Datele intră în sistemul CRM al Centrului de Dezvoltare SMART. Detalii în <a href="https://finantari.smart.org.ro/confidentialitate.html" target="_blank" rel="noopener" class="text-blue underline">Nota de informare privind prelucrarea datelor</a>.</p>
+</div>
+
+<script define:vars={{ B24, apel, email: contact.email }}>
+  const holder = document.getElementById('b24-holder');
+  const wait = document.getElementById('b24-wait');
+  const textApel = `${apel.titlu} (${apel.program}${apel.regiune ? ', ' + apel.regiune : ''})`;
+  const link = location.origin + location.pathname;
+
+  window.addEventListener('b24:form:init', (e) => {
+    const form = e.detail && e.detail.object;
+    if (!form || String(form.identification && form.identification.id) !== String(B24.id)) return;
+    try { form.setProperty('apel', textApel); form.setProperty('apel_id', apel.id); form.setProperty('apel_program', apel.program); form.setProperty('apel_link', link); } catch (_) {}
+    let incercari = 0;
+    (function completeaza() {
+      let nume = [];
+      try { nume = (form.getFields() || []).map((x) => x.name); } catch (_) {}
+      if (!nume.includes(B24.campDetalii)) { if (++incercari < 40) setTimeout(completeaza, 250); return; }
+      try { form.setValues({ [B24.campDetalii]: `${textApel} – ${link}` }); } catch (_) {}
+    })();
+    const ascunde = () => holder.querySelectorAll('.b24-form-field').forEach((fd) => {
+      const lb = fd.querySelector('.b24-form-control-label');
+      if (lb && /Detalii suplimentare/i.test(lb.textContent)) fd.style.display = 'none';
+    });
+    ascunde(); new MutationObserver(ascunde).observe(holder, { childList: true, subtree: true });
+    wait.remove();
+  });
+
+  const s = document.createElement('script');
+  s.setAttribute('data-b24-form', B24.form);
+  s.setAttribute('data-b24-form-telemetry-sign', B24.sign);
+  s.setAttribute('data-skip-moving', 'true');
+  s.text = `(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'${B24.loader}');`;
+  holder.appendChild(s);
+
+  // Dacă formularul nu se încarcă (blocat de extensii sau de rețea), oferim varianta pe e-mail.
+  setTimeout(() => {
+    if (!wait.isConnected) return;
+    const corp = `Doresc informații pentru apelul: ${textApel}\n${link}\n\nNume:\nFirmă / CUI:\nTelefon:\n`;
+    wait.innerHTML = '';
+    wait.append('Formularul nu s-a putut încărca. Scrie-ne la ');
+    const m = document.createElement('a');
+    m.href = `mailto:${email}?subject=${encodeURIComponent('Înscriere finanțare: ' + apel.titlu)}&body=${encodeURIComponent(corp)}`;
+    m.textContent = email; m.className = 'text-blue underline';
+    wait.append(m, ' cu numele apelului, firma, CUI-ul și un telefon.');
+  }, 12000);
+</script>

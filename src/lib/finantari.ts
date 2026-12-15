@@ -15,6 +15,8 @@ export type Apel = {
   suma?: string;
   descriere?: string;
   termen: string | null;
+  deschidere?: string | null;
+  imagine?: string;
   url: string;
   sinteza?: {
     obiectiv?: string;

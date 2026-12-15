@@ -1,28 +1,47 @@
 ---
+// Cardul unui apel de finanțare: fotografie, program, zile rămase, titlu, beneficiari, valoare,
+// „Ce se poate finanța” (se deschide pe loc) și „Informații și înscriere”.
 import type { Apel } from '../lib/finantari';
 import { formatTermen } from '../lib/finantari';
-import { url } from '../lib/site';
+import { imagineApel, culoare } from '../lib/imagini-finantari';
 import { segmente, apartine } from '../lib/segmente';
+import { url } from '../lib/site';
 interface Props { a: Apel }
 const { a } = Astro.props;
 const seg = segmente.filter((x) => apartine(a, x.regula)).map((x) => x.id).join(' ');
 ---
-<article class="relative flex h-full flex-col rounded-[10px] border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan hover:shadow-[0_20px_40px_-24px_rgba(12,18,57,.45)]" data-program={a.program} data-segmente={seg} data-regiune={a.regiune ?? ''} data-cauta={`${a.titlu} ${a.program} ${a.regiune ?? ''} ${a.beneficiari ?? ''}`.toLowerCase()}>
-  <div class="flex flex-wrap gap-1.5">
-    <span class="chip bg-panel text-ink">{a.program}</span>
-    {a.regiune && <span class="chip bg-sky text-blue">{a.regiune}</span>}
+<article class="apel-card group relative flex h-full flex-col overflow-hidden rounded-[14px] border border-line bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan/60 hover:shadow-[0_28px_50px_-30px_rgba(12,18,57,.55)]"
+  data-program={a.program} data-regiune={a.regiune ?? ''} data-segmente={seg} data-termen={a.termen ?? '9999-12-31'}
+  data-cauta={`${a.titlu} ${a.program} ${a.regiune ?? ''} ${a.beneficiari ?? ''} ${a.descriere ?? ''}`.toLowerCase()}>
+  <div class="relative aspect-[16/9] overflow-hidden">
+    <img src={url(imagineApel(a))} alt="" loading="lazy" class="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
+    <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+    <span class:list={['chip absolute left-4 top-4 shadow-sm', culoare(a.program)]}>{a.program}</span>
+    {a.termen && (
+      <span class="termen-badge absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 font-ui text-[12px] font-bold text-ink shadow-sm" data-zile={a.termen}></span>
+    )}
+    {a.regiune && <span class="absolute bottom-3 left-4 font-ui text-[12px] font-semibold text-white drop-shadow">{a.regiune}</span>}
   </div>
-  <h3 class="mt-3 text-[1.05rem] font-bold leading-snug text-ink">
-    <a href={url(`/finantari/${a.id}`)} class="after:absolute after:inset-0 hover:text-blue">{a.titlu}</a>
-  </h3>
-  {a.beneficiari && <p class="mt-2 line-clamp-2 text-[15px]">{a.beneficiari}</p>}
-  <dl class="mt-auto grid gap-3 pt-5 text-[14px] sm:grid-cols-2">
-    {a.suma && <div><dt class="text-muted">Valoare</dt><dd class="font-semibold text-ink">{a.suma}</dd></div>}
-    <div>
-      <dt class="text-muted">Termen</dt>
-      <dd class="font-semibold text-ink">
-        {a.termen ? <>{formatTermen(a.termen)} <span class="font-normal text-urgent" data-zile={a.termen}></span></> : 'Depunere continuă'}
-      </dd>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="text-[1.05rem] font-bold leading-snug text-ink">
+      <a href={url(`/finantari/${a.id}`)} class="transition-colors group-hover:text-blue">{a.titlu}</a>
+    </h3>
+    {a.beneficiari && <p class="mt-2 line-clamp-2 text-[14px]"><span class="font-semibold text-ink">Pentru: </span>{a.beneficiari}</p>}
+    {a.descriere && (
+      <>
+        <button type="button" class="ce-se-finanteaza mt-3 inline-flex items-center gap-1.5 self-start rounded-full border border-cyan/50 bg-sky px-3 py-1 font-ui text-[12px] font-bold text-blue transition-colors hover:bg-cyan hover:text-white aria-expanded:bg-blue aria-expanded:text-white" aria-expanded="false">
+          <svg class="size-3 transition-transform" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 4.5 3 3 3-3"/></svg>
+          Ce se poate finanța
+        </button>
+        <p class="descriere mt-3 hidden rounded-[10px] bg-panel p-3.5 text-[14px] leading-relaxed text-ink">{a.descriere}</p>
+      </>
+    )}
+    <div class="mt-auto pt-5">
+      {a.suma && <p class="font-ui text-[15px] font-extrabold leading-snug text-navy">{a.suma}</p>}
+      <div class="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
+        <span class="font-ui text-[12px] text-muted">{a.termen ? <>Termen<span class="block text-[13px] font-bold text-ink">{formatTermen(a.termen)}</span></> : <span class="font-bold text-ink">Depunere continuă</span>}</span>
+        <a href={url(`/finantari/${a.id}`)} class="btn-cyan shrink-0 px-4 py-2.5 text-[13px]">Informații și înscriere</a>
+      </div>
     </div>
-  </dl>
+  </div>
 </article>
