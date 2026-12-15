@@ -1,80 +1,109 @@
 ---
-// Sliderul de pe prima pagină: apelurile deschise de pe finantari.smart.org.ro (cu fotografiile SMART) și slide-ul Proiecte SMART.
-// Se schimbă singur la 7 secunde; se poate controla cu săgețile, cu bulinele sau prin glisare pe telefon.
+// Prima vedere a site-ului: mesajul SMART (ce facem și pentru cine) rămâne fix, iar în fundal se schimbă
+// fotografiile apelurilor active. Caseta din dreapta arată apelul din fotografia curentă.
+// Se schimbă singur la 7 secunde; se poate controla cu săgețile, cu liniuțele sau prin glisare pe telefon.
 import { caseteSmart } from '../../data/acasa';
+import { linkuriExterne } from '../../data/site';
 import type { Slide } from '../../lib/finantari';
-interface Props { slideuri: Slide[] }
-const { slideuri } = Astro.props;
 import { url } from '../../lib/site';
+interface Props { slideuri: Slide[]; totalActive: number }
+const { slideuri, totalActive } = Astro.props;
 
 const iconite: Record<string, string> = {
   chat: 'M4 5h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2V8a3 3 0 0 1 0-3Zm16 4h0a3 3 0 0 1 2 3v5a2 2 0 0 1-1 2v3l-3-2h-5',
   euro: 'M17 6.5A7 7 0 1 0 17 17.5M4 10h10M4 14h10',
   stea: 'm12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z',
 };
+const sageata = 'M3 8h10m-4-4 4 4-4 4';
 ---
-<section class="relative bg-navy" aria-roledescription="carusel" aria-label="Finanțări și proiecte SMART">
-  <div id="slider" class="relative h-[640px] overflow-hidden sm:h-[680px] lg:h-[720px]">
-    {slideuri.map((s, i) => (
-      <div class:list={['slide absolute inset-0 transition-opacity duration-1000', i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0']} data-index={i} aria-roledescription="slide" aria-label={`${i + 1} din ${slideuri.length}`} aria-hidden={i === 0 ? 'false' : 'true'}>
-        <img src={url(s.imagine)} alt="" class:list={['absolute inset-0 size-full object-cover', i === 0 && 'kenburns']} fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} />
-        <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/10"></div>
-        <div class="container-site relative flex h-full flex-col justify-center pb-40">
-          <div class="slide-text max-w-2xl">
-            <p class="flex flex-wrap items-center gap-3 font-ui text-[13px] font-bold uppercase tracking-[.2em] text-cyan">{s.eticheta}{s.termen && <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] tracking-wider text-white normal-case backdrop-blur">Termen: <span data-zile={s.termen}></span></span>}</p>
-            <h2 class="mt-4 line-clamp-3 text-[2.1rem] font-extrabold leading-[1.08] text-white sm:text-[3rem] lg:text-[3.5rem]">{s.titlu}</h2>
-            <p class="mt-5 line-clamp-3 max-w-xl text-lg text-white/85">{s.text}</p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href={url(s.link)} class="btn-cyan px-7 py-3.5">{s.buton}</a>
-              <a href={url('/finantari')} class="btn-line px-7 py-3.5 text-white">Toate finanțările</a>
-            </div>
-          </div>
+<section class="relative bg-navy" aria-label="Centrul de Dezvoltare SMART">
+  <div id="slider" class="relative overflow-hidden" aria-roledescription="carusel">
+    <!-- Fotografiile din fundal -->
+    <div class="absolute inset-0" aria-hidden="true">
+      {slideuri.map((s, i) => (
+        <img src={url(s.imagine)} alt="" data-foto={i} class:list={['absolute inset-0 size-full object-cover transition-opacity duration-1000', i === 0 ? 'kenburns opacity-100' : 'opacity-0']} fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} />
+      ))}
+      <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/25"></div>
+      <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy to-transparent"></div>
+    </div>
+
+    <div class="container-site relative grid items-end gap-10 pb-36 pt-16 sm:pt-24 lg:min-h-[640px] lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-40">
+      <!-- Mesajul SMART -->
+      <div class="erou-text max-w-2xl self-center">
+        <p class="flex items-center gap-3 font-ui text-[14px] font-semibold text-cyan"><span class="h-0.5 w-8 bg-cyan"></span>Asociația Centrul de Dezvoltare SMART</p>
+        <h1 class="mt-5 text-[2.3rem] font-extrabold leading-[1.06] text-white sm:text-[3.2rem] lg:text-[3.6rem]">Finanțări nerambursabile, de la idee la proiect implementat</h1>
+        <p class="mt-6 max-w-xl text-[1.1rem] leading-relaxed text-white/85">Consultanță în fonduri europene, consiliere juridică și proiecte proprii pentru firme, primării, ONG-uri și fermieri. Cu birouri în București și Galați.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={url('/finantari')} class="btn-cyan px-7 py-3.5">Vezi cele {totalActive} finanțări active</a>
+          <a href={url(linkuriExterne.programare)} class="btn-line px-7 py-3.5 text-white">Programează o consultanță</a>
         </div>
       </div>
-    ))}
 
-    <!-- Comenzi -->
-    <div class="container-site absolute inset-x-0 bottom-44 z-10 flex items-center gap-4 sm:bottom-48">
-      <div class="flex flex-1 gap-2" role="tablist" aria-label="Alege slide-ul">
-        {slideuri.map((s, i) => (
-          <button type="button" role="tab" data-bulina={i} aria-label={s.titlu} aria-selected={i === 0 ? 'true' : 'false'} class="group relative h-1 flex-1 overflow-hidden rounded-full bg-white/25 py-0">
-            <span class="bara absolute inset-0 origin-left scale-x-0 rounded-full bg-cyan"></span>
+      <!-- Apelul din fotografia curentă -->
+      <div class="rounded-[14px] bg-white/10 p-5 text-white ring-1 ring-white/20 backdrop-blur-md sm:p-6">
+        <div class="relative min-h-[178px]">
+          {slideuri.map((s, i) => (
+            <div data-slide={i} class:list={['slide absolute inset-0 transition-opacity duration-500', i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0']} aria-hidden={i === 0 ? 'false' : 'true'} aria-roledescription="slide" aria-label={`${i + 1} din ${slideuri.length}`}>
+              <p class="flex flex-wrap items-center gap-2 font-ui text-[12px] font-semibold">
+                <span class:list={['rounded-full px-2.5 py-0.5', s.termen ? 'bg-green text-white' : 'bg-cyan text-white']}>{s.termen ? 'Apel activ' : 'Proiecte SMART'}</span>
+                <span class="line-clamp-1 text-white/75">{s.eticheta}</span>
+              </p>
+              <p class="mt-3 line-clamp-3 font-display text-[1.3rem] font-bold leading-snug text-white">{s.titlu}</p>
+              {s.text && <p class="mt-2 line-clamp-1 font-ui text-[14px] font-semibold text-cyan">{s.text}</p>}
+              <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3">
+                <a href={url(s.link)} tabindex={i === 0 ? undefined : -1} class="inline-flex items-center gap-2 font-ui text-[14px] font-bold text-white underline-offset-4 hover:underline">
+                  {s.buton}
+                  <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={sageata}/></svg>
+                </a>
+                {s.termen && <span class="rounded-full bg-white px-2.5 py-0.5 font-ui text-[12px] font-bold text-ink" data-zile={s.termen}></span>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="mt-5 flex items-center gap-3 border-t border-white/15 pt-4">
+          <div class="flex flex-1 gap-1.5" role="tablist" aria-label="Alege apelul">
+            {slideuri.map((s, i) => (
+              <button type="button" role="tab" data-bulina={i} aria-label={s.titlu} aria-selected={i === 0 ? 'true' : 'false'} class="relative h-6 flex-1">
+                <span class="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/25"><span class="bara absolute inset-0 origin-left scale-x-0 rounded-full bg-cyan"></span></span>
+              </button>
+            ))}
+          </div>
+          <button type="button" id="slide-pauza" class="grid size-9 place-items-center rounded-full border border-white/30 transition-colors hover:bg-white/10" aria-label="Oprește derularea automată">
+            <svg class="pauza size-3.5" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+            <svg class="porneste hidden size-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5Z"/></svg>
           </button>
-        ))}
+          <button type="button" id="slide-inapoi" class="grid size-9 place-items-center rounded-full border border-white/30 transition-colors hover:bg-white/10" aria-label="Apelul anterior"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button type="button" id="slide-inainte" class="grid size-9 place-items-center rounded-full border border-white/30 transition-colors hover:bg-white/10" aria-label="Apelul următor"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
       </div>
-      <button type="button" id="slide-pauza" class="grid size-10 place-items-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10" aria-label="Oprește derularea automată">
-        <svg class="pauza size-4" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-        <svg class="porneste hidden size-4" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5Z"/></svg>
-      </button>
-      <button type="button" id="slide-inapoi" class="grid size-10 place-items-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10" aria-label="Slide-ul anterior">
-        <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg>
-      </button>
-      <button type="button" id="slide-inainte" class="grid size-10 place-items-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10" aria-label="Slide-ul următor">
-        <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg>
-      </button>
     </div>
   </div>
 
-  <!-- Cele trei casete SMART, peste fotografie, ca pe site-ul actual -->
-  <div class="container-site relative z-10 -mt-40">
-    <div class="grid gap-4 md:grid-cols-3">
+  <!-- Cele trei casete SMART: ce facem -->
+  <div class="container-site relative z-10 -mt-24">
+    <ul class="grid gap-4 md:grid-cols-3 md:gap-5">
       {caseteSmart.map((c, i) => (
-        <a href={url(c.link)} class="group relative overflow-hidden rounded-[10px] bg-violet/85 p-7 text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:bg-blue" data-reveal style={`--d:${200 + i * 120}ms`}>
-          <svg class="size-10 text-cyan transition-colors group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconite[c.icon]} /></svg>
-          <h2 class="mt-4 text-[1.3rem] font-light uppercase leading-tight tracking-wide text-white">{c.titlu}</h2>
-          <p class="mt-2 text-[15px] text-white/80">{c.text}</p>
-          <span class="mt-5 inline-flex items-center gap-2 font-ui text-[13px] font-bold uppercase tracking-wider text-cyan transition-colors group-hover:text-white">
-            {c.buton}
-            <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
-          </span>
-        </a>
+        <li>
+          <a href={url(c.link)} class="group flex h-full flex-col rounded-[14px] border-t-4 border-cyan bg-white p-7 shadow-[0_30px_60px_-30px_rgba(12,18,57,.55)] transition-all duration-300 hover:-translate-y-1.5 hover:bg-blue sm:p-8" data-reveal style={`--d:${150 + i * 110}ms`}>
+            <span class="grid size-14 place-items-center rounded-full bg-sky text-blue transition-colors group-hover:bg-white/15 group-hover:text-white">
+              <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconite[c.icon]} /></svg>
+            </span>
+            <h2 class="mt-5 text-[1.35rem] font-bold leading-tight text-blue transition-colors group-hover:text-white">{c.titlu}</h2>
+            <p class="mt-2.5 text-[15.5px] leading-relaxed text-ink/80 transition-colors group-hover:text-white/85">{c.text}</p>
+            <span class="mt-auto inline-flex items-center gap-2 pt-6 font-ui text-[14px] font-bold text-cyan transition-colors group-hover:text-white">
+              {c.buton}
+              <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={sageata}/></svg>
+            </span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
 <script>
-  const slideuri = [...document.querySelectorAll<HTMLElement>('#slider .slide')];
+  const fotografii = [...document.querySelectorAll<HTMLImageElement>('#slider [data-foto]')];
+  const slideuri = [...document.querySelectorAll<HTMLElement>('#slider [data-slide]')];
   const buline = [...document.querySelectorAll<HTMLButtonElement>('[data-bulina]')];
   const pauzaBtn = document.getElementById('slide-pauza')!;
   const DURATA = 7000;
@@ -82,16 +111,19 @@ const iconite: Record<string, string> = {
   let curent = 0, timer: number | undefined, oprit = faraMiscare;
 
   function arata(n: number) {
-    const vechi = slideuri[curent];
+    const vechi = curent;
     curent = (n + slideuri.length) % slideuri.length;
-    const nou = slideuri[curent];
-    vechi.classList.replace('opacity-100', 'opacity-0'); vechi.classList.add('pointer-events-none'); vechi.setAttribute('aria-hidden', 'true');
-    nou.classList.replace('opacity-0', 'opacity-100'); nou.classList.remove('pointer-events-none'); nou.setAttribute('aria-hidden', 'false');
-    const img = nou.querySelector('img')!; img.classList.remove('kenburns'); void img.offsetWidth; img.classList.add('kenburns');
-    const text = nou.querySelector<HTMLElement>('.slide-text')!;
-    text.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    bulineActive();
-    porneste();
+    fotografii[vechi].classList.replace('opacity-100', 'opacity-0');
+    const foto = fotografii[curent];
+    foto.classList.replace('opacity-0', 'opacity-100');
+    foto.classList.remove('kenburns'); void foto.offsetWidth; foto.classList.add('kenburns');
+    slideuri.forEach((s, i) => {
+      const activ = i === curent;
+      s.classList.toggle('opacity-100', activ); s.classList.toggle('opacity-0', !activ); s.classList.toggle('pointer-events-none', !activ);
+      s.setAttribute('aria-hidden', String(!activ));
+      s.querySelector('a')?.setAttribute('tabindex', activ ? '0' : '-1');
+    });
+    bulineActive(); porneste();
   }
   function bulineActive() {
     buline.forEach((b, i) => {
@@ -122,7 +154,7 @@ const iconite: Record<string, string> = {
   const zona = document.getElementById('slider')!;
   zona.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   zona.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) arata(curent + (dx < 0 ? 1 : -1)); });
-  // pauză cât timp tab-ul nu e vizibil
+  // pauză cât timp tab-ul nu e vizibil sau mouse-ul e pe casetă
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else porneste(); });
 
   bulineActive(); porneste();

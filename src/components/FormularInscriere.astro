@@ -4,8 +4,8 @@
 // Setările de mai jos sunt copiate din apel.html al platformei de finanțări; dacă se schimbă acolo, schimbați-le și aici.
 import type { Apel } from '../lib/finantari';
 import { contact } from '../data/site';
-interface Props { a?: Apel; titlu?: string; text?: string }
-const { a, titlu = 'Înscrie-te pentru această finanțare', text = 'Lasă-ne datele de contact, iar un consultant SMART te sună pentru a verifica eligibilitatea și pașii următori.' } = Astro.props;
+interface Props { a?: Apel; titlu?: string; text?: string; context?: { id: string; titlu: string } }
+const { a, context, titlu = 'Înscrie-te pentru această finanțare', text = 'Lasă-ne datele de contact, iar un consultant SMART te sună pentru a verifica eligibilitatea și pașii următori.' } = Astro.props;
 const B24 = {
   id: 14,
   form: 'inline/14/68oc86',
@@ -15,7 +15,7 @@ const B24 = {
 };
 const apel = a
   ? { id: a.id, titlu: a.titlu, program: a.program, regiune: a.regiune }
-  : { id: 'verificare-eligibilitate', titlu: 'Verificare eligibilitate (fără apel ales)', program: 'General', regiune: null };
+  : { id: context?.id ?? 'verificare-eligibilitate', titlu: context?.titlu ?? 'Verificare eligibilitate (fără apel ales)', program: 'General', regiune: null };
 ---
 <div id="inscriere" class="overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_30px_60px_-35px_rgba(12,18,57,.5)]">
   <div class="relative overflow-hidden bg-blue p-6 text-white">

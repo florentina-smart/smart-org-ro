@@ -3,8 +3,6 @@
 const U = 'https://www.smart.org.ro/wp-content/uploads/';
 const W = 'https://www.smart.org.ro/';
 
-// Slide-ul de final al sliderului (celelalte slide-uri sunt apelurile deschise de pe finantari.smart.org.ro)
-export const slideProiecte = { eticheta: 'Proiecte SMART', titlu: 'Pentru sprijinirea comunității', text: 'Ca să dezvoltăm afaceri și oameni de succes, pentru că este posibil, firesc pentru o societate care se respectă și, cel mai important, SMART.', imagine: U + 'slide2-3x.jpg', link: '/proiecte', buton: 'Descoperă proiectele' };
 
 export const caseteSmart = [
   { titlu: 'Consultanță fonduri europene', text: 'Accesează fonduri nerambursabile cu sprijinul consultanților noștri.', link: '/servicii/consultanta-fonduri-europene', buton: 'Consultanță', icon: 'chat' },

@@ -1,5 +1,5 @@
 ---
-import { meniu } from '../data/navigatie';
+import { meniu, iconiteMeniu } from '../data/navigatie';
 import { linkuriExterne, contact } from '../data/site';
 import { url } from '../lib/site';
 
@@ -34,22 +34,46 @@ const [galati, bucuresti] = contact.birouri;
 
     <nav aria-label="Meniu principal" class="hidden xl:block">
       <ul class="flex items-center font-ui text-[13.5px] font-semibold uppercase tracking-wide text-ink">
-        {meniu.map((item) => (
-          <li class="group relative">
+        {meniu.map((item, i) => (
+          <li class="meniu-item group relative">
             <a
               href={url(item.href)}
-              class:list={['relative block px-3.5 py-7 transition-colors hover:text-blue', activ(item.href) && 'text-blue']}
+              class:list={['relative flex items-center gap-1.5 px-3.5 py-7 transition-colors hover:text-blue group-focus-within:text-blue', activ(item.href) && 'text-blue']}
               aria-current={activ(item.href) ? 'page' : undefined}
+              aria-haspopup={item.copii ? 'true' : undefined}
             >
               {item.label}
+              {item.copii && <svg class="size-3 text-muted transition-transform duration-300 group-hover:rotate-180 group-hover:text-cyan group-focus-within:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>}
               <span class:list={['absolute inset-x-3.5 bottom-5 h-0.5 origin-left bg-cyan transition-transform duration-300 group-hover:scale-x-100', activ(item.href) ? 'scale-x-100' : 'scale-x-0']}></span>
             </a>
             {item.copii && (
-              <ul class="invisible absolute left-0 top-full min-w-64 translate-y-2 rounded-brand border-t-2 border-cyan bg-white py-2 opacity-0 shadow-[0_18px_40px_-12px_rgba(12,18,57,.3)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                {item.copii.map((c) => (
-                  <li><a href={url(c.href)} class="block px-5 py-2.5 font-sans text-[15px] font-normal normal-case tracking-normal text-ink transition-colors hover:bg-panel hover:pl-6 hover:text-blue">{c.label}</a></li>
-                ))}
-              </ul>
+              <div class:list={['panou-meniu invisible absolute top-full z-50 w-[620px] translate-y-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100', i < 3 ? 'left-0' : 'right-0']}>
+                <div class="grid grid-cols-[1fr_220px] overflow-hidden rounded-[14px] bg-white font-sans normal-case tracking-normal shadow-[0_30px_70px_-25px_rgba(12,18,57,.45)] ring-1 ring-line">
+                  <ul class="p-3">
+                    {item.copii.map((c) => (
+                      <li>
+                        <a href={url(c.href)} class="group/l flex items-start gap-3.5 rounded-[10px] p-3 transition-colors hover:bg-panel">
+                          <span class="grid size-10 shrink-0 place-items-center rounded-[10px] bg-sky text-blue transition-colors group-hover/l:bg-blue group-hover/l:text-white">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconiteMeniu[c.icon ?? 'lista']} /></svg>
+                          </span>
+                          <span class="min-w-0">
+                            <span class="block font-ui text-[14.5px] font-bold text-ink transition-colors group-hover/l:text-blue">{c.label}</span>
+                            {c.descriere && <span class="mt-0.5 block text-[13px] leading-snug text-muted">{c.descriere}</span>}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  {item.recomandare && (
+                    <a href={url(item.recomandare.href)} class="group/r relative flex flex-col justify-end overflow-hidden bg-navy p-6 text-white">
+                      <svg class="pointer-events-none absolute -right-10 top-6 h-28 w-60 text-cyan/30" viewBox="0 0 260 110" aria-hidden="true"><path d="M0 95C70 45 160 35 260 60" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+                      <span class="relative block font-ui text-[16px] font-bold leading-snug text-white">{item.recomandare.titlu}</span>
+                      <span class="relative mt-2 block text-[13.5px] leading-snug text-white/75">{item.recomandare.text}</span>
+                      <span class="relative mt-5 inline-flex self-start rounded-brand bg-cyan px-4 py-2 font-ui text-[13px] font-bold text-white transition-colors group-hover/r:bg-white group-hover/r:text-blue">{item.recomandare.buton}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
             )}
           </li>
         ))}
@@ -65,10 +89,28 @@ const [galati, bucuresti] = contact.birouri;
 
   <div id="meniu-mobil" hidden class="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-white px-5 pb-8 pt-2 xl:hidden">
     <ul>
-      {meniu.map((item) => (
-        <li class="border-b border-line py-1">
-          <a href={url(item.href)} class="block py-2.5 font-ui text-[15px] font-semibold uppercase tracking-wide text-ink">{item.label}</a>
-          {item.copii && <ul class="mb-2 pl-3">{item.copii.map((c) => <li><a href={url(c.href)} class="block py-1.5 text-[15px]">{c.label}</a></li>)}</ul>}
+      {meniu.map((item, i) => (
+        <li class="border-b border-line">
+          <div class="flex items-center justify-between">
+            <a href={url(item.href)} class:list={['block flex-1 py-3.5 font-ui text-[15px] font-semibold uppercase tracking-wide', activ(item.href) ? 'text-blue' : 'text-ink']}>{item.label}</a>
+            {item.copii && (
+              <button type="button" class="acordeon grid size-11 place-items-center rounded-full text-blue transition-colors hover:bg-panel" aria-expanded="false" aria-controls={`submeniu-${i}`} aria-label={`Arată paginile din ${item.label}`}>
+                <svg class="size-4 transition-transform duration-300" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+              </button>
+            )}
+          </div>
+          {item.copii && (
+            <ul id={`submeniu-${i}`} hidden class="mb-3 space-y-1">
+              {item.copii.map((c) => (
+                <li>
+                  <a href={url(c.href)} class="flex items-center gap-3 rounded-[10px] px-2 py-2 transition-colors hover:bg-panel">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-[10px] bg-sky text-blue"><svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconiteMeniu[c.icon ?? 'lista']} /></svg></span>
+                    <span class="min-w-0"><span class="block text-[15px] font-semibold text-ink">{c.label}</span>{c.descriere && <span class="block text-[13px] text-muted">{c.descriere}</span>}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
@@ -87,6 +129,15 @@ const [galati, bucuresti] = contact.birouri;
   const antet = document.getElementById('antet')!;
   const umbra = () => antet.classList.toggle('shadow-[0_6px_24px_-12px_rgba(12,18,57,.25)]', scrollY > 10);
   addEventListener('scroll', umbra, { passive: true }); umbra();
+  // Submeniurile de pe telefon
+  document.querySelectorAll<HTMLButtonElement>('#meniu-mobil .acordeon').forEach((b) => b.addEventListener('click', () => {
+    const deschide = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(deschide));
+    (b.querySelector('svg') as SVGElement).style.transform = deschide ? 'rotate(180deg)' : '';
+    const sub = document.getElementById(b.getAttribute('aria-controls')!)!;
+    sub.hidden = !deschide;
+    if (deschide) sub.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 220 });
+  }));
   // Meniul de pe telefon
   const buton = document.getElementById('buton-meniu')!;
   const meniuMobil = document.getElementById('meniu-mobil')!;

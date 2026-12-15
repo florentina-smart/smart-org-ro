@@ -19,7 +19,7 @@ const programe = Object.entries(deschise.reduce<Record<string, number>>((m, a) =
 const regiuni = [...new Set(deschise.map((a) => a.regiune).filter(Boolean))].sort() as string[];
 const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base titlu="Finanțări active în România" descriere={`${deschise.length} apeluri de finanțare deschise în România, verificate zilnic de echipa SMART.`}>
+<Base titlu="Finanțări active în România" descriere={`${deschise.length} apeluri de finanțare active în România, verificate zilnic de echipa SMART.`}>
   <!-- ANTET cu cifre -->
   <section class="relative overflow-hidden bg-navy text-white">
     <img src="https://www.smart.org.ro/wp-content/uploads/finantari-proiecte-europene.jpg" alt="" class="kenburns absolute inset-0 size-full object-cover opacity-30" />
@@ -30,7 +30,7 @@ const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', 
       <h1 class="mt-3 max-w-[20ch] text-[2.3rem] font-bold leading-[1.1] text-white sm:text-[3.2rem]" data-reveal style="--d:80ms">Finanțări active în România</h1>
       <p class="mt-4 max-w-[58ch] text-lg text-white/80" data-reveal style="--d:160ms">Apeluri verificate zilnic de consultanții SMART din sursele oficiale. Actualizat pe {data}.</p>
       <div class="mt-10 grid max-w-3xl grid-cols-3 gap-3" data-reveal style="--d:240ms">
-        {[[deschise.length, 'apeluri deschise'], [sub30, 'cu termen sub 30 de zile'], [programe.length, 'programe de finanțare']].map(([n, t]) => (
+        {[[deschise.length, 'apeluri active'], [sub30, 'cu termen sub 30 de zile'], [programe.length, 'programe de finanțare']].map(([n, t]) => (
           <div class="rounded-[12px] bg-white/10 p-4 backdrop-blur sm:p-5">
             <p class="font-ui text-[2.2rem] font-extrabold leading-none text-white sm:text-[2.8rem]" data-numara={n}>{n}</p>
             <p class="mt-1 text-[13px] text-white/75 sm:text-[14px]">{t}</p>

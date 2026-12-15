@@ -13,7 +13,7 @@ const deschise = apeluri.filter((a) => !a.termen || a.termen >= azi);
 const recomandate = deschise.filter((a) => a.termen).slice(0, 3);
 ---
 <Base titlu="Verifică eligibilitatea" descriere="Lasă-ne datele de contact și un consultant SMART verifică gratuit ce finanțare nerambursabilă ți se potrivește.">
-  <PageHeader motto="Gratuit" titlu="Verifică eligibilitatea proiectului tău" subtitlu={`Urmărim zilnic ${deschise.length} de apeluri deschise. Spune-ne ce vrei să finanțezi, iar un consultant SMART îți spune gratuit unde te încadrezi.`} imagine="https://www.smart.org.ro/wp-content/uploads/finantari-proiecte-europene.jpg" />
+  <PageHeader motto="Gratuit" titlu="Verifică eligibilitatea proiectului tău" subtitlu={`Urmărim zilnic ${deschise.length} de apeluri active. Spune-ne ce vrei să finanțezi, iar un consultant SMART îți spune gratuit unde te încadrezi.`} imagine="https://www.smart.org.ro/wp-content/uploads/finantari-proiecte-europene.jpg" />
   <section class="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_400px]">
     <div class="min-w-0">
       <h2 class="titlu-sectiune linie text-[1.6rem]" data-reveal>Cum lucrăm</h2>
