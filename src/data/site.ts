@@ -14,6 +14,7 @@ export const contact = {
     { nume: 'LinkedIn', url: 'https://www.linkedin.com/company/centrul-de-dezvoltare-smart' },
     { nume: 'YouTube', url: 'https://www.youtube.com/@centruldedezvoltaresmart' },
   ],
+  program: 'Luni–Vineri, 09:00–18:00',
   cui: 'RO15567810',
   iban: 'RO82UGBI0000152005901RON',
   banca: 'Garanti Bank, Galați',

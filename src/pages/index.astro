@@ -55,11 +55,12 @@ slideuri.push({
   buton: 'Descoperă proiectele',
 });
 
+// Cifrele de experiență (provizorii, de actualizat de echipa SMART)
 const cifre = [
-  { n: active.length, text: 'finanțări active, urmărite zilnic' },
-  { n: proiecte.length, text: 'proiecte implementate de asociație' },
-  { n: inDerulare.length, text: 'proiecte în derulare acum' },
-  { n: echipa.length, text: 'specialiști în echipa SMART' },
+  { n: 20, plus: '+', text: 'ani de experiență în fonduri nerambursabile' },
+  { n: 400, plus: '+', text: 'proiecte scrise pentru clienți' },
+  { n: proiecte.length, plus: '', text: 'proiecte proprii implementate de asociație' },
+  { n: echipa.length, plus: '', text: 'specialiști în echipa SMART' },
 ];
 ---
 <Base titlu="Acasă">
@@ -71,7 +72,7 @@ const cifre = [
       {cifre.map((c, i) => (
         <li class:list={['flex flex-col items-center border-line px-4 text-center', i % 2 === 1 && 'border-l', i > 0 && 'lg:border-l']} data-reveal style={`--d:${i * 90}ms`}>
           <span class="mb-4 h-1 w-8 rounded-full bg-cyan" aria-hidden="true"></span>
-          <span class="font-ui text-[2.6rem] font-extrabold leading-none text-blue sm:text-[3.2rem]" data-numara={c.n}>{c.n}</span>
+          <span class="font-ui text-[2.6rem] font-extrabold leading-none text-blue sm:text-[3.2rem]"><span data-numara={c.n}>{c.n}</span>{c.plus}</span>
           <span class="mt-3 max-w-[22ch] text-[15px] leading-snug text-muted">{c.text}</span>
         </li>
       ))}

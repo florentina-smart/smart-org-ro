@@ -27,7 +27,8 @@ const iconSocial: Record<string, string> = {
         <span>{b.adresa}</span>
       </div>
     ))}
-    <a href={`mailto:${contact.email}`} class="ml-auto hover:text-white">{contact.email}</a>
+    <span class="ml-auto hidden lg:inline">{contact.program}</span>
+    <a href={`mailto:${contact.email}`} class="hover:text-white max-lg:ml-auto">{contact.email}</a>
     <ul class="flex items-center gap-1" aria-label="SMART pe rețelele sociale">
       {contact.social.map((s) => (
         <li><a href={s.url} target="_blank" rel="noopener" aria-label={s.nume} class="grid size-7 place-items-center rounded-full transition-colors hover:bg-white/10 hover:text-white">
