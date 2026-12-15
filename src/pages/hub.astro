@@ -18,11 +18,11 @@ const spatii = [
   <PageHeader titlu="SMART Hub" subtitlu="Un loc pentru afacerea ta: spații de lucru full-time și part-time, întâlniri, mentorat, training, networking și evenimente." />
   <section class="container-site py-12">
     <ul class="grid gap-6 md:grid-cols-3">
-      {spatii.map(([t, d]) => <li class="rounded-brand bg-panel p-6"><h2 class="text-lg font-semibold">{t}</h2><p class="mt-1">{d}</p></li>)}
+      {spatii.map(([t, d]) => <li class="rounded-[12px] bg-panel p-6"><h2 class="text-lg font-semibold">{t}</h2><p class="mt-1">{d}</p></li>)}
     </ul>
     <div class="mt-14 grid gap-8 md:grid-cols-2">
       {huburi.map((h) => (
-        <article id={h.id} class="scroll-mt-24 overflow-hidden rounded-brand border border-line">
+        <article id={h.id} class="card-smart scroll-mt-24">
           <img src={url(h.img)} alt={h.titlu} loading="lazy" class="aspect-[4/3] w-full object-cover" />
           <div class="p-6">
             <h2 class="text-2xl font-semibold">{h.titlu}</h2>

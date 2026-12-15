@@ -46,9 +46,9 @@ const imagine = imagineApel(a);
 
   <!-- REZUMAT în cifre, peste antet -->
   <div class="container-site relative z-10 -mt-20">
-    <div class="grid overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-30px_rgba(12,18,57,.45)] sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+    <div class="grid overflow-hidden rounded-[12px] bg-white shadow-[0_30px_60px_-30px_rgba(12,18,57,.45)] sm:grid-cols-2 lg:grid-cols-4" data-reveal>
       <div class="border-b border-line p-5 sm:border-r lg:border-b-0">
-        <p class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Termen limită</p>
+        <p class="font-ui text-[12px] font-bold text-muted">Termen limită</p>
         {a.termen ? (
           <>
             <p class="mt-1 font-ui text-lg font-extrabold text-ink">{formatTermen(a.termen)}</p>
@@ -57,15 +57,15 @@ const imagine = imagineApel(a);
         ) : <p class="mt-1 font-ui text-lg font-extrabold text-ink">Depunere continuă</p>}
       </div>
       <div class="border-b border-line p-5 lg:border-b-0 lg:border-r">
-        <p class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Valoare / proiect</p>
+        <p class="font-ui text-[12px] font-bold text-muted">Valoare / proiect</p>
         <p class="mt-1 font-ui text-[15px] font-extrabold leading-snug text-blue">{simplu(a.suma) || '—'}</p>
       </div>
       <div class="border-b border-line p-5 sm:border-b-0 sm:border-r">
-        <p class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Perioada de depunere</p>
+        <p class="font-ui text-[12px] font-bold text-muted">Perioada de depunere</p>
         <p class="mt-1 text-[14px] text-ink">{simplu(s?.perioada) || '—'}</p>
       </div>
       <div class="p-5">
-        <p class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Beneficiari eligibili</p>
+        <p class="font-ui text-[12px] font-bold text-muted">Beneficiari eligibili</p>
         <p class="mt-1 line-clamp-4 text-[14px] text-ink">{simplu(a.beneficiari) || '—'}</p>
       </div>
     </div>
@@ -88,14 +88,14 @@ const imagine = imagineApel(a);
 
       {(s?.program || s?.obiectiv) && (
         <div class="mt-8 rounded-[12px] border-l-4 border-cyan bg-sky p-5 text-[15px] leading-relaxed text-ink" data-reveal>
-          {s?.program && <p class="font-ui text-[13px] font-bold uppercase tracking-wide text-blue" set:html={formatat(s.program)} />}
+          {s?.program && <p class="font-ui text-[13px] font-bold text-blue" set:html={formatat(s.program)} />}
           {s?.obiectiv && <p class="mt-2" set:html={formatat(s.obiectiv)} />}
         </div>
       )}
 
       {sectiuni.length > 0 && (
         <nav class="mt-10 rounded-[12px] bg-panel p-5" aria-label="Cuprins" data-reveal>
-          <p class="font-ui text-[12px] font-bold uppercase tracking-widest text-muted">Pe această pagină</p>
+          <p class="font-ui text-[12px] font-bold text-muted">Pe această pagină</p>
           <ul class="mt-3 flex flex-wrap gap-2">
             {sectiuni.map((sec) => <li><a href={`#${slug(sec.titlu)}`} class="block rounded-full bg-white px-3.5 py-1.5 font-ui text-[13px] font-semibold text-blue transition-colors hover:bg-cyan hover:text-white">{sec.titlu}</a></li>)}
           </ul>
@@ -112,7 +112,7 @@ const imagine = imagineApel(a);
       </div>
 
       <!-- Cum te ajutăm -->
-      <section class="mt-14 rounded-[14px] bg-navy p-7 text-white sm:p-9" data-reveal>
+      <section class="mt-14 rounded-[12px] bg-navy p-7 text-white sm:p-9" data-reveal>
         <h2 class="text-2xl font-bold text-white">Cum lucrăm cu tine</h2>
         <ol class="mt-6 grid gap-5 sm:grid-cols-3">
           {['Analizăm eligibilitatea firmei sau a instituției tale pentru acest apel.', 'Îți trimitem fișa de sinteză a apelului și grila de evaluare, pregătite de consultanții SMART.', 'Stabilim împreună investiția, bugetul și documentele necesare până la termenul de depunere.'].map((t, i) => (

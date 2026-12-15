@@ -20,12 +20,12 @@ const { Content } = await render(n);
   </PageHeader>
   <div class="container-site grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
     <article class="min-w-0">
-      {n.data.imagine && <img src={url(n.data.imagine)} alt="" class="mb-10 aspect-[16/9] w-full max-w-[68ch] rounded-[14px] object-cover" />}
+      {n.data.imagine && <img src={url(n.data.imagine)} alt="" class="mb-10 aspect-[16/9] w-full max-w-[68ch] rounded-[12px] object-cover" />}
       <div class="prose-smart"><Content /></div>
       <a href={url('/media')} class="btn-ghost mt-10">Înapoi la noutăți</a>
     </article>
     <aside class="space-y-8 lg:sticky lg:top-28 lg:h-fit">
-      <div class="rounded-[14px] bg-navy p-6 text-white">
+      <div class="rounded-[12px] bg-navy p-6 text-white">
         <p class="text-[1.15rem] font-bold leading-snug text-white">Vrei să afli dacă te poți înscrie?</p>
         <p class="mt-2 text-[14.5px] text-white/80">Un consultant SMART îți spune ce finanțări ți se potrivesc și ce documente îți trebuie.</p>
         <a href={url(linkuriExterne.programare)} class="btn-green mt-5 w-full">Programează o consultanță</a>

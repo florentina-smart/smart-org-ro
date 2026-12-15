@@ -5,6 +5,6 @@
 interface Props { src: string; titlu: string; inaltime?: number; permite?: string; chenar?: boolean }
 const { src, titlu, inaltime = 900, permite, chenar = true } = Astro.props;
 ---
-<div class:list={[chenar && 'overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_30px_60px_-40px_rgba(12,18,57,.5)]']}>
+<div class:list={[chenar && 'overflow-hidden rounded-[12px] border border-line bg-white shadow-[0_30px_60px_-40px_rgba(12,18,57,.5)]']}>
   <iframe src={src} title={titlu} loading="lazy" allow={permite} class="block w-full border-0" style={`height:${inaltime}px`}></iframe>
 </div>

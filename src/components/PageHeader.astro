@@ -11,7 +11,7 @@ import { url } from '../lib/site';
     <path d="M0 70C260 30 560 18 860 40c130 10 240 22 340 34" stroke="currentColor" stroke-width="2.5" fill="none" />
   </svg>
   <div class="container-site relative py-16 sm:py-24">
-    {motto && <p class="mb-3 font-ui text-[14px] font-bold uppercase tracking-[.2em] text-cyan" data-reveal>{motto}</p>}
+    {motto && <p class="mb-4 flex items-center gap-3 font-ui text-[14px] font-semibold text-cyan" data-reveal><span class="h-0.5 w-8 bg-cyan" aria-hidden="true"></span>{motto}</p>}
     <h1 class="max-w-[24ch] text-[2.1rem] font-bold leading-[1.12] text-white sm:text-[3rem]" data-reveal style="--d:80ms">{titlu}</h1>
     {subtitlu && <p class="mt-5 max-w-[60ch] text-lg text-white/80" data-reveal style="--d:160ms">{subtitlu}</p>}
     <div data-reveal style="--d:240ms"><slot /></div>

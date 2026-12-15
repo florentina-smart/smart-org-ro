@@ -22,7 +22,7 @@ const randate = await Promise.all(toate.map(async (a) => ({ a, Content: (await r
       const lista = randate.filter(({ a }) => a.data.tip === g.id);
       return (
         <section id={g.id} class="scroll-mt-24 pt-12">
-          <h2 class="text-[1.6rem] font-bold">{g.titlu}</h2>
+          <h2 class="titlu-sectiune linie">{g.titlu}</h2>
           {lista.length === 0 ? <p class="mt-4">Nu există clarificări publicate în acest moment.</p> : (
             <ul class="mt-6 divide-y divide-line border-y border-line">
               {lista.map(({ a, Content }) => (

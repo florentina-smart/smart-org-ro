@@ -14,10 +14,10 @@ const finalizate = toate.filter((p) => p.data.stare === 'finalizat');
   </PageHeader>
 
   <section id="in-derulare" class="container-site scroll-mt-24 py-12">
-    <h2 class="text-[1.75rem] font-bold">În derulare</h2>
+    <h2 class="titlu-sectiune linie">În derulare</h2>
     <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {inDerulare.map((p) => (
-        <a href={url(`/proiecte/${p.id}`)} class="group overflow-hidden rounded-brand border border-line">
+        <a href={url(`/proiecte/${p.id}`)} class="card-smart group">
           <img src={url(p.data.imagine)} alt="" loading="lazy" class="aspect-[16/9] w-full object-cover" />
           <div class="p-5">
             <h3 class="font-semibold leading-snug group-hover:text-blue">{p.data.titlu}</h3>
@@ -29,7 +29,7 @@ const finalizate = toate.filter((p) => p.data.stare === 'finalizat');
   </section>
 
   <section id="finalizate" class="container-site scroll-mt-24 py-12">
-    <h2 class="text-[1.75rem] font-bold">Finalizate</h2>
+    <h2 class="titlu-sectiune linie">Finalizate</h2>
     <ul class="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
       {finalizate.map((p) => (
         <li class="border-t border-line">

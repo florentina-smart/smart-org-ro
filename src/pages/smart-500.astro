@@ -13,7 +13,7 @@ const articole = [
   <PageHeader titlu="SMART 500" subtitlu="Articole și resurse pentru antreprenori." />
   <section class="container-site py-12">
     <ul class="grid gap-6 md:grid-cols-2">
-      {articole.map(([t, d]) => <li class="rounded-brand border border-line p-6"><h2 class="text-lg font-semibold">{t}</h2><p class="mt-2">{d}</p></li>)}
+      {articole.map(([t, d]) => <li class="card-smart p-6"><h2 class="text-lg font-semibold">{t}</h2><p class="mt-2">{d}</p></li>)}
     </ul>
   </section>
 </Base>
