@@ -4,7 +4,6 @@ import Base from '../layouts/Base.astro';
 import ZileScript from '../components/ZileScript.astro';
 import HeroSlider from '../components/acasa/HeroSlider.astro';
 import FinantariActive from '../components/acasa/FinantariActive.astro';
-import FormularInscriere from '../components/FormularInscriere.astro';
 import Testimoniale from '../components/Testimoniale.astro';
 import { getFinantari, titluScurt, type Slide } from '../lib/finantari';
 import { imagineApel } from '../lib/imagini-finantari';
@@ -177,9 +176,23 @@ const cifre = [
           ))}
         </ul>
       </div>
-      <div data-reveal="right">
-        <FormularInscriere titlu="Solicită o evaluare" text="Lasă-ne datele de contact și câteva cuvinte despre proiect. Un consultant SMART te sună cu finanțările potrivite și pașii următori." context={{ id: 'evaluare-prima-pagina', titlu: 'Solicitare evaluare (prima pagină)' }} />
-        <p class="mt-4 text-[14px] text-white/80">Preferi să alegi tu ora? <a class="font-semibold text-white underline underline-offset-4" href={url(linkuriExterne.programare)}>Programează direct o consultanță</a>.</p>
+      <div class="grid content-center gap-5" data-reveal="right">
+        {[
+          { href: linkuriExterne.programare, titlu: 'Programează o consultanță', text: 'Alegi ziua și ora care ți se potrivesc, iar un consultant SMART te sună.', buton: 'Alege o oră', icon: 'M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm3 8h2m4 0h2m-8 4h2' },
+          { href: linkuriExterne.verificaEligibilitatea, titlu: 'Solicită o evaluare', text: 'Lasă-ne datele și câteva detalii despre proiect. Îți spunem ce finanțări poți accesa.', buton: 'Completează formularul', icon: 'M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 5a3 3 0 0 0 6 0M9 5a3 3 0 0 1 6 0m-6 8 2 2 4-4' },
+        ].map((o) => (
+          <a href={url(o.href)} class="group flex gap-5 rounded-[14px] bg-white p-6 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)] transition-all duration-300 hover:-translate-y-1 sm:p-8">
+            <span class="grid size-14 shrink-0 place-items-center rounded-full bg-sky text-blue transition-colors group-hover:bg-blue group-hover:text-white">
+              <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={o.icon} /></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-[1.3rem] font-bold leading-tight text-blue">{o.titlu}</span>
+              <span class="mt-2 block text-[15.5px] leading-relaxed text-ink/80">{o.text}</span>
+              <span class="mt-4 inline-flex items-center gap-2 font-ui text-[14px] font-bold text-cyan">{o.buton}<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
+            </span>
+          </a>
+        ))}
+        <p class="text-[14px] text-white/80">Sau scrie-ne la <a class="font-semibold text-white underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
       </div>
     </div>
   </section>
