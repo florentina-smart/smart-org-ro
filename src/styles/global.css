@@ -24,6 +24,7 @@
   --color-navy-2: #18206a;
   --color-violet: #423f62;      /* casetele de peste fotografii */
   --color-green: #36b04a;       /* ACTIV */
+  --color-green-dark: #2a8f3b;  /* butonul Programare consultanță la hover */
   --color-ink: #222222;
   --color-muted: #5d6170;
   --color-line: #e1e6ee;
@@ -48,6 +49,8 @@
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-brand px-6 py-3 font-ui text-[14px] font-semibold tracking-wide transition-all duration-200; }
 @utility btn-cyan { @apply btn bg-cyan text-white shadow-[0_8px_20px_-8px_rgba(0,186,255,.7)] hover:-translate-y-0.5 hover:bg-cyan-dark; }
 @utility btn-blue { @apply btn bg-blue text-white hover:bg-blue-deep; }
+/* Programare consultanță: singurul buton verde, ca să se deosebească de celelalte acțiuni */
+@utility btn-green { @apply btn bg-green font-bold text-white hover:bg-green-dark; }
 @utility btn-line { @apply btn border border-current hover:bg-white hover:text-navy; }
 @utility btn-ghost { @apply btn border border-line bg-white text-blue hover:border-cyan; }
 @utility titlu-sectiune { @apply text-[1.9rem] font-bold leading-tight sm:text-[2.3rem]; color: var(--color-blue); }

@@ -80,7 +80,7 @@ const [galati, bucuresti] = contact.birouri;
       </ul>
     </nav>
 
-    <a href={url(linkuriExterne.programare)} class="btn-cyan hidden shrink-0 whitespace-nowrap px-5 xl:inline-flex">Programare consultanță</a>
+    <a href={url(linkuriExterne.programare)} class="btn-green hidden shrink-0 whitespace-nowrap px-5 xl:inline-flex">Programare consultanță</a>
 
     <button id="buton-meniu" type="button" class="flex size-11 flex-col items-center justify-center gap-1.5 rounded-brand border border-line xl:hidden" aria-expanded="false" aria-controls="meniu-mobil" aria-label="Deschide meniul">
       <span class="h-0.5 w-5 bg-navy transition-transform"></span><span class="h-0.5 w-5 bg-navy transition-opacity"></span><span class="h-0.5 w-5 bg-navy transition-transform"></span>
@@ -114,7 +114,7 @@ const [galati, bucuresti] = contact.birouri;
         </li>
       ))}
     </ul>
-    <a href={url(linkuriExterne.programare)} class="btn-cyan mt-6 w-full">Programare consultanță</a>
+    <a href={url(linkuriExterne.programare)} class="btn-green mt-6 w-full">Programare consultanță</a>
     <p class="mt-6 text-[14px]">{contact.birouri.map((b) => <span class="block">{b.oras}: <a class="text-blue" href={`tel:${b.telefon.replace(/\s/g, '')}`}>{b.telefon}</a></span>)}</p>
   </div>
 </header>
