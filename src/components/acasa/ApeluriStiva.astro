@@ -41,7 +41,7 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
               {a.termen && (
                 <div class="absolute bottom-5 left-5 text-white">
                   <span class="block font-ui text-[3.4rem] font-extrabold leading-none" data-zile={a.termen} data-mod="numar">–</span>
-                  <span class="mt-1 block font-ui text-[13px] font-semibold text-white/85"><span data-zile={a.termen} data-mod="eticheta">zile rămase</span>, până pe {formatTermen(a.termen)}</span>
+                  <span class="mt-1 block font-ui text-[13px] font-semibold text-white/85"><span data-zile={a.termen} data-mod="eticheta">zile rămase</span><span data-zile={a.termen} data-mod="pana">, până pe {formatTermen(a.termen)}</span></span>
                 </div>
               )}
             </div>

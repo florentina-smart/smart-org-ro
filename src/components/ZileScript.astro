@@ -4,8 +4,9 @@
   document.querySelectorAll<HTMLElement>('[data-zile]').forEach((el) => {
     const z = Math.round((new Date(el.dataset.zile + 'T00:00:00').getTime() - azi.getTime()) / 86400000);
     const mod = el.dataset.mod;
-    if (mod === 'numar') { el.textContent = z < 0 ? '–' : String(z); return; }
-    if (mod === 'eticheta') { el.textContent = z === 1 ? 'zi rămasă' : z < 0 ? 'închis' : 'zile rămase'; return; }
+    if (mod === 'numar') { el.textContent = z < 0 ? '–' : z === 0 ? 'Azi' : String(z); return; }
+    if (mod === 'pana') { if (z <= 0) el.remove(); return; }
+    if (mod === 'eticheta') { el.textContent = z === 0 ? 'ultima zi de depunere' : z === 1 ? 'zi rămasă' : z < 0 ? 'închis' : 'zile rămase'; return; }
     const text = z < 0 ? 'Expirat' : z === 0 ? 'Ultima zi' : z === 1 ? 'Mâine' : `${z} zile`;
     if (el.classList.contains('termen-badge')) {
       el.textContent = text;
