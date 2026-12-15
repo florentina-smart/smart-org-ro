@@ -14,6 +14,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // Paginile vechi de program au fost înlocuite de apelurile din platforma de finanțări
+  redirects: { '/programe': '/finantari' },
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

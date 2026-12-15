@@ -1,31 +1,11 @@
-// Preia de pe smart.org.ro articolele „Finanțări SMART” și paginile legale și le salvează ca Markdown
+// Preia de pe smart.org.ro paginile legale (termeni, cookies) și le salvează ca Markdown
 // în src/content/programe/ și src/content/pagini/. Rulează pe GitHub (workflow „Import conținut WordPress”),
 // pentru că are nevoie de acces la site-ul vechi. Fișierele existente NU se suprascriu (editările voastre rămân).
 import { DOMParser } from 'linkedom';
 import { mkdir, writeFile, access } from 'node:fs/promises';
 
 const W = 'https://www.smart.org.ro/';
-const programe = [
-  ['nationale', 'Național', 'pocidif-produse-noi-inovative'],
-  ['nationale', 'Național', 'national-stocare-energie-baterii'],
-  ['nationale', 'Național', 'national-e-move-ro'],
-  ['nationale', 'Național', 'national-e-drive'],
-  ['nationale', 'Național', 'national-e-mobility-ro'],
-  ['nationale', 'București-Ilfov', 'bucuresti-ilfov-proof-of-concept'],
-  ['nationale', 'Național', 'startup-nation'],
-  ['regionale', '7 regiuni', 'peo-cresterea-participarii-femeilor-pe-piata-muncii'],
-  ['regionale', 'Vest', 'vest-sprijin-inovare-imm'],
-  ['regionale', 'Nord-Est', 'nord-est-modernizarea-microintreprinderilor-apel2'],
-  ['regionale', 'București-Ilfov', 'bucuresti-ilfov-digitalizare-avansata-imm'],
-  ['regionale', 'Nord-Vest', 'prnordvest-internationalizare-imm'],
-  ['regionale', 'Sud-Est', 'sud-est-cresterea-competitivitatii-microintreprinderilor'],
-  ['rurale', 'Mediul rural', 'mediul-rural-pns-modernizarea-infrastructurii-rutiere-de-baza'],
-  ['rurale', 'Mediul rural', 'rural-dr19-perdele-naturale-protectie-ferma'],
-  ['rurale', 'Mediul rural', 'rural-dr36-dezvoltare-locala'],
-  ['rurale', 'Mediul rural', 'rural-dr17-hamei-struguri'],
-  ['rurale', 'Mediul rural', 'pns-modernizarea-infrastructurii-de-irigatii'],
-  ['rurale', 'Mediul rural', 'mediul-rural-pns-modernizarea-infrastructurii-de-acces-agricola'],
-];
+const programe = []; // finanțările vin acum doar din finantari.smart.org.ro
 const pagini = [
   ['termeni-si-conditii', 'Termeni și condiții'],
   ['politici-cookies', 'Politica de cookies'],

@@ -4,8 +4,8 @@
 // Setările de mai jos sunt copiate din apel.html al platformei de finanțări; dacă se schimbă acolo, schimbați-le și aici.
 import type { Apel } from '../lib/finantari';
 import { contact } from '../data/site';
-interface Props { a: Apel }
-const { a } = Astro.props;
+interface Props { a?: Apel; titlu?: string; text?: string }
+const { a, titlu = 'Înscrie-te pentru această finanțare', text = 'Lasă-ne datele de contact, iar un consultant SMART te sună pentru a verifica eligibilitatea și pașii următori.' } = Astro.props;
 const B24 = {
   id: 14,
   form: 'inline/14/68oc86',
@@ -13,15 +13,17 @@ const B24 = {
   loader: 'https://cdn.bitrix24.com/b38423265/crm/form/loader_14.js',
   campDetalii: 'DYNAMIC_1042_UF_CRM_10_1790782899',
 };
-const apel = { id: a.id, titlu: a.titlu, program: a.program, regiune: a.regiune };
+const apel = a
+  ? { id: a.id, titlu: a.titlu, program: a.program, regiune: a.regiune }
+  : { id: 'verificare-eligibilitate', titlu: 'Verificare eligibilitate (fără apel ales)', program: 'General', regiune: null };
 ---
 <div id="inscriere" class="overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_30px_60px_-35px_rgba(12,18,57,.5)]">
   <div class="relative overflow-hidden bg-blue p-6 text-white">
     <svg class="pointer-events-none absolute -bottom-6 -right-8 h-28 w-64 text-white/15" viewBox="0 0 260 110" aria-hidden="true"><path d="M0 95C70 45 160 35 260 60" stroke="currentColor" stroke-width="22" fill="none" stroke-linecap="round"/></svg>
-    <h2 class="relative text-[1.3rem] font-bold text-white">Înscrie-te pentru această finanțare</h2>
-    <p class="relative mt-1.5 text-[14px] text-white/85">Lasă-ne datele de contact, iar un consultant SMART te sună pentru a verifica eligibilitatea și pașii următori.</p>
+    <h2 class="relative text-[1.3rem] font-bold text-white">{titlu}</h2>
+    <p class="relative mt-1.5 text-[14px] text-white/85">{text}</p>
   </div>
-  <p class="border-b border-line px-6 py-3 text-[13px] text-ink"><span class="block font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Apel selectat</span>{a.titlu}</p>
+  {a && <p class="border-b border-line px-6 py-3 text-[13px] text-ink"><span class="block font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Apel selectat</span>{a.titlu.replace(/\*\*/g, '')}</p>}
   <div id="b24-holder" class="min-h-32 px-3 py-3">
     <p id="b24-wait" class="px-3 py-2 text-[14px]">Se încarcă formularul…</p>
   </div>

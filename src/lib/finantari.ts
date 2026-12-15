@@ -51,3 +51,18 @@ export const zileRamase = (iso: string, azi = new Date()) => {
   const t = new Date(iso + 'T23:59:59');
   return Math.ceil((t.getTime() - azi.getTime()) / 86_400_000);
 };
+
+// Gruparea folosită pe prima pagină (Finanțare nerambursabilă SMART): regionale, rurale, naționale.
+export type Categorie = 'nationale' | 'regionale' | 'rurale';
+export const categorie = (a: Apel): Categorie =>
+  a.program === 'Program Regional' ? 'regionale' : a.program === 'Dezvoltare rurală' ? 'rurale' : 'nationale';
+
+// Titlu scurt pentru slider și carduri mari: fără coduri de apel și paranteze lungi.
+export const titluScurt = (t: string) =>
+  t.replace(/\s*\((?:PR|PRS|PRSE|PRSM|PRNV|PEO|PIDS|apel|termen|relansare|depunere|preselecție)[^)]*\)/gi, '')
+   .replace(/\s*\([^)]{25,}\)/g, '')
+   .replace(/^(Acțiunea|Intervenția|Prioritatea)\s+[\d.]+\s*[A-Z]?\s*[–-]\s*/i, '')
+   .replace(/^[A-Z0-9.]{2,8}\s+[–-]\s+/, '')
+   .trim();
+
+export type Slide = { eticheta: string; titlu: string; text: string; imagine: string; link: string; buton: string; termen?: string | null };

@@ -7,7 +7,10 @@ import DrumulTau from '../components/acasa/DrumulTau.astro';
 import ApeluriStiva from '../components/acasa/ApeluriStiva.astro';
 import ProgrameSmart from '../components/acasa/ProgrameSmart.astro';
 import Testimoniale from '../components/Testimoniale.astro';
-import { getFinantari } from '../lib/finantari';
+import { getFinantari, titluScurt, type Slide } from '../lib/finantari';
+import { imagineApel } from '../lib/imagini-finantari';
+import { simplu } from '../lib/text';
+import { slideProiecte } from '../data/acasa';
 import { linkuriExterne, contact } from '../data/site';
 import { echipa, parteneri } from '../data/echipa';
 import { imaginePresedinte, parteneriAcasa } from '../data/acasa';
@@ -17,6 +20,24 @@ const { apeluri } = await getFinantari();
 const azi = new Date().toISOString().slice(0, 10);
 const deschise = apeluri.filter((a) => !a.termen || a.termen >= azi);
 const curand = deschise.filter((a) => a.termen).slice(0, 5);
+
+// Slider: câte un apel din programe diferite, cu termen în cel puțin 7 zile (ca să nu dispară imediat), apoi slide-ul Proiecte SMART
+const peste7 = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+const programeVazute = new Set<string>();
+const slideuri: Slide[] = deschise
+  .filter((a) => !a.termen || a.termen >= peste7)
+  .filter((a) => (programeVazute.has(a.program) ? false : (programeVazute.add(a.program), true)))
+  .slice(0, 6)
+  .map((a) => ({
+    eticheta: [a.program, a.regiune?.replace(/ · /g, ', ')].filter(Boolean).join(', '),
+    titlu: titluScurt(simplu(a.titlu)),
+    text: simplu(a.suma) || simplu(a.beneficiari),
+    imagine: imagineApel(a),
+    link: `/finantari/${a.id}`,
+    buton: 'Detalii și înscriere',
+    termen: a.termen,
+  }));
+slideuri.push(slideProiecte);
 
 const servicii = (await getCollection('servicii')).sort((a, b) => a.data.ordine - b.data.ordine);
 const proiecte = (await getCollection('proiecte')).sort((a, b) => a.data.ordine - b.data.ordine);
@@ -32,7 +53,7 @@ const cifre = [
 ];
 ---
 <Base titlu="Acasă">
-  <HeroSlider />
+  <HeroSlider slideuri={slideuri} />
 
   <!-- CIFRE -->
   <section class="container-site py-20">
@@ -75,7 +96,7 @@ const cifre = [
     </div>
   </section>
 
-  <ProgrameSmart />
+  <ProgrameSmart deschise={deschise} />
 
   <!-- PROIECTE -->
   <section class="py-24">

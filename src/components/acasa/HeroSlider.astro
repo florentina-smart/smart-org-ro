@@ -1,7 +1,10 @@
 ---
-// Sliderul de pe prima pagină, cu fotografiile și apelurile de pe site-ul actual.
+// Sliderul de pe prima pagină: apelurile deschise de pe finantari.smart.org.ro (cu fotografiile SMART) și slide-ul Proiecte SMART.
 // Se schimbă singur la 7 secunde; se poate controla cu săgețile, cu bulinele sau prin glisare pe telefon.
-import { slideuri, caseteSmart } from '../../data/acasa';
+import { caseteSmart } from '../../data/acasa';
+import type { Slide } from '../../lib/finantari';
+interface Props { slideuri: Slide[] }
+const { slideuri } = Astro.props;
 import { url } from '../../lib/site';
 
 const iconite: Record<string, string> = {
@@ -18,9 +21,9 @@ const iconite: Record<string, string> = {
         <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/10"></div>
         <div class="container-site relative flex h-full flex-col justify-center pb-40">
           <div class="slide-text max-w-2xl">
-            <p class="font-ui text-[13px] font-bold uppercase tracking-[.25em] text-cyan">{s.eticheta}</p>
-            <h2 class="mt-4 text-[2.4rem] font-extrabold leading-[1.05] text-white sm:text-[3.6rem] lg:text-[4.2rem]">{s.titlu}</h2>
-            <p class="mt-5 max-w-xl text-lg text-white/85">{s.text}</p>
+            <p class="flex flex-wrap items-center gap-3 font-ui text-[13px] font-bold uppercase tracking-[.2em] text-cyan">{s.eticheta}{s.termen && <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] tracking-wider text-white normal-case backdrop-blur">Termen: <span data-zile={s.termen}></span></span>}</p>
+            <h2 class="mt-4 text-[2.1rem] font-extrabold leading-[1.08] text-white sm:text-[3rem] lg:text-[3.5rem]">{s.titlu}</h2>
+            <p class="mt-5 line-clamp-3 max-w-xl text-lg text-white/85">{s.text}</p>
             <div class="mt-8 flex flex-wrap gap-3">
               <a href={url(s.link)} class="btn-cyan px-7 py-3.5">{s.buton}</a>
               <a href={url('/finantari')} class="btn-line px-7 py-3.5 text-white">Toate finanțările</a>

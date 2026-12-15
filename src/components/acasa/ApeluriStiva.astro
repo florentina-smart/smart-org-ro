@@ -37,7 +37,7 @@ const scurt = (t = '', n = 150) => (t.length > n ? t.slice(0, n).replace(/\s+\S*
               </dl>
               {a.suma && <p class="mt-6 font-ui text-[1.15rem] font-extrabold leading-snug text-navy sm:text-[1.35rem]">{scurt(simplu(a.suma), 70)}</p>}
               <div class="mt-6 flex flex-wrap gap-3">
-                <a href={url(linkuriExterne.verificaEligibilitatea)} class="btn-cyan">Verifică eligibilitatea</a>
+                <a href={url(`/finantari/${a.id}#inscriere`)} class="btn-cyan">Verifică eligibilitatea</a>
                 <a href={url(`/finantari/${a.id}`)} class="btn-ghost">Detalii apel</a>
               </div>
             </div>
