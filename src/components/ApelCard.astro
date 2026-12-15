@@ -11,15 +11,15 @@ interface Props { a: Apel }
 const { a } = Astro.props;
 const seg = segmente.filter((x) => apartine(a, x.regula)).map((x) => x.id).join(' ');
 ---
-<article class="apel-card group relative flex h-full min-w-0 flex-col break-words overflow-hidden rounded-[14px] border border-line bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan/60 hover:shadow-[0_28px_50px_-30px_rgba(12,18,57,.55)]"
+<article class="apel-card @container group relative flex h-full min-w-0 flex-col break-words overflow-hidden rounded-[14px] border border-line bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan/60 hover:shadow-[0_28px_50px_-30px_rgba(12,18,57,.55)]"
   data-program={a.program} data-regiune={a.regiune ?? ''} data-segmente={seg} data-termen={a.termen ?? '9999-12-31'}
   data-cauta={`${simplu(a.titlu)} ${a.program} ${a.regiune ?? ''} ${a.beneficiari ?? ''} ${a.descriere ?? ''}`.toLowerCase()}>
   <div class="relative aspect-[16/9] overflow-hidden">
     <img src={url(imagineApel(a))} alt="" loading="lazy" class="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
     <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
-    <span class:list={['chip absolute left-4 top-4 shadow-sm', culoare(a.program)]}>{a.program}</span>
+    <span class:list={['chip absolute left-3 top-3 block max-w-[calc(100%-6.5rem)] truncate shadow-sm', culoare(a.program)]} title={a.program}>{a.program}</span>
     {a.termen && (
-      <span class="termen-badge absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 font-ui text-[12px] font-bold text-ink shadow-sm" data-zile={a.termen}></span>
+      <span class="termen-badge absolute right-3 top-3 whitespace-nowrap rounded-full bg-white/95 px-3 py-1 font-ui text-[12px] font-bold text-ink shadow-sm" data-zile={a.termen}></span>
     )}
     {a.regiune && <span class="absolute bottom-3 left-4 font-ui text-[12px] font-semibold text-white drop-shadow">{a.regiune}</span>}
   </div>
@@ -39,8 +39,8 @@ const seg = segmente.filter((x) => apartine(a, x.regula)).map((x) => x.id).join(
     )}
     <div class="mt-auto pt-5">
       {a.suma && <p class="font-ui text-[15px] font-extrabold leading-snug text-navy">{simplu(a.suma)}</p>}
-      <div class="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
-        <span class="font-ui text-[12px] text-muted">{a.termen ? <>Termen<span class="block text-[13px] font-bold text-ink">{formatTermen(a.termen)}</span></> : <span class="font-bold text-ink">Depunere continuă</span>}</span>
+      <div class="mt-4 flex flex-col gap-3 border-t border-line pt-4 @[23rem]:flex-row @[23rem]:items-center @[23rem]:justify-between">
+        <span class="font-ui text-[12px] text-muted">{a.termen ? <>Termen<span class="block whitespace-nowrap text-[13px] font-bold text-ink">{formatTermen(a.termen)}</span></> : <span class="font-bold text-ink">Depunere continuă</span>}</span>
         <a href={url(`/finantari/${a.id}`)} class="btn-cyan shrink-0 px-4 py-2.5 text-[13px]">Informații și înscriere</a>
       </div>
     </div>
