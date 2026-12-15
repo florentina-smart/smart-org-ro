@@ -22,7 +22,7 @@ export const contact = {
 // Paginile de programare și formularele sunt acum pe site-ul nou; aici rămân serviciile externe pe care le încorporează.
 export const linkuriExterne = {
   programare: '/programare',
-  verificaEligibilitatea: '/verifica-eligibilitatea',
+  informatiiFinantari: '/informatii-finantari',
   formularSecuritate: '/servicii/securitate-cibernetica#oferta',
   formularAmprenta: '/servicii/amprenta-de-carbon#oferta',
   redirectioneaza: 'https://www.smart.org.ro/redirectioneaza-35/', // formular WordPress: de înlocuit (vezi README)

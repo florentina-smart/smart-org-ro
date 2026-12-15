@@ -7,6 +7,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const curent = Astro.url.pathname.replace(base, '') || '/';
 const activ = (href: string) => href !== '/' && curent.startsWith(href.split('#')[0]);
 const [galati, bucuresti] = contact.birouri;
+const iconSocial: Record<string, string> = {
+  Facebook: 'M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8Z',
+  LinkedIn: 'M4.5 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.5 9.5h4V21h-4Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21H9Z',
+  YouTube: 'M23 7.5s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 4 12 4 12 4s-4.6 0-7.8.2c-.4.1-1.4.1-2.3 1C1.2 5.9 1 7.5 1 7.5S.8 9.3.8 11.2v1.6c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.6 0 7.8-.2c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.8.2-3.7v-1.6c0-1.9-.2-3.7-.2-3.7ZM9.7 15.1V8.6l6.2 3.3Z',
+};
 ---
 <!-- Bara de sus: alegi biroul și vezi telefonul și adresa lui, ca pe site-ul actual -->
 <div class="hidden bg-navy font-ui text-[13px] text-white/80 md:block">
@@ -23,6 +28,13 @@ const [galati, bucuresti] = contact.birouri;
       </div>
     ))}
     <a href={`mailto:${contact.email}`} class="ml-auto hover:text-white">{contact.email}</a>
+    <ul class="flex items-center gap-1" aria-label="SMART pe rețelele sociale">
+      {contact.social.map((s) => (
+        <li><a href={s.url} target="_blank" rel="noopener" aria-label={s.nume} class="grid size-7 place-items-center rounded-full transition-colors hover:bg-white/10 hover:text-white">
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={iconSocial[s.nume]} /></svg>
+        </a></li>
+      ))}
+    </ul>
   </div>
 </div>
 

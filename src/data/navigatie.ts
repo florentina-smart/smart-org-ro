@@ -40,7 +40,7 @@ export const meniu: ElementMeniu[] = [
       { label: 'Pentru ONG-uri', href: '/finantari?pentru=ong', descriere: 'Asociații, fundații, servicii sociale', icon: 'inima' },
       { label: 'Pentru fermieri', href: '/finantari?pentru=rural', descriere: 'Agricultură și mediul rural', icon: 'spic' },
     ],
-    recomandare: { titlu: 'Nu știi ce apel ți se potrivește?', text: 'Lasă-ne datele, iar un consultant îți spune ce finanțări poți accesa.', href: '/verifica-eligibilitatea', buton: 'Cere o evaluare' },
+    recomandare: { titlu: 'Nu știi ce apel ți se potrivește?', text: 'Lasă-ne datele, iar un consultant SMART îți spune ce finanțări poți accesa.', href: '/informatii-finantari', buton: 'Informații și înscriere' },
   },
   {
     label: 'HUB',

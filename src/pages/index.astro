@@ -84,7 +84,7 @@ const cifre = [
   <section class="py-24">
     <div class="container-site">
       <div class="text-center" data-reveal>
-        <h2 class="titlu-sectiune linie linie-centru">Cu ce te ajutăm</h2>
+        <h2 class="titlu-sectiune linie linie-centru">Servicii SMART</h2>
         <p class="mx-auto mt-5 max-w-[50ch] text-lg">De la prima idee până la ultima cerere de plată, sub același acoperiș.</p>
       </div>
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -168,6 +168,15 @@ const cifre = [
         </ul>
       </div>
     </div>
+    <div class="container-site mt-16" data-reveal>
+      <div class="flex flex-col items-start gap-5 rounded-[14px] bg-navy p-7 text-white sm:flex-row sm:items-center sm:justify-between sm:p-9">
+        <div>
+          <p class="text-[1.3rem] font-bold leading-snug text-white">Pregătești un proiect asemănător?</p>
+          <p class="mt-1.5 text-white/80">Echipa care a implementat proiectele SMART te poate ajuta de la idee până la ultima cerere de plată.</p>
+        </div>
+        <a href={url(linkuriExterne.programare)} class="btn-green shrink-0 px-6 py-3.5">Programează o sesiune de consultanță</a>
+      </div>
+    </div>
   </section>
 
   <!-- NOUTĂȚI -->
@@ -205,7 +214,7 @@ const cifre = [
     <svg class="val-desen pointer-events-none absolute -bottom-6 left-0 h-48 w-full text-white/15" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C260 80 560 60 860 90c130 12 240 30 340 50" stroke="currentColor" stroke-width="3" fill="none"/></svg>
     <div class="container-site relative grid gap-12 lg:grid-cols-[1fr_1.1fr]">
       <div data-reveal="left">
-        <h2 class="text-[2.2rem] font-bold leading-tight text-white sm:text-[2.8rem]">Un proiect bun începe cu o discuție</h2>
+        <h2 class="text-[2.2rem] font-bold leading-tight text-white sm:text-[2.8rem]">Deschide-ți drumul spre finanțare și dezvoltare</h2>
         <p class="mt-5 max-w-[46ch] text-lg text-white/85">Spune-ne pe scurt ce vrei să faci. Un consultant SMART îți răspunde cu pașii următori și finanțările potrivite.</p>
         <ul class="mt-8 space-y-4">
           {contact.birouri.map((b) => (
@@ -218,8 +227,8 @@ const cifre = [
       </div>
       <div class="grid content-center gap-5" data-reveal="right">
         {[
-          { href: linkuriExterne.programare, titlu: 'Programează o consultanță', text: 'Alegi ziua și ora care ți se potrivesc, iar un consultant SMART te sună.', buton: 'Alege o oră', icon: 'M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm3 8h2m4 0h2m-8 4h2' },
-          { href: linkuriExterne.verificaEligibilitatea, titlu: 'Solicită o evaluare', text: 'Lasă-ne datele și câteva detalii despre proiect. Îți spunem ce finanțări poți accesa.', buton: 'Completează formularul', icon: 'M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 5a3 3 0 0 0 6 0M9 5a3 3 0 0 1 6 0m-6 8 2 2 4-4' },
+          { href: linkuriExterne.programare, titlu: 'Programează o sesiune de consultanță', text: 'Alegi ziua și ora care ți se potrivesc, iar un consultant SMART te sună.', buton: 'Alege o oră', icon: 'M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm3 8h2m4 0h2m-8 4h2' },
+          { href: linkuriExterne.informatiiFinantari, titlu: 'Informații și înscriere', text: 'Lasă-ne datele și câteva detalii despre proiect. Îți spunem ce finanțări poți accesa.', buton: 'Completează formularul', icon: 'M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 5a3 3 0 0 0 6 0M9 5a3 3 0 0 1 6 0m-6 8 2 2 4-4' },
         ].map((o) => (
           <a href={url(o.href)} class="group flex gap-5 rounded-[14px] bg-white p-6 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)] transition-all duration-300 hover:-translate-y-1 sm:p-8">
             <span class="grid size-14 shrink-0 place-items-center rounded-full bg-sky text-blue transition-colors group-hover:bg-blue group-hover:text-white">

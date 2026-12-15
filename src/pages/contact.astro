@@ -13,10 +13,15 @@ import { contact, linkuriExterne } from '../data/site';
           <h2 class="text-2xl font-semibold">Biroul {b.oras}</h2>
           <p class="mt-3 text-lg">{b.adresa}</p>
           <a class="mt-2 block text-lg font-semibold text-blue" href={`tel:${b.telefon.replace(/\s/g, '')}`}>{b.telefon}</a>
-          <a class="mt-4 inline-block text-[15px] underline underline-offset-2" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.adresa + ', ' + b.oras)}`} rel="noopener">Deschide în Google Maps</a>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button type="button" class="arata-harta btn-ghost px-4 py-2.5 text-[14px]" data-adresa={`${b.adresa}, ${b.oras}`} aria-controls={`harta-${b.oras}`}>Afișează harta</button>
+            <a class="inline-flex items-center px-1 text-[14px] font-semibold text-blue underline underline-offset-2" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.adresa + ', ' + b.oras)}`} target="_blank" rel="noopener">Deschide în Google Maps</a>
+          </div>
+          <div id={`harta-${b.oras}`} class="harta mt-5 hidden overflow-hidden rounded-[10px] border border-line"></div>
         </div>
       ))}
     </div>
+    <p class="mt-3 text-[13px] text-muted">Harta se încarcă de la Google Maps doar după ce apeși „Afișează harta”.</p>
     <div class="mt-6 grid gap-6 md:grid-cols-[1fr_1fr]">
       <div class="rounded-brand bg-panel p-8">
         <h2 class="text-xl font-semibold">E-mail</h2>
@@ -32,3 +37,17 @@ import { contact, linkuriExterne } from '../data/site';
     </div>
   </section>
 </Base>
+<script>
+  // Harta se încarcă doar la cerere, ca vizitatorul să nu trimită date către Google fără să vrea
+  document.querySelectorAll<HTMLButtonElement>('.arata-harta').forEach((b) => b.addEventListener('click', () => {
+    const cutie = document.getElementById(b.getAttribute('aria-controls')!)!;
+    if (!cutie.firstChild) {
+      const f = document.createElement('iframe');
+      f.src = `https://www.google.com/maps?q=${encodeURIComponent(b.dataset.adresa!)}&output=embed`;
+      f.title = `Harta: ${b.dataset.adresa}`; f.loading = 'lazy'; f.className = 'block h-72 w-full border-0';
+      cutie.append(f);
+    }
+    const ascunsa = cutie.classList.toggle('hidden');
+    b.textContent = ascunsa ? 'Afișează harta' : 'Ascunde harta';
+  }));
+</script>

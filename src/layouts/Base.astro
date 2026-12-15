@@ -48,5 +48,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <main id="continut" class="flex-1"><slot /></main>
     <Footer />
     <Reveal />
+    <!-- Buton „înapoi sus”, apare după ce derulezi un ecran -->
+    <a href="#continut" id="sus" class="fixed bottom-5 right-5 z-40 grid size-11 translate-y-4 place-items-center rounded-full bg-navy text-white opacity-0 shadow-lg transition-all duration-300 pointer-events-none hover:bg-blue" aria-label="Înapoi la începutul paginii">
+      <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>
+    </a>
+    <script>
+      const sus = document.getElementById('sus')!;
+      const arata = () => { const v = scrollY > innerHeight; sus.classList.toggle('opacity-0', !v); sus.classList.toggle('translate-y-4', !v); sus.classList.toggle('pointer-events-none', !v); };
+      addEventListener('scroll', arata, { passive: true }); arata();
+      sus.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    </script>
   </body>
 </html>
