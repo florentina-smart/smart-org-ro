@@ -45,7 +45,7 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
           {slideuri.map((s, i) => (
             <div data-slide={i} class:list={['slide absolute inset-0 transition-opacity duration-500', i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0']} aria-hidden={i === 0 ? 'false' : 'true'} aria-roledescription="slide" aria-label={`${i + 1} din ${slideuri.length}`}>
               <p class="flex flex-wrap items-center gap-2 font-ui text-[12px] font-semibold">
-                <span class:list={['rounded-full px-2.5 py-0.5', s.termen ? 'bg-green text-white' : 'bg-cyan text-white']}>{s.termen ? 'Apel activ' : 'Proiecte SMART'}</span>
+                <span class:list={['rounded-full px-2.5 py-0.5', s.termen ? 'bg-green font-bold text-white' : 'bg-cyan text-white']}>{s.termen ? 'Apel activ' : 'Proiecte SMART'}</span>
                 <span class="line-clamp-1 text-white/75">{s.eticheta}</span>
               </p>
               <p class="mt-3 line-clamp-3 font-display text-[1.3rem] font-bold leading-snug text-white">{s.titlu}</p>

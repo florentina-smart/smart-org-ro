@@ -48,7 +48,7 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
             <!-- Detaliile apelului -->
             <div class="flex flex-col">
               <p class="flex flex-wrap items-center gap-x-3 gap-y-1 bg-blue px-6 py-3 font-ui text-[13px] font-semibold text-white sm:px-8">
-                <span class="rounded-full bg-white/20 px-2.5 py-0.5">Activ</span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-green px-2.5 py-0.5 font-bold text-white"><span class="size-1.5 rounded-full bg-white puls"></span>Activ</span>
                 <span>{a.program}{a.regiune ? `, ${a.regiune}` : ''}</span>
               </p>
               <div class="flex flex-1 flex-col p-6 sm:p-8">
