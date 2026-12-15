@@ -22,7 +22,7 @@ const iconite: Record<string, string> = {
         <div class="container-site relative flex h-full flex-col justify-center pb-40">
           <div class="slide-text max-w-2xl">
             <p class="flex flex-wrap items-center gap-3 font-ui text-[13px] font-bold uppercase tracking-[.2em] text-cyan">{s.eticheta}{s.termen && <span class="rounded-full bg-white/15 px-3 py-1 text-[11px] tracking-wider text-white normal-case backdrop-blur">Termen: <span data-zile={s.termen}></span></span>}</p>
-            <h2 class="mt-4 text-[2.1rem] font-extrabold leading-[1.08] text-white sm:text-[3rem] lg:text-[3.5rem]">{s.titlu}</h2>
+            <h2 class="mt-4 line-clamp-3 text-[2.1rem] font-extrabold leading-[1.08] text-white sm:text-[3rem] lg:text-[3.5rem]">{s.titlu}</h2>
             <p class="mt-5 line-clamp-3 max-w-xl text-lg text-white/85">{s.text}</p>
             <div class="mt-8 flex flex-wrap gap-3">
               <a href={url(s.link)} class="btn-cyan px-7 py-3.5">{s.buton}</a>
