@@ -1,0 +1,157 @@
+---
+// CONCEPT B – „Drumul”: luminos, cu fotografie mare în formă organică, etichete care plutesc
+// și o linie care se desenează pe măsură ce derulezi, legând pașii de la idee la proiect implementat.
+// Pagină de probă pentru alegerea direcției vizuale (nu apare în meniu).
+import Base from '../layouts/Base.astro';
+import ZileScript from '../components/ZileScript.astro';
+import { getFinantari, formatTermen } from '../lib/finantari';
+import { imagineApel } from '../lib/imagini-finantari';
+import { simplu } from '../lib/text';
+import { linkuriExterne } from '../data/site';
+import { url } from '../lib/site';
+
+const { apeluri } = await getFinantari();
+const azi = new Date().toISOString().slice(0, 10);
+const active = apeluri.filter((a) => !a.termen || a.termen >= azi);
+const [mare, ...mici] = active.filter((a) => a.termen).slice(0, 5);
+const urgent = active.find((a) => a.termen);
+const pasi = [
+  { titlu: 'Alegi finanțarea', text: `Urmărim zilnic ${active.length} de apeluri active și îți arătăm doar ce ți se potrivește.`, link: '/finantari', buton: 'Vezi finanțările active' },
+  { titlu: 'Analizăm eligibilitatea', text: 'Un consultant SMART verifică firma sau instituția ta și îți spune unde te încadrezi.', link: linkuriExterne.informatiiFinantari, buton: 'Informații și înscriere' },
+  { titlu: 'Scriem proiectul', text: 'Plan de afaceri, cerere de finanțare și dosar complet, cu experiența a peste 400 de proiecte scrise.', link: '/servicii/consultanta-fonduri-europene', buton: 'Consultanță fonduri europene' },
+  { titlu: 'Te însoțim la implementare', text: 'Management de proiect și consiliere juridică, până la ultima cerere de plată.', link: '/servicii/consiliere-juridica-finantari', buton: 'Consiliere juridică' },
+];
+---
+<Base titlu="Concept B – Drumul" descriere="Concept vizual pentru noul site SMART.">
+  <style is:global>
+    .cb { --portocaliu: #ff8a3d; --cer: #f4f9fe; }
+    .cb .pluteste { animation: pluteste 6s ease-in-out infinite; }
+    .cb .pluteste.d2 { animation-delay: -2s; } .cb .pluteste.d3 { animation-delay: -4s; }
+    @keyframes pluteste { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+    .cb .forma { border-radius: 42% 58% 55% 45% / 48% 40% 60% 52%; animation: respira 14s ease-in-out infinite; }
+    @keyframes respira { 50% { border-radius: 55% 45% 42% 58% / 40% 55% 45% 60%; } }
+    .cb .pas { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .cb .pas.vazut { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .cb .pluteste, .cb .forma { animation: none; } .cb .pas { opacity: 1; transform: none; } }
+  </style>
+
+  <div class="cb">
+    <!-- PRIMA VEDERE -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-white to-[var(--cer)]">
+      <div class="container-site grid items-center gap-14 py-16 lg:grid-cols-2 lg:py-24">
+        <div>
+          <p class="font-ui text-[15px] font-bold text-blue">Centrul de Dezvoltare SMART</p>
+          <h1 class="mt-4 text-[2.5rem] font-extrabold leading-[1.05] tracking-tight text-navy sm:text-[3.4rem] lg:text-[3.9rem]">Deschide-ți drumul spre finanțare și dezvoltare</h1>
+          <p class="mt-6 max-w-xl text-[1.15rem] leading-relaxed text-ink/80">Consultanță în fonduri europene, consiliere juridică și proiecte proprii pentru firme, primării, ONG-uri și fermieri. Din București și Galați, de peste 20 de ani.</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={url('/finantari')} class="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-4 font-ui text-[15px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-blue">Vezi cele {active.length} finanțări active</a>
+            <a href={url(linkuriExterne.programare)} class="inline-flex items-center gap-2 rounded-full bg-green px-7 py-4 font-ui text-[15px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-dark">Programează o sesiune de consultanță</a>
+          </div>
+        </div>
+
+        <div id="scena" class="relative mx-auto aspect-square w-full max-w-[560px]">
+          <div class="strat absolute inset-6 bg-[var(--portocaliu)]/20 forma" data-adancime="10"></div>
+          <img src={url(imagineApel(mare))} alt="" class="strat forma absolute inset-0 size-full object-cover shadow-[0_40px_80px_-40px_rgba(12,18,57,.6)]" data-adancime="20" />
+          <div class="strat absolute -left-4 top-10 sm:-left-10" data-adancime="35">
+            <div class="pluteste rounded-2xl bg-white/90 px-5 py-4 shadow-xl ring-1 ring-line backdrop-blur">
+              <p class="flex items-center gap-2 font-ui text-[13px] font-semibold text-muted"><span class="size-2 rounded-full bg-green puls"></span>Apeluri active acum</p>
+              <p class="font-ui text-[2rem] font-extrabold leading-none text-navy">{active.length}</p>
+            </div>
+          </div>
+          <div class="strat absolute -right-2 top-1/2 sm:-right-8" data-adancime="45">
+            <div class="pluteste d2 rounded-2xl bg-white/90 px-5 py-4 shadow-xl ring-1 ring-line backdrop-blur">
+              <p class="font-ui text-[2rem] font-extrabold leading-none text-blue">400+</p>
+              <p class="font-ui text-[13px] font-semibold text-muted">proiecte scrise</p>
+            </div>
+          </div>
+          {urgent && (
+            <a href={url(`/finantari/${urgent.id}`)} class="strat absolute bottom-4 left-2 max-w-[78%] sm:left-6" data-adancime="30">
+              <div class="pluteste d3 rounded-2xl bg-navy px-5 py-4 text-white shadow-xl">
+                <p class="flex items-center gap-2 font-ui text-[12px] font-bold text-[var(--portocaliu)]">Termen: <span data-zile={urgent.termen}></span></p>
+                <p class="mt-1 line-clamp-2 text-[14.5px] font-bold leading-snug">{simplu(urgent.titlu)}</p>
+              </div>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- DRUMUL SPRE FINANȚARE: linia se desenează la derulare -->
+    <section id="drum" class="relative bg-[var(--cer)] py-24">
+      <div class="container-site">
+        <h2 class="text-center text-[2.2rem] font-extrabold leading-tight tracking-tight text-navy sm:text-[2.8rem]">De la idee la proiect implementat</h2>
+        <p class="mx-auto mt-3 max-w-[52ch] text-center text-lg text-muted">Patru pași, cu aceeași echipă de la început până la final.</p>
+        <div class="relative mx-auto mt-16 max-w-4xl">
+          <svg class="pointer-events-none absolute left-6 top-0 h-full w-6 md:left-1/2 md:-translate-x-1/2" viewBox="0 0 24 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M12 0V1000" stroke="#e1e6ee" stroke-width="4" fill="none" />
+            <path id="linie-drum" d="M12 0V1000" stroke="var(--portocaliu)" stroke-width="4" fill="none" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" />
+          </svg>
+          <ol class="relative space-y-14">
+            {pasi.map((p, i) => (
+              <li class:list={['pas relative grid items-center gap-6 pl-16 md:grid-cols-2 md:pl-0', i % 2 && 'md:[&>div]:col-start-2']}>
+                <span class="absolute left-0 top-0 grid size-12 place-items-center rounded-full bg-white font-ui text-lg font-extrabold text-navy shadow-md ring-4 ring-[var(--cer)] md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">{i + 1}</span>
+                <div class:list={['rounded-[20px] bg-white p-7 shadow-[0_20px_44px_-30px_rgba(12,18,57,.5)] ring-1 ring-line', i % 2 ? 'md:ml-12' : 'md:mr-12']}>
+                  <h3 class="text-[1.35rem] font-bold text-navy">{p.titlu}</h3>
+                  <p class="mt-2 text-[15.5px] leading-relaxed text-muted">{p.text}</p>
+                  <a href={url(p.link)} class="mt-4 inline-flex items-center gap-2 font-ui text-[14px] font-bold text-blue">{p.buton}<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANȚĂRI ACTIVE în grilă: una mare, patru mici -->
+    <section class="py-24">
+      <div class="container-site">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="text-[2.2rem] font-extrabold leading-tight tracking-tight text-navy sm:text-[2.8rem]">Se închid curând</h2>
+          <a href={url('/finantari')} class="font-ui text-[15px] font-bold text-blue">Toate finanțările active</a>
+        </div>
+        <div class="mt-10 grid gap-5 lg:grid-cols-4 lg:grid-rows-2">
+          {[mare, ...mici].map((a, i) => (
+            <a href={url(`/finantari/${a.id}`)} class:list={['group relative block overflow-hidden rounded-[20px] bg-navy', i === 0 ? 'min-h-[420px] lg:col-span-2 lg:row-span-2' : 'min-h-[220px]']}>
+              <img src={url(imagineApel(a))} alt="" loading="lazy" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent"></div>
+              <span class="termen-badge absolute right-4 top-4 rounded-full bg-white px-3 py-1 font-ui text-[12px] font-bold text-ink" data-zile={a.termen}></span>
+              <div class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
+                <p class="font-ui text-[12px] font-semibold text-white/75">{[a.program, a.regiune].filter(Boolean).join(', ')}</p>
+                <h3 class:list={['mt-1 font-bold leading-snug text-white', i === 0 ? 'text-[1.6rem]' : 'line-clamp-2 text-[1.05rem]']}>{simplu(a.titlu)}</h3>
+                {i === 0 && a.suma && <p class="mt-2 font-ui text-[15px] font-bold text-[var(--portocaliu)]">{simplu(a.suma)}</p>}
+                {i === 0 && <p class="mt-1 text-[14px] text-white/75">Termen: {formatTermen(a.termen!)}</p>}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <p class="container-site pb-10 text-[13px] text-muted">Concept B, „Drumul”: prima vedere și două secțiuni, ca exemplu de direcție. Restul paginii s-ar construi în același stil.</p>
+  </div>
+  <ZileScript />
+</Base>
+<script>
+  const faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Straturile din prima vedere se mișcă ușor după mouse
+  const scena = document.getElementById('scena')!;
+  if (!faraMiscare && matchMedia('(hover: hover)').matches) {
+    scena.addEventListener('pointermove', (e) => {
+      const r = scena.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; const y = (e.clientY - r.top) / r.height - 0.5;
+      scena.querySelectorAll<HTMLElement>('.strat').forEach((s) => { const d = Number(s.dataset.adancime); s.style.transform = `translate(${x * d}px, ${y * d}px)`; });
+    });
+    scena.addEventListener('pointerleave', () => scena.querySelectorAll<HTMLElement>('.strat').forEach((s) => (s.style.transform = '')));
+  }
+  // Linia drumului se desenează pe măsură ce derulezi, iar pașii apar pe rând
+  const drum = document.getElementById('drum')!;
+  const linie = document.getElementById('linie-drum')!;
+  const pasi = [...document.querySelectorAll<HTMLElement>('.cb .pas')];
+  function deseneaza() {
+    const r = drum.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / r.height));
+    linie.setAttribute('stroke-dashoffset', String(1000 - p * 1000));
+    pasi.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.85) s.classList.add('vazut'); });
+  }
+  if (faraMiscare) { linie.setAttribute('stroke-dashoffset', '0'); pasi.forEach((s) => s.classList.add('vazut')); }
+  else { addEventListener('scroll', () => requestAnimationFrame(deseneaza), { passive: true }); deseneaza(); }
+</script>

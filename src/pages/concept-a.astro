@@ -1,0 +1,185 @@
+---
+// CONCEPT A – „Aer”: luminos, alb și albastru deschis, cu apeluri care curg singure în prima vedere.
+// Pagină de probă pentru alegerea direcției vizuale (nu apare în meniu).
+import Base from '../layouts/Base.astro';
+import ZileScript from '../components/ZileScript.astro';
+import { getFinantari, titluScurt, formatTermen } from '../lib/finantari';
+import { imagineApel } from '../lib/imagini-finantari';
+import { segmente, apartine } from '../lib/segmente';
+import { simplu } from '../lib/text';
+import { caseteSmart } from '../data/acasa';
+import { linkuriExterne } from '../data/site';
+import { url } from '../lib/site';
+
+const { apeluri } = await getFinantari();
+const azi = new Date().toISOString().slice(0, 10);
+const active = apeluri.filter((a) => !a.termen || a.termen >= azi);
+const cuPoza = active.slice(0, 12);
+const col1 = cuPoza.filter((_, i) => i % 2 === 0);
+const col2 = cuPoza.filter((_, i) => i % 2 === 1);
+const nume: Record<string, string> = { firme: 'Firme și start-up-uri', public: 'Primării și instituții', ong: 'ONG-uri', rural: 'Fermieri și rural' };
+const iconite: Record<string, string> = {
+  firme: 'M4 21V5l8-2v18m0-12h8v12M8 8h.01M8 12h.01M8 16h.01M16 13h.01M16 17h.01M2 21h20',
+  public: 'M3 21h18M5 21V10m14 11V10M9 21v-6h6v6M2 10l10-6 10 6',
+  ong: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z',
+  rural: 'M12 21V11m0 0c0-4 3-7 7-7 0 4-3 7-7 7Zm0 0c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5ZM4 21h16',
+};
+const grupe = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], lista: active.filter((a) => apartine(a, s.regula)) }));
+const iconCasete: Record<string, string> = {
+  chat: 'M4 5h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2V8a3 3 0 0 1 0-3Zm16 4h0a3 3 0 0 1 2 3v5a2 2 0 0 1-1 2v3l-3-2h-5',
+  euro: 'M17 6.5A7 7 0 1 0 17 17.5M4 10h10M4 14h10',
+  stea: 'm12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z',
+};
+---
+<Base titlu="Concept A – Aer" descriere="Concept vizual pentru noul site SMART.">
+  <style is:global>
+    .ca { --aur: #f5b81c; --aur-inchis: #c98f00; --cer: #f3f8fd; }
+    .ca .pastila { border-radius: 999px; }
+    .ca .coloana-curge { animation: curge var(--t, 38s) linear infinite; }
+    .ca .coloana-curge.invers { animation-direction: reverse; }
+    .ca .flux:hover .coloana-curge { animation-play-state: paused; }
+    @keyframes curge { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+    .ca .val-aur path { stroke-dasharray: 900; stroke-dashoffset: 900; animation: deseneaza 1.6s .4s cubic-bezier(.6,.1,.2,1) forwards; }
+    @keyframes deseneaza { to { stroke-dashoffset: 0; } }
+    .ca .inclina { transition: transform .25s ease, box-shadow .25s ease; transform-style: preserve-3d; }
+    @media (prefers-reduced-motion: reduce) { .ca .coloana-curge, .ca .val-aur path { animation: none; stroke-dashoffset: 0; } }
+  </style>
+
+  <div class="ca">
+    <!-- PRIMA VEDERE -->
+    <section class="relative overflow-hidden bg-[var(--cer)]">
+      <div class="pointer-events-none absolute -right-40 -top-40 size-[42rem] rounded-full bg-cyan/15 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-52 left-1/4 size-[30rem] rounded-full bg-[var(--aur)]/15 blur-3xl" aria-hidden="true"></div>
+      <div class="container-site relative grid items-center gap-12 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-20">
+        <div>
+          <p class="pastila inline-flex items-center gap-2 bg-white px-4 py-2 font-ui text-[13px] font-semibold text-ink shadow-sm ring-1 ring-line">
+            <span class="size-2 rounded-full bg-green puls"></span>{active.length} finanțări active, urmărite zilnic
+          </p>
+          <h1 class="relative mt-6 text-[2.5rem] font-extrabold leading-[1.05] tracking-tight text-navy sm:text-[3.4rem] lg:text-[4rem]">
+            Deschide-ți drumul spre finanțare și dezvoltare
+            <svg class="val-aur absolute -bottom-5 left-0 h-6 w-[85%] text-[var(--aur)]" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 24C160 6 380 2 598 14" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+          </h1>
+          <p class="mt-10 max-w-xl text-[1.15rem] leading-relaxed text-ink/80">De peste 20 de ani, Centrul de Dezvoltare SMART ajută firme, primării, ONG-uri și fermieri să obțină și să implementeze finanțări nerambursabile.</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={url('/finantari')} class="pastila inline-flex items-center gap-2 bg-blue px-7 py-4 font-ui text-[15px] font-bold text-white shadow-[0_14px_30px_-12px_rgba(0,122,192,.7)] transition-all hover:-translate-y-0.5 hover:bg-blue-deep">Vezi finanțările active</a>
+            <a href={url(linkuriExterne.programare)} class="pastila inline-flex items-center gap-2 bg-green px-7 py-4 font-ui text-[15px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-dark">Programează o sesiune de consultanță</a>
+          </div>
+          <dl class="mt-12 flex flex-wrap gap-x-10 gap-y-4">
+            {[['20+', 'ani de experiență'], ['400+', 'proiecte scrise'], ['42', 'proiecte proprii']].map(([n, t]) => (
+              <div><dt class="sr-only">{t}</dt><dd class="font-ui text-[2rem] font-extrabold leading-none text-blue">{n}</dd><dd class="mt-1 text-[14px] text-muted">{t}</dd></div>
+            ))}
+          </dl>
+        </div>
+
+        <!-- Apelurile curg singure; se opresc când treci cu mouse-ul -->
+        <div class="flux relative h-[520px] overflow-hidden [mask-image:linear-gradient(180deg,transparent,#000_12%,#000_88%,transparent)] lg:h-[600px]" aria-label="Apeluri active">
+          <div class="grid h-full grid-cols-2 gap-4">
+            {[col1, col2].map((col, ci) => (
+              <div class:list={['coloana-curge flex flex-col gap-4', ci === 1 && 'invers']} style={`--t:${ci ? 44 : 38}s`}>
+                {[...col, ...col].map((a, i) => (
+                  <a href={url(`/finantari/${a.id}`)} aria-hidden={i >= col.length ? 'true' : undefined} tabindex={i >= col.length ? -1 : undefined} class="inclina group block overflow-hidden rounded-[20px] bg-white shadow-[0_20px_40px_-24px_rgba(12,18,57,.35)] ring-1 ring-line">
+                    <div class="relative"><img src={url(imagineApel(a))} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+                      {a.termen && <span class="termen-badge absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 font-ui text-[11.5px] font-bold text-ink" data-zile={a.termen}></span>}
+                    </div>
+                    <div class="p-4">
+                      <p class="font-ui text-[11.5px] font-semibold text-blue">{a.program}</p>
+                      <p class="mt-1 line-clamp-3 text-[14px] font-bold leading-snug text-ink">{titluScurt(simplu(a.titlu))}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Cele trei casete SMART -->
+      <div class="container-site relative pb-16">
+        <ul class="grid gap-4 md:grid-cols-3">
+          {caseteSmart.map((c) => (
+            <li>
+              <a href={url(c.link)} class="inclina group flex h-full items-start gap-4 rounded-[20px] bg-white p-6 shadow-[0_16px_40px_-28px_rgba(12,18,57,.5)] ring-1 ring-line">
+                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--aur)]/20 text-navy transition-colors group-hover:bg-[var(--aur)]"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconCasete[c.icon]} /></svg></span>
+                <span><span class="block font-ui text-[16px] font-bold text-navy">{c.titlu}</span><span class="mt-1 block text-[14.5px] text-muted">{c.text}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- FINANȚĂRI PENTRU TINE: alegi cine ești, cardurile se schimbă pe loc -->
+    <section class="py-24">
+      <div class="container-site">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 class="text-[2.2rem] font-extrabold leading-tight tracking-tight text-navy sm:text-[2.8rem]">Finanțări pentru tine</h2>
+            <p class="mt-3 max-w-[52ch] text-lg text-muted">Alege cine ești și îți arătăm apelurile active care ți se potrivesc.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-car="-1" class="pastila grid size-12 place-items-center ring-1 ring-line transition-colors hover:bg-navy hover:text-white" aria-label="Înapoi"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+            <button type="button" data-car="1" class="pastila grid size-12 place-items-center ring-1 ring-line transition-colors hover:bg-navy hover:text-white" aria-label="Înainte"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Cine ești">
+          {grupe.map((g, i) => (
+            <button type="button" data-seg={g.id} aria-pressed={i === 0 ? 'true' : 'false'} class="pastila inline-flex items-center gap-2 bg-white px-5 py-3 font-ui text-[14.5px] font-semibold text-ink ring-1 ring-line transition-all hover:ring-blue aria-pressed:bg-navy aria-pressed:text-white aria-pressed:ring-navy">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconite[g.id]} /></svg>
+              {g.titlu} <span class="opacity-60">{g.lista.length}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {grupe.map((g, gi) => (
+        <div data-lista={g.id} hidden={gi !== 0} class="car mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[max(1.25rem,calc((100vw-76rem)/2+2rem))] pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {g.lista.map((a, i) => (
+            <a href={url(`/finantari/${a.id}`)} class="inclina intra group w-[290px] shrink-0 snap-start overflow-hidden rounded-[20px] bg-white shadow-[0_20px_44px_-30px_rgba(12,18,57,.5)] ring-1 ring-line sm:w-[330px]" style={`--i:${Math.min(i, 6)}`}>
+              <div class="relative"><img src={url(imagineApel(a))} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span class="pastila absolute left-3 top-3 inline-flex items-center gap-1.5 bg-green px-2.5 py-0.5 font-ui text-[11.5px] font-bold text-white"><span class="size-1.5 rounded-full bg-white puls"></span>Activ</span>
+                {a.termen && <span class="termen-badge absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 font-ui text-[11.5px] font-bold text-ink" data-zile={a.termen}></span>}
+              </div>
+              <div class="p-5">
+                <p class="font-ui text-[12px] font-semibold text-blue">{[a.program, a.regiune].filter(Boolean).join(', ')}</p>
+                <h3 class="mt-1.5 line-clamp-3 text-[1.05rem] font-bold leading-snug text-ink">{simplu(a.titlu)}</h3>
+                {a.suma && <p class="mt-3 line-clamp-2 font-ui text-[14px] font-extrabold text-navy">{simplu(a.suma)}</p>}
+                <p class="mt-4 flex items-center justify-between border-t border-line pt-3 font-ui text-[12.5px] text-muted">{a.termen ? `Termen: ${formatTermen(a.termen)}` : 'Depunere continuă'}<span class="font-bold text-blue">Informații și înscriere</span></p>
+              </div>
+            </a>
+          ))}
+        </div>
+      ))}
+      <div class="container-site"><div class="h-1 overflow-hidden rounded-full bg-line"><div id="progres" class="h-full w-1/5 rounded-full bg-[var(--aur)] transition-[width]"></div></div></div>
+    </section>
+
+    <p class="container-site pb-10 text-[13px] text-muted">Concept A, „Aer”: prima vedere și o secțiune, ca exemplu de direcție. Restul paginii s-ar construi în același stil.</p>
+  </div>
+  <ZileScript />
+</Base>
+<script>
+  // Înclinare ușoară a cardurilor după poziția mouse-ului
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll<HTMLElement>('.ca .inclina').forEach((c) => {
+      c.addEventListener('pointermove', (e) => {
+        const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; const y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = `perspective(800px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+        c.style.boxShadow = '0 30px 50px -28px rgba(12,18,57,.55)';
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; c.style.boxShadow = ''; });
+    });
+  }
+  // Alegerea tipului de solicitant și caruselul
+  const actuala = () => document.querySelector<HTMLElement>('.ca [data-lista]:not([hidden])')!;
+  const progres = document.getElementById('progres')!;
+  const actualizeazaProgres = () => { const c = actuala(); const p = c.scrollWidth > c.clientWidth ? (c.scrollLeft + c.clientWidth) / c.scrollWidth : 1; progres.style.width = `${Math.max(12, p * 100)}%`; };
+  document.querySelectorAll<HTMLElement>('.ca [data-lista]').forEach((c) => c.addEventListener('scroll', actualizeazaProgres, { passive: true }));
+  document.querySelectorAll<HTMLButtonElement>('.ca [data-seg]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.ca [data-seg]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.ca [data-lista]').forEach((l) => {
+      l.hidden = l.dataset.lista !== b.dataset.seg;
+      if (!l.hidden) { l.scrollLeft = 0; l.querySelectorAll<HTMLElement>('.intra').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: Math.min(i, 6) * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); }
+    });
+    actualizeazaProgres();
+  }));
+  document.querySelectorAll<HTMLButtonElement>('.ca [data-car]').forEach((b) => b.addEventListener('click', () => actuala().scrollBy({ left: Number(b.dataset.car) * 350, behavior: 'smooth' })));
+  actualizeazaProgres();
+</script>
