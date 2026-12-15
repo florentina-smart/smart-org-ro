@@ -27,7 +27,7 @@ const seg = segmente.filter((x) => apartine(a, x.regula)).map((x) => x.id).join(
     <h3 class="text-[1.05rem] font-bold leading-snug text-ink">
       <a href={url(`/finantari/${a.id}`)} class="transition-colors group-hover:text-blue">{simplu(a.titlu)}</a>
     </h3>
-    {a.beneficiari && <p class="mt-2 line-clamp-2 text-[14px]"><span class="font-semibold text-ink">Cui se adresează: </span>{simplu(a.beneficiari)}</p>}
+    {a.beneficiari && <p class="mt-2 line-clamp-2 text-[14px]"><span class="font-semibold text-ink">Beneficiari eligibili: </span>{simplu(a.beneficiari)}</p>}
     {a.descriere && (
       <>
         <button type="button" class="ce-se-finanteaza mt-3 inline-flex items-center gap-1.5 self-start rounded-full border border-cyan/50 bg-sky px-3 py-1 font-ui text-[12px] font-bold text-blue transition-colors hover:bg-cyan hover:text-white aria-expanded:bg-blue aria-expanded:text-white" aria-expanded="false">

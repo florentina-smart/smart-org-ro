@@ -54,7 +54,7 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
               <div class="flex flex-1 flex-col p-6 sm:p-8">
                 <h3 class="text-[1.35rem] font-bold leading-snug text-blue sm:text-[1.55rem]">{simplu(a.titlu)}</h3>
                 <dl class="mt-5 grid gap-5 sm:grid-cols-2">
-                  {a.beneficiari && <div><dt class="font-ui text-[12px] font-bold text-muted">Cui se adresează</dt><dd class="mt-1 text-[15px] text-ink">{scurt(simplu(a.beneficiari), 120)}</dd></div>}
+                  {a.beneficiari && <div><dt class="font-ui text-[12px] font-bold text-muted">Beneficiari eligibili</dt><dd class="mt-1 text-[15px] text-ink">{scurt(simplu(a.beneficiari), 120)}</dd></div>}
                   {(a.descriere || a.sinteza?.obiectiv) && <div><dt class="font-ui text-[12px] font-bold text-muted">Ce se poate finanța</dt><dd class="mt-1 text-[15px] text-ink">{scurt(simplu(a.descriere || a.sinteza?.obiectiv), 120)}</dd></div>}
                 </dl>
                 <div class="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
