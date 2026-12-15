@@ -45,6 +45,7 @@ function curata(html) {
   md = md
     .replace(/ /g, ' ')
     .replace(/\*\*\s*\*\*/g, '')            // bold gol
+    .replace(/([:;,.])\*\*(?=[^\s*])/g, '$1** ') // „**Nume:**Text” nu se îngroașă fără spațiu
     .replace(/^\s*\*\*\s*$/gm, '')
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')

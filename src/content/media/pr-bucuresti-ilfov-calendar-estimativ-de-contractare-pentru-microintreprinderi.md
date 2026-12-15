@@ -32,9 +32,4 @@ Publicarea calendarului a fost realizată în baza Instrucțiunii AM PR BI nr. 1
 
 Solicitanții pot verifica documentul pentru a identifica proiectele după codul SMIS și pentru a urmări perioada estimată de contractare.
 
-[Consultă calendarul estimativ de contractare](https://regiobucuresti-ilfov.ro/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjM2NDIsInB1ciI6ImJsb2JfaWQifX0=--e215baaffd68dc54673440d0c84f0c24c46fd534/Calendarul%20estimativ%20de%20contractare%20PR%20BI%20P1.1.8,%2024%20iulie%202026.pdf?disposition=inline&locale=ro) [***aici***](https://www.smart.org.ro/wp-content/uploads/calendar-estimativ-de-contractare-PR-BI.pdf).
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)
+Consultă calendarul estimativ de contractare [aici](https://www.smart.org.ro/wp-content/uploads/calendar-estimativ-de-contractare-PR-BI.pdf).

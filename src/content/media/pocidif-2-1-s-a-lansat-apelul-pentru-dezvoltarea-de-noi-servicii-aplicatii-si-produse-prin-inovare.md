@@ -45,8 +45,3 @@ Proiectele trebuie să demonstreze caracterul inovativ al soluției, relevanța 
 Firmele interesate trebuie să verifice atent condițiile de eligibilitate, lista documentelor obligatorii, criteriile de evaluare, intensitățile de sprijin și calendarul depunerii proiectelor.
 
 Mai multe informații despre finanțare sunt disponibile în pagina dedicată apelului ***[PoCIDIF 2.1](https://www.smart.org.ro/pocidif-produse-noi-inovative/)***.
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)

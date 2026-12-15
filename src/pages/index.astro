@@ -12,6 +12,8 @@ import { linkuriExterne, contact } from '../data/site';
 import { echipa, parteneri } from '../data/echipa';
 import { imaginePresedinte, parteneriAcasa } from '../data/acasa';
 import { url } from '../lib/site';
+import CardNoutate from '../components/CardNoutate.astro';
+import { getMedia } from '../lib/media';
 
 const { apeluri } = await getFinantari();
 const azi = new Date().toISOString().slice(0, 10);
@@ -24,6 +26,7 @@ const inDerulare = proiecte.filter((p) => p.data.stare === 'in-derulare');
 const [principal, ...restul] = [...inDerulare, ...proiecte.filter((p) => p.data.stare === 'finalizat')];
 const lista = restul.slice(0, 4);
 const eticheta = (p: (typeof proiecte)[number]) => (p.data.stare === 'in-derulare' ? 'În derulare' : 'Finalizat');
+const noutati = (await getMedia()).slice(0, 3);
 const logoBanda = [...new Set([...parteneriAcasa, ...parteneri])];
 
 // Fotografiile din prima vedere: câte un apel activ din programe diferite, cu termen în cel puțin 7 zile, apoi proiectele SMART
@@ -148,8 +151,24 @@ const cifre = [
     </div>
   </section>
 
-  <!-- SERVICII -->
+  <!-- NOUTĂȚI -->
   <section class="bg-panel py-24">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div>
+          <h2 class="titlu-sectiune linie">Noutăți</h2>
+          <p class="mt-5 max-w-[56ch] text-lg">Comunicatele asociației și cele mai importante schimbări din apelurile de finanțare.</p>
+        </div>
+        <a href={url('/media')} class="btn-ghost">Toate noutățile</a>
+      </div>
+      <ul class="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3">
+        {noutati.map((n, i) => <li data-reveal style={`--d:${i * 90}ms`}><CardNoutate n={n} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICII -->
+  <section class="py-24">
     <div class="container-site">
       <div class="text-center" data-reveal>
         <h2 class="titlu-sectiune linie linie-centru">Cu ce te ajutăm</h2>
@@ -171,7 +190,7 @@ const cifre = [
     </div>
   </section>
 
-  <Testimoniale fundal="alb" />
+  <Testimoniale />
 
   <!-- PARTENERI -->
   <section class="overflow-hidden py-20" aria-label="Parteneri SMART">

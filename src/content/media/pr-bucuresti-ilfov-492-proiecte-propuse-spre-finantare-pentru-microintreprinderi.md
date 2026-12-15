@@ -32,8 +32,3 @@ Bugetul total al apelului este de **37,6 milioane euro**, dintre care aproximati
 Finanțarea este destinată proiectelor care contribuie la creșterea competitivității, adoptarea de noi tehnologii și dezvoltarea sustenabilă a microîntreprinderilor.
 
 Apelul a fost deschis în perioada **3–17 februarie 2025**.
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)

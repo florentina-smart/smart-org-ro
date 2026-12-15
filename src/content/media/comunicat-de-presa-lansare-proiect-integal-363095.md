@@ -44,18 +44,7 @@ Beneficiar al proiectului „INTEGAL” – Cod SMIS 363095
 
 ### Beneficiar și parteneri
 
-![](https://www.smart.org.ro/wp-content/uploads/smart-logo.svg)
-
-![](https://www.smart.org.ro/wp-content/uploads/heraldica-das-logo.png)
-
-![](https://www.smart.org.ro/wp-content/uploads/logo-arte-70-png-683x1024.png)
-
-![](https://www.smart.org.ro/wp-content/uploads/Logo-RD-1024x633.png)
-
-Asociația Centrul de Dezvoltare SMART
-
-Direcția de Asistență Socială a Municipiului Galați
-
-Liceul de Arte „Dimitrie Cuclin” Galați
-
-RD CAPITAL TEX SRL
+- Asociația Centrul de Dezvoltare SMART (beneficiar)
+- Direcția de Asistență Socială a Municipiului Galați
+- Liceul de Arte „Dimitrie Cuclin” Galați
+- RD CAPITAL TEX SRL

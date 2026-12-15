@@ -66,6 +66,9 @@
   .prose-smart li { @apply mb-1.5; }
   .prose-smart a { @apply text-blue underline underline-offset-2; }
   .prose-smart strong, .prose-smart b { @apply text-ink; }
+  .prose-smart img { @apply my-6 h-auto max-h-[28rem] w-auto max-w-full rounded-brand; }
+  .prose-smart blockquote { @apply my-6 rounded-r-brand border-l-4 border-cyan bg-panel px-5 py-4 text-ink; }
+  .prose-smart blockquote p { @apply mb-1; }
 
   /* linia albastră scurtă de sub titluri, ca pe site-ul actual */
   .linie::after { content: ""; display: block; width: 64px; height: 3px; background: var(--color-cyan); margin-top: .9rem; border-radius: 2px; }

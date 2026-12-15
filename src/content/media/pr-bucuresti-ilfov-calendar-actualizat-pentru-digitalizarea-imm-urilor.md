@@ -49,8 +49,3 @@ Mai multe detalii despre apelul de finanțare pot fi consultate *[**aici**](http
 Pentru a verifica dacă proiectul tău este eligibil pentru finanțare, **completează formularul de pre-verificare** și vei primi o analiză preliminară din partea echipei noastre.
 
 [Completează formularul de pre-verificare](https://wkf.ms/4j5RYSS)
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)

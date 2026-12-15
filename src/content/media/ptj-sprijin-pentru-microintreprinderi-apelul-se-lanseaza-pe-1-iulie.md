@@ -42,8 +42,3 @@ Sunt eligibile microîntreprinderile (sub 10 angajați și cifră de afaceri sub
 → **Grant nerambursabil:** 90% din valoarea proiectului
 
 Documentația și informațiile complete sunt disponibile *[**aici**](https://www.smart.org.ro/ptj-sprijin-microintreprinderi/)*.
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://www.smart.org.ro/programare-consultanta/)

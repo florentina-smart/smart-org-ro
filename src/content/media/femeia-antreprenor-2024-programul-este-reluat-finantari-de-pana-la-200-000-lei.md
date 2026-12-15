@@ -38,8 +38,3 @@ Programul acoperă o gamă largă de activități economice, cu excepțiile prev
 ### Listă aplicanți
 
 Ordinea RUE a aplicantelor este disponibilă aici: *[**aici**](https://minimis.imm.gov.ro/fa2024/ordine_evaluare)*.
-
-> Ai nevoie de sprijin pentru înțelegerea condițiilor de finanțare și parcurgerea etapelor programului?
-> Programează o sesiune de consultanță și află cum te putem ghida în procesul de accesare.
-
-[Programează o sesiune de consultanță](https://www.smart.org.ro/programare-consultanta/)

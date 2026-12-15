@@ -29,5 +29,3 @@ Accesarea acestor fonduri poate reprezenta un pas esențial în dezvoltarea și 
 > Pentru detalii suplimentare sau clarificări, vă încurajăm să ne contactați direct. De asemenea, puteți programa o sesiune de consultanță pentru a discuta în detaliu despre cum puteți accesa aceste finanțări și pentru a primi sprijin în procesul de aplicare.
 >
 > Fii pregătit să aplici!
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)

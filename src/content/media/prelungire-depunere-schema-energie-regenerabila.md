@@ -37,5 +37,3 @@ Finanțarea este asigurată din Fondul pentru modernizare, gestionat de Minister
 Mai multe detalii despre apelul de finanțare pot fi consultate *[**aici**](https://www.smart.org.ro/fm-autoconsum-agricultura-industrie-alimentara/)*.
 
 > Pentru a obține sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată, programează o sesiune de consultanță accesând link-ul de mai jos:
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)

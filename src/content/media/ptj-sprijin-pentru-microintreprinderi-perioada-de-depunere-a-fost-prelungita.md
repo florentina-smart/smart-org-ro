@@ -30,8 +30,3 @@ Programul se adresează microîntreprinderilor din județele aflate în proces d
 Proiecte de investiții pentru dezvoltare, digitalizare, tehnologizare sau crearea de noi locuri de muncă, cu un buget nerambursabil cuprins între **50.000** și **300.000 euro** per proiect.
 
 Găsești toate detaliile despre apelul de finanțare, condițiile de eligibilitate și pașii necesari pentru a aplica, pe pagina dedicată ce poate fi accesată *[**aici**](https://www.smart.org.ro/ptj-sprijin-microintreprinderi/)*.
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://www.smart.org.ro/programare-consultanta/)

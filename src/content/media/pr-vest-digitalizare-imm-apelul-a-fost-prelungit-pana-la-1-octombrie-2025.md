@@ -31,8 +31,3 @@ IMM-urile din Arad, Caraș-Severin, Hunedoara și Timiș pot solicita granturi �
 -   Consultanță specializată pentru transformare digitală.
 
 Consultă detaliile complete ale apelului [***aici***](https://www.smart.org.ro/prvest-digitalizare-imm/).
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://www.smart.org.ro/programare-consultanta/)

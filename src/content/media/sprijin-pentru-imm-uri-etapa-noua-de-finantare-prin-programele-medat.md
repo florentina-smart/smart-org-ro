@@ -47,8 +47,3 @@ Listele aplicanților incluși în bugetul disponibil sau pe lista de așteptare
 Programul național de microindustrializare: *[Listă Aplicanți Microindustrializare Buget\_ListaAsteptare](https://www.smart.org.ro/wp-content/uploads/Lista-Aplicanti-Microindustrializare-Buget_ListaAsteptare.xlsx)*
 Programul de dezvoltare a activităților de comercializare a produselor și serviciilor de piață: *[Listă Aplicanți Comerț Servicii Buget\_ListaAsteptare](https://www.smart.org.ro/wp-content/uploads/Lista-Aplicanti-Comert-Servicii-Buget_ListaAsteptare.xlsx)*
 Programul de accelerare a dezvoltării întreprinderilor mici și mijlocii: *[Listă Aplicanți Accelerare Buget\_ListaAsteptare](https://www.smart.org.ro/wp-content/uploads/Lista-Aplicanti-Accelerare-Buget_ListaAsteptare.xlsx)*
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://www.smart.org.ro/programare-consultanta/)

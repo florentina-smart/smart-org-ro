@@ -49,7 +49,7 @@ Chestionarul urmărește să colecteze informații despre:
 
 Completarea durează aproximativ 10-15 minute, iar termenul indicat de ADR București-Ilfov este 13 octombrie 2026.
 
-[Poți completa chestionarul ADR București-Ilfov](https://regiobucuresti-ilfov.ro/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjM2NDIsInB1ciI6ImJsb2JfaWQifX0=--e215baaffd68dc54673440d0c84f0c24c46fd534/Calendarul%20estimativ%20de%20contractare%20PR%20BI%20P1.1.8,%2024%20iulie%202026.pdf?disposition=inline&locale=ro) [***aici***](https://survey.wb.surveycto.com/collect/BI_costing_smes?caseid=).
+Poți completa chestionarul ADR București-Ilfov [aici](https://survey.wb.surveycto.com/collect/BI_costing_smes?caseid=).
 
 Informațiile colectate vor fi utilizate pentru fundamentarea și configurarea apelului de proiecte.
 
@@ -57,9 +57,4 @@ Informațiile colectate vor fi utilizate pentru fundamentarea și configurarea a
 
 Documentația de finanțare se află în pregătire. Calendarul lansării și condițiile finale de accesare vor fi comunicate de Autoritatea de Management după încheierea etapei de consultare și definitivarea ghidului solicitantului.
 
-[Pentru informațiile disponibile în acest moment despre beneficiari, valoarea sprijinului, cofinanțare și investițiile vizate, consultă pagina apelului](https://regiobucuresti-ilfov.ro/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjM2NDIsInB1ciI6ImJsb2JfaWQifX0=--e215baaffd68dc54673440d0c84f0c24c46fd534/Calendarul%20estimativ%20de%20contractare%20PR%20BI%20P1.1.8,%2024%20iulie%202026.pdf?disposition=inline&locale=ro) [***aici***](https://www.smart.org.ro/bucuresti-ilfov-digitalizare-avansata-imm/).
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)
+Pentru informațiile disponibile în acest moment despre beneficiari, valoarea sprijinului, cofinanțare și investițiile vizate, consultă pagina apelului [aici](https://www.smart.org.ro/bucuresti-ilfov-digitalizare-avansata-imm/).

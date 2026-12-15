@@ -87,8 +87,3 @@ Surse:
 -   *[Ordinul MTI nr. 742/2026 – e-DRIVE](https://www.smart.org.ro/wp-content/uploads/OMTI-nr742-schema-e-DRIVE.pdf)*
 -   [*Ordinul MTI nr. 746/2026 – e-Mobility RO*](https://www.smart.org.ro/wp-content/uploads/OMTI-nr746-schema-e-Mobility-RO.pdf)
 -   [*Ordinul MTI nr. 755/2026 – e-MOVE RO*](https://www.smart.org.ro/wp-content/uploads/OMTI-nr755-schema-e-MOVE-RO.pdf)
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)

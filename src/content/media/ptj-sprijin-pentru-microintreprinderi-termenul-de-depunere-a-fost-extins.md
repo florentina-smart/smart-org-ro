@@ -26,8 +26,3 @@ Microîntreprinderilor din Dolj, Galați, Gorj, Hunedoara (inclusiv ITI Valea Ji
 -   promovare, certificări, digitalizare.
 
 Detalii complete despre apel, inclusiv grila de evaluare și alte documente relevante, pot fi consultate în pagina dedicată, ce poate fi accesată *[**aici**](https://www.smart.org.ro/ptj-sprijin-microintreprinderi/)*.
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://www.smart.org.ro/programare-consultanta/)

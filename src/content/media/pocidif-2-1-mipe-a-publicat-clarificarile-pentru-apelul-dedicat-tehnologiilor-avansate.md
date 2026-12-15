@@ -32,8 +32,3 @@ Pentru condițiile de eligibilitate, valorile finanțării, activitățile și c
 ### Documente utile
 
 [Descarcă centralizatorul întrebărilor și răspunsurilor](https://www.smart.org.ro/wp-content/uploads/Centralizatorul-intrebarilor-si-raspunsurilor-21.08.2026.zip)
-
-> Ai nevoie de sprijin în pregătirea dosarului de finanțare și pentru consultanță specializată?
-> Programează o sesiune de consultanță și află cum te putem ajuta să îți maximizezi șansele de obținere a finanțării.
-
-[Programează o sesiune de consultanță](https://centrulsmart.youcanbook.me/)
