@@ -1,0 +1,90 @@
+---
+// „Finanțări active”: apelurile care se închid primele, ca o stivă de carduri.
+// La derulare, fiecare card nou vine peste cel anterior, care se estompează în albastrul SMART.
+import { simplu } from '../../lib/text';
+import { formatTermen, type Apel } from '../../lib/finantari';
+import { imagineApel } from '../../lib/imagini-finantari';
+import { segmente, apartine } from '../../lib/segmente';
+import { url } from '../../lib/site';
+interface Props { apeluri: Apel[]; active: Apel[] }
+const { apeluri, active } = Astro.props;
+const scurt = (t = '', n = 150) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
+const nume: Record<string, string> = { firme: 'Firme', public: 'Primării și instituții', ong: 'ONG-uri', rural: 'Fermieri și rural' };
+const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.filter((a) => apartine(a, s.regula)).length }));
+---
+<section id="finantari-active" class="relative bg-panel py-24">
+  <div class="container-site">
+    <div class="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end" data-reveal>
+      <div>
+        <h2 class="titlu-sectiune linie">Finanțări active</h2>
+        <p class="mt-5 max-w-[56ch] text-lg">Urmărim zilnic <b class="text-blue">{active.length} apeluri active</b>. Mai jos sunt cele care se închid primele.</p>
+      </div>
+      <div class="lg:text-right">
+        <p class="font-ui text-[13px] font-semibold text-muted">Vezi apelurile pentru:</p>
+        <div class="mt-2 flex flex-wrap gap-2 lg:justify-end">
+          {filtre.map((f) => (
+            <a href={url(`/finantari?pentru=${f.id}`)} class="rounded-full border border-line bg-white px-3.5 py-1.5 font-ui text-[13px] font-semibold text-ink transition-colors hover:border-blue hover:bg-blue hover:text-white">{f.titlu} <span class="opacity-60">{f.n}</span></a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14">
+      {apeluri.map((a, i) => (
+        <article class="carte-stiva sticky mb-8 overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-35px_rgba(12,18,57,.6)] will-change-transform" style={`top: calc(100px + ${i * 14}px)`}>
+          <div class="estompare pointer-events-none absolute inset-0 z-10 bg-blue opacity-0"></div>
+          <div class="grid md:grid-cols-[2fr_3fr]">
+            <!-- Fotografia și zilele rămase -->
+            <div class="relative min-h-56 md:min-h-[340px]">
+              <img src={url(imagineApel(a))} alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"></div>
+              {a.termen && (
+                <div class="absolute bottom-5 left-5 text-white">
+                  <span class="block font-ui text-[3.4rem] font-extrabold leading-none" data-zile={a.termen} data-mod="numar">–</span>
+                  <span class="mt-1 block font-ui text-[13px] font-semibold text-white/85"><span data-zile={a.termen} data-mod="eticheta">zile rămase</span>, până pe {formatTermen(a.termen)}</span>
+                </div>
+              )}
+            </div>
+            <!-- Detaliile apelului -->
+            <div class="flex flex-col">
+              <p class="flex flex-wrap items-center gap-x-3 gap-y-1 bg-blue px-6 py-3 font-ui text-[13px] font-semibold text-white sm:px-8">
+                <span class="rounded-full bg-white/20 px-2.5 py-0.5">Activ</span>
+                <span>{a.program}{a.regiune ? `, ${a.regiune}` : ''}</span>
+              </p>
+              <div class="flex flex-1 flex-col p-6 sm:p-8">
+                <h3 class="text-[1.35rem] font-bold leading-snug text-blue sm:text-[1.55rem]">{simplu(a.titlu)}</h3>
+                <dl class="mt-5 grid gap-5 sm:grid-cols-2">
+                  {a.beneficiari && <div><dt class="font-ui text-[12px] font-bold text-muted">Pentru cine</dt><dd class="mt-1 text-[15px] text-ink">{scurt(simplu(a.beneficiari), 120)}</dd></div>}
+                  {a.sinteza?.obiectiv && <div><dt class="font-ui text-[12px] font-bold text-muted">Ce finanțează</dt><dd class="mt-1 text-[15px] text-ink">{scurt(simplu(a.sinteza.obiectiv), 120)}</dd></div>}
+                </dl>
+                <div class="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
+                  {a.suma && <p class="max-w-[28ch] font-ui text-[1.15rem] font-extrabold leading-snug text-navy">{scurt(simplu(a.suma), 70)}</p>}
+                  <a href={url(`/finantari/${a.id}`)} class="btn-cyan px-6 py-3">Informații și înscriere</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="mt-4 text-center" data-reveal>
+      <a href={url('/finantari')} class="btn-blue px-8 py-4">Vezi toate cele {active.length} finanțări active</a>
+    </div>
+  </div>
+</section>
+<script>
+  // Cardul peste care vine următorul se micșorează puțin și se estompează în albastru
+  const carti = [...document.querySelectorAll<HTMLElement>('.carte-stiva')];
+  const faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function actualizeaza() {
+    carti.forEach((c, i) => {
+      const urm = carti[i + 1];
+      if (!urm) return;
+      const rc = c.getBoundingClientRect(), ru = urm.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, 1 - (ru.top - rc.top) / rc.height));
+      c.style.transform = `scale(${1 - p * 0.05})`;
+      (c.querySelector('.estompare') as HTMLElement).style.opacity = String(p * 0.55);
+    });
+  }
+  if (!faraMiscare) { addEventListener('scroll', () => requestAnimationFrame(actualizeaza), { passive: true }); actualizeaza(); }
+</script>

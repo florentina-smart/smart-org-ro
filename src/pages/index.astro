@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ZileScript from '../components/ZileScript.astro';
 import HeroSlider from '../components/acasa/HeroSlider.astro';
-import FinantariActive from '../components/acasa/FinantariActive.astro';
+import ApeluriStiva from '../components/acasa/ApeluriStiva.astro';
 import Testimoniale from '../components/Testimoniale.astro';
 import { getFinantari, titluScurt, type Slide } from '../lib/finantari';
 import { imagineApel } from '../lib/imagini-finantari';
@@ -73,7 +73,7 @@ const cifre = [
     </ul>
   </section>
 
-  <FinantariActive active={active} />
+  <ApeluriStiva apeluri={active.filter((a) => a.termen).slice(0, 5)} active={active} />
 
   <!-- PREȘEDINTELE -->
   <section class="relative overflow-hidden bg-panel py-24">
