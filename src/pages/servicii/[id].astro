@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { linkuriExterne, embed } from '../../data/site';
 import Incorporat from '../../components/Incorporat.astro';
+import Testimoniale from '../../components/Testimoniale.astro';
 export async function getStaticPaths() {
   return (await getCollection('servicii')).map((s) => ({ params: { id: s.id }, props: { s } }));
 }
@@ -40,4 +41,5 @@ const formular = { 'securitate-cibernetica': embed.securitate, 'amprenta-de-carb
       </div>
     </section>
   )}
+  <Testimoniale fundal={formular ? 'alb' : 'panou'} />
 </Base>

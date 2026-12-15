@@ -6,6 +6,7 @@ import HeroSlider from '../components/acasa/HeroSlider.astro';
 import DrumulTau from '../components/acasa/DrumulTau.astro';
 import ApeluriStiva from '../components/acasa/ApeluriStiva.astro';
 import ProgrameSmart from '../components/acasa/ProgrameSmart.astro';
+import Testimoniale from '../components/Testimoniale.astro';
 import { getFinantari } from '../lib/finantari';
 import { linkuriExterne, contact } from '../data/site';
 import { echipa, parteneri } from '../data/echipa';
@@ -121,6 +122,8 @@ const cifre = [
       </div>
     </div>
   </section>
+
+  <Testimoniale fundal="alb" />
 
   <!-- PARTENERI -->
   <section class="overflow-hidden py-20" aria-label="Parteneri SMART">

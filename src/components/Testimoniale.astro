@@ -1,0 +1,49 @@
+---
+// „Ce spun clienții și partenerii noștri”: un citat mare care se schimbă singur, cu siglele clienților dedesubt.
+import { testimoniale } from '../data/testimoniale';
+import { url } from '../lib/site';
+interface Props { fundal?: 'alb' | 'panou' }
+const { fundal = 'panou' } = Astro.props;
+---
+<section class:list={['py-20', fundal === 'panou' ? 'bg-panel' : 'bg-white']} aria-roledescription="carusel" aria-label="Ce spun clienții și partenerii noștri">
+  <div class="container-site">
+    <h2 class="titlu-sectiune linie linie-centru text-center" data-reveal>Ce spun clienții și partenerii noștri</h2>
+    <div class="relative mx-auto mt-12 max-w-4xl" data-reveal>
+      <svg class="absolute -left-2 -top-6 size-20 text-cyan/25 sm:-left-10" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M0 32V19C0 8 6 1.5 16 0l1.7 4.2C12 6 9.3 9.6 9 15h7v17H0Zm23 0V19C23 8 29 1.5 39 0l1 4.2C35 6 32.3 9.6 32 15h7v17H23Z"/></svg>
+      {testimoniale.map((t, i) => (
+        <figure class:list={['testimonial transition-opacity duration-700', i === 0 ? 'relative opacity-100' : 'pointer-events-none absolute inset-x-0 top-0 opacity-0']} data-t={i} aria-hidden={i === 0 ? 'false' : 'true'}>
+          <blockquote class="relative text-center text-[1.05rem] leading-[1.8] text-ink sm:text-[1.2rem]">„{t.text}”</blockquote>
+          <figcaption class="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <img src={url(t.logo)} alt="" loading="lazy" class="size-14 rounded-full bg-white object-contain p-1.5 shadow-sm ring-1 ring-line" />
+            <span class="text-center sm:text-left"><span class="block font-ui font-bold text-ink">{t.nume}</span><span class="block text-[14px] text-blue">{t.rol}</span></span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-3" role="tablist" aria-label="Alege testimonialul">
+      {testimoniale.map((t, i) => (
+        <button type="button" role="tab" data-alege={i} aria-selected={i === 0 ? 'true' : 'false'} aria-label={t.nume}
+          class="size-12 overflow-hidden rounded-full bg-white p-1 opacity-50 ring-2 ring-transparent grayscale transition-all hover:opacity-100 hover:grayscale-0 aria-selected:opacity-100 aria-selected:ring-cyan aria-selected:grayscale-0">
+          <img src={url(t.logo)} alt="" loading="lazy" class="size-full object-contain" />
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const figuri = [...document.querySelectorAll<HTMLElement>('.testimonial')];
+  const butoane = [...document.querySelectorAll<HTMLButtonElement>('[data-alege]')];
+  let curent = 0, timer: number | undefined;
+  const faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function arata(n: number) {
+    const vechi = figuri[curent]; curent = (n + figuri.length) % figuri.length; const nou = figuri[curent];
+    // figura activă dă înălțimea; celelalte stau suprapuse peste ea
+    vechi.classList.replace('relative', 'absolute'); vechi.classList.add('pointer-events-none', 'inset-x-0', 'top-0'); vechi.classList.replace('opacity-100', 'opacity-0'); vechi.setAttribute('aria-hidden', 'true');
+    nou.classList.replace('absolute', 'relative'); nou.classList.remove('pointer-events-none', 'inset-x-0', 'top-0'); nou.classList.replace('opacity-0', 'opacity-100'); nou.setAttribute('aria-hidden', 'false');
+    butoane.forEach((b, i) => b.setAttribute('aria-selected', String(i === curent)));
+    porneste();
+  }
+  function porneste() { clearTimeout(timer); if (!faraMiscare) timer = window.setTimeout(() => arata(curent + 1), 9000); }
+  butoane.forEach((b, i) => b.addEventListener('click', () => arata(i)));
+  porneste();
+</script>
