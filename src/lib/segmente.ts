@@ -6,7 +6,7 @@ export const segmente = [
   { id: 'firme', titlu: 'Firmă sau start-up', descriere: 'IMM-uri, microîntreprinderi, start-up-uri și antreprenori.', regula: /IMM|microîntreprin|întreprinder|firm|compan|start-up|antreprenor|societ/i },
   { id: 'public', titlu: 'Primărie sau instituție', descriere: 'UAT-uri, consilii județene, instituții publice și școli.', regula: /UAT|autorit|municipi|primări|consili|instituți|ADR|ADI|școl|ISJ|universit|DGASPC|SPAS|DAS/i },
   { id: 'ong', titlu: 'ONG sau furnizor social', descriere: 'Asociații, fundații, clustere și furnizori de servicii sociale.', regula: /ONG|asocia|fundați|organiza|furnizori de servicii|cluster|economie social/i },
-  { id: 'rural', titlu: 'Fermier sau mediul rural', descriere: 'Fermieri, crescători de animale, GAL-uri și comunități rurale.', regula: /fermier|agricol|rural|APIA|AFIR|GAL|crescător|ferm/i },
+  { id: 'rural', titlu: 'Fermier sau mediul rural', descriere: 'Fermieri, crescători de animale, GAL-uri și comunități rurale.', regula: /fermier|agricol|rural|APIA|AFIR|\bGAL(?![a-zăâîșț])|crescător|ferm/i },
 ] as const;
 
 export const apartine = (a: Apel, regula: RegExp) =>
@@ -14,7 +14,7 @@ export const apartine = (a: Apel, regula: RegExp) =>
 
 const U = 'https://www.smart.org.ro/wp-content/uploads/';
 const imagini: [RegExp, string][] = [
-  [/APIA|fermier|agricol|rural|crescător|irigați|GAL/i, U + 'investitii-hamei-si-struguri.jpg'],
+  [/APIA|fermier|agricol|rural|crescător|irigați|\bGAL(?![a-zăâîșț])/i, U + 'investitii-hamei-si-struguri.jpg'],
   [/mobilitate|transport|vehicul|e-?drive|stații de reîncărcare/i, U + 'transport-verde.jpg'],
   [/energ|eficiență|clădir|regenerabil|stocare|fotovolta/i, U + 'stocare-baterii-1170x635-1.jpg'],
   [/digital|IT|inova|cercetare|tehnolog|cluster/i, U + 'tehnologii-servere-date-1170x646-1.jpg'],

@@ -34,7 +34,7 @@ const scurt = (t = '', n = 150) => (t.length > n ? t.slice(0, n).replace(/\s+\S*
                 {a.beneficiari && <div><dt class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Pentru cine</dt><dd class="mt-1 text-[15px] text-ink">{scurt(a.beneficiari, 120)}</dd></div>}
                 {a.sinteza?.obiectiv && <div><dt class="font-ui text-[11px] font-bold uppercase tracking-widest text-muted">Ce finanțează</dt><dd class="mt-1 text-[15px] text-ink">{scurt(a.sinteza.obiectiv, 120)}</dd></div>}
               </dl>
-              {a.suma && <p class="mt-6 font-ui text-[1.5rem] font-extrabold leading-tight text-navy sm:text-[1.9rem]">{scurt(a.suma, 70)}</p>}
+              {a.suma && <p class="mt-6 font-ui text-[1.15rem] font-extrabold leading-snug text-navy sm:text-[1.35rem]">{scurt(a.suma, 70)}</p>}
               <div class="mt-6 flex flex-wrap gap-3">
                 <a href={linkuriExterne.verificaEligibilitatea} class="btn-cyan">Verifică eligibilitatea</a>
                 <a href={url(`/finantari/${a.id}`)} class="btn-ghost">Detalii apel</a>
