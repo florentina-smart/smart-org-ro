@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { url } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await getCollection('programe')).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const alte = (await getCollection('programe')).filter((x) => x.data.categorie === p.data.categorie && x.id !== p.id).slice(0, 3);
+---
+<Base titlu={p.data.titlu} descriere={p.data.rezumat} imagine={p.data.imagine}>
+  <PageHeader motto={p.data.zona} titlu={p.data.titlu} subtitlu={p.data.rezumat} imagine={p.data.imagine} />
+  <div class="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <article class="prose-smart min-w-0 break-words"><Content /></article>
+    <aside class="space-y-4 lg:sticky lg:top-28 lg:h-fit">
+      <div class="overflow-hidden rounded-[14px] bg-blue p-6 text-white">
+        <p class="font-ui text-lg font-bold">Vrei să aplici?</p>
+        <p class="mt-1 text-[15px] text-white/85">Verificăm gratuit dacă te încadrezi și te ajutăm cu tot dosarul.</p>
+        <a href={url('/verifica-eligibilitatea')} class="btn mt-4 w-full bg-white text-blue hover:bg-cyan hover:text-white">Verifică eligibilitatea</a>
+        <a href={url('/programare')} class="btn mt-2 w-full border border-white/40 text-white hover:bg-white/10">Programează o consultanță</a>
+      </div>
+      <a href={url('/finantari')} class="block rounded-[14px] bg-panel p-5 font-ui font-bold text-blue">Toate finanțările active</a>
+    </aside>
+  </div>
+  {alte.length > 0 && (
+    <section class="bg-panel py-14">
+      <div class="container-site">
+        <h2 class="titlu-sectiune linie">Alte programe</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {alte.map((x) => (
+            <a href={url(`/programe/${x.id}`)} class="group overflow-hidden rounded-[14px] bg-white">
+              <img src={url(x.data.imagine ?? '')} alt="" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <h3 class="p-5 font-bold leading-snug group-hover:text-blue">{x.data.titlu}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

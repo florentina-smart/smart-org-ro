@@ -47,4 +47,24 @@ const servicii = defineCollection({
   }),
 });
 
-export const collections = { proiecte, achizitii, servicii };
+// Programele „Finanțări SMART” (articole proprii, preluate de pe site-ul vechi cu scripts/import-programe.mjs)
+const programe = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/programe' }),
+  schema: z.object({
+    titlu: z.string(),
+    categorie: z.enum(['nationale', 'regionale', 'rurale']),
+    zona: z.string(),
+    ordine: z.number().default(99),
+    imagine: z.string().optional(),
+    rezumat: z.string().optional(),
+    linkVechi: z.string().optional(),
+  }),
+});
+
+// Pagini simple de text (termeni, cookies)
+const pagini = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pagini' }),
+  schema: z.object({ titlu: z.string(), linkVechi: z.string().optional() }),
+});
+
+export const collections = { proiecte, achizitii, servicii, programe, pagini };

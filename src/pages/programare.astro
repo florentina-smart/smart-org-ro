@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Incorporat from '../components/Incorporat.astro';
+import { embed, contact } from '../data/site';
+const pasi = [
+  ['Alegi data și ora', 'Vezi intervalele libere ale consultanților și îl alegi pe cel potrivit.'],
+  ['Completezi detaliile', 'Ne spui pe scurt despre afacerea ta și ce vrei să finanțezi.'],
+  ['Plătești în siguranță', 'Achiți online contravaloarea sesiunii de consultanță de o oră.'],
+  ['Primești confirmarea', 'Un consultant SMART confirmă programarea și îți spune ce documente să pregătești.'],
+];
+---
+<Base titlu="Programare consultanță" descriere="Programează o sesiune de consultanță de o oră cu un expert SMART pentru accesarea fondurilor nerambursabile.">
+  <PageHeader motto="#BE SMART" titlu="Programează o sesiune de consultanță" subtitlu="O oră de discuții cu un consultant SMART, fără nicio obligație ulterioară. Primești soluții personalizate și informații despre condițiile de accesare a fondurilor nerambursabile." imagine="https://www.smart.org.ro/wp-content/uploads/three-little-groups-of-business-people-discussing-working-points-at-break.jpg" />
+  <section class="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <div>
+      <h2 class="titlu-sectiune linie text-[1.6rem]" data-reveal>Cum funcționează</h2>
+      <ol class="mt-8 space-y-6">
+        {pasi.map(([t, d], i) => (
+          <li class="flex gap-4" data-reveal style={`--d:${i * 90}ms`}>
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-cyan font-ui font-extrabold text-white">{i + 1}</span>
+            <span><span class="block font-ui font-bold text-ink">{t}</span><span class="text-[15px]">{d}</span></span>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 rounded-[12px] bg-panel p-5 text-[15px]" data-reveal>
+        <p class="font-ui font-bold text-ink">Preferi să ne suni?</p>
+        {contact.birouri.map((b) => <p class="mt-1">{b.oras}: <a class="font-semibold text-blue" href={`tel:${b.telefon.replace(/\s/g, '')}`}>{b.telefon}</a></p>)}
+      </div>
+    </div>
+    <div data-reveal="zoom">
+      <Incorporat src={embed.programare} titlu="Calendar de programare a consultanței SMART" inaltime={760} permite="payment" />
+    </div>
+  </section>
+</Base>

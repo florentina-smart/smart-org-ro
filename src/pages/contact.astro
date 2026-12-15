@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/site';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { contact, linkuriExterne } from '../data/site';
@@ -26,7 +27,7 @@ import { contact, linkuriExterne } from '../data/site';
       <div class="rounded-brand bg-navy p-8 text-white">
         <h2 class="text-xl font-semibold text-white">Programează o consultanță</h2>
         <p class="mt-2 text-white/75">Alegi data, completezi un formular scurt despre proiect și un consultant SMART îți confirmă întâlnirea.</p>
-        <a href={linkuriExterne.programare} class="btn mt-5 bg-blue text-white hover:bg-blue">Alege un interval</a>
+        <a href={url(linkuriExterne.programare)} class="btn mt-5 bg-blue text-white hover:bg-blue">Alege un interval</a>
       </div>
     </div>
   </section>

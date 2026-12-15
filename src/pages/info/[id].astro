@@ -1,0 +1,15 @@
+---
+// Pagini de text preluate de pe site-ul vechi: termeni și condiții, politica de cookies.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+export async function getStaticPaths() {
+  return (await getCollection('pagini')).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base titlu={p.data.titlu}>
+  <PageHeader titlu={p.data.titlu} />
+  <section class="container-site py-14"><div class="prose-smart min-w-0 break-words"><Content /></div></section>
+</Base>

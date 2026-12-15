@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
 import PageHeader from '../components/PageHeader.astro';
 ---
 <Base titlu="Politica de confidențialitate">
   <PageHeader titlu="Politica de confidențialitate" />
   <section class="container-site py-12">
     <div class="prose-smart">
-      <p>Textul politicii de confidențialitate și al politicii de cookies se preia din site-ul actual: <a href="https://www.smart.org.ro/politici-cookies/">Politici cookies</a> și <a href="https://www.smart.org.ro/termeni-si-conditii/">Termeni și condiții</a>.</p>
+      <ul><li><a href={url("/info/termeni-si-conditii")}>Termeni și condiții</a></li><li><a href={url("/info/politici-cookies")}>Politica de cookies</a></li><li><a href="https://finantari.smart.org.ro/confidentialitate.html">Nota de informare privind prelucrarea datelor (formularele de înscriere la finanțări)</a></li></ul>
       <p>Noul site nu folosește cookie-uri de marketing. Dacă adăugați statistici de trafic, alegeți un serviciu fără cookie-uri (de exemplu Plausible sau Umami) și nu mai este nevoie de banner de cookies.</p>
     </div>
   </section>

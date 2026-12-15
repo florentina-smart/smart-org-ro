@@ -1,0 +1,32 @@
+# Preia conținut de pe site-ul WordPress actual (articolele „Finanțări SMART”, paginile legale)
+# și îl salvează în repository. Rulează automat când se modifică scriptul de import, sau manual din Actions.
+name: Import conținut WordPress
+
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/import-programe.mjs', 'scripts/.import-ruleaza']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/import-programe.mjs
+      - name: Salvează fișierele noi în repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content
+          git diff --cached --quiet && echo "Nimic nou." || (git commit -m "Import conținut din WordPress" && git push)

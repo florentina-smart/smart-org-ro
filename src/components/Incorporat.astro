@@ -1,0 +1,9 @@
+---
+// Încorporează un serviciu extern (YouCanBook.me, formular monday.com) într-un chenar în stilul site-ului.
+// Iframe-ul își ia înălțimea din `inaltime`; pe telefon rămâne pe toată lățimea, fără derulare laterală.
+interface Props { src: string; titlu: string; inaltime?: number; permite?: string }
+const { src, titlu, inaltime = 900, permite } = Astro.props;
+---
+<div class="overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_30px_60px_-40px_rgba(12,18,57,.5)]">
+  <iframe src={src} title={titlu} loading="lazy" allow={permite} class="block w-full border-0" style={`height:${inaltime}px`}></iframe>
+</div>

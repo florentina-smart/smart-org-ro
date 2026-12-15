@@ -10,7 +10,7 @@ interface Props { a: Apel }
 const { a } = Astro.props;
 const seg = segmente.filter((x) => apartine(a, x.regula)).map((x) => x.id).join(' ');
 ---
-<article class="apel-card group relative flex h-full flex-col overflow-hidden rounded-[14px] border border-line bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan/60 hover:shadow-[0_28px_50px_-30px_rgba(12,18,57,.55)]"
+<article class="apel-card group relative flex h-full min-w-0 flex-col break-words overflow-hidden rounded-[14px] border border-line bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan/60 hover:shadow-[0_28px_50px_-30px_rgba(12,18,57,.55)]"
   data-program={a.program} data-regiune={a.regiune ?? ''} data-segmente={seg} data-termen={a.termen ?? '9999-12-31'}
   data-cauta={`${a.titlu} ${a.program} ${a.regiune ?? ''} ${a.beneficiari ?? ''} ${a.descriere ?? ''}`.toLowerCase()}>
   <div class="relative aspect-[16/9] overflow-hidden">
