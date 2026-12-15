@@ -61,8 +61,8 @@ const iconCasete: Record<string, string> = {
           </h1>
           <p class="mt-10 max-w-xl text-[1.15rem] leading-relaxed text-ink/80">De peste 20 de ani, Centrul de Dezvoltare SMART ajută firme, primării, ONG-uri și fermieri să obțină și să implementeze finanțări nerambursabile.</p>
           <div class="mt-9 flex flex-wrap gap-3">
-            <a href={url('/finantari')} class="pastila inline-flex items-center gap-2 bg-blue px-7 py-4 font-ui text-[15px] font-bold text-white shadow-[0_14px_30px_-12px_rgba(0,122,192,.7)] transition-all hover:-translate-y-0.5 hover:bg-blue-deep">Vezi finanțările active</a>
-            <a href={url(linkuriExterne.programare)} class="pastila inline-flex items-center gap-2 bg-green px-7 py-4 font-ui text-[15px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-dark">Programează o sesiune de consultanță</a>
+            <a href={url('/finantari')} class="pastila inline-flex items-center gap-2 bg-blue px-6 py-4 font-ui text-[14.5px] font-bold text-white shadow-[0_14px_30px_-12px_rgba(0,122,192,.7)] transition-all hover:-translate-y-0.5 hover:bg-blue-deep">Vezi finanțările active</a>
+            <a href={url(linkuriExterne.programare)} class="pastila inline-flex items-center gap-2 bg-green px-6 py-4 font-ui text-[14.5px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-dark">Programează o consultanță</a>
           </div>
           <dl class="mt-12 flex flex-wrap gap-x-10 gap-y-4">
             {[['20+', 'ani de experiență'], ['400+', 'proiecte scrise'], ['42', 'proiecte proprii']].map(([n, t]) => (
@@ -142,7 +142,8 @@ const iconCasete: Record<string, string> = {
                 <p class="font-ui text-[12px] font-semibold text-blue">{[a.program, a.regiune].filter(Boolean).join(', ')}</p>
                 <h3 class="mt-1.5 line-clamp-3 text-[1.05rem] font-bold leading-snug text-ink">{simplu(a.titlu)}</h3>
                 {a.suma && <p class="mt-3 line-clamp-2 font-ui text-[14px] font-extrabold text-navy">{simplu(a.suma)}</p>}
-                <p class="mt-4 flex items-center justify-between border-t border-line pt-3 font-ui text-[12.5px] text-muted">{a.termen ? `Termen: ${formatTermen(a.termen)}` : 'Depunere continuă'}<span class="font-bold text-blue">Informații și înscriere</span></p>
+                <p class="mt-4 border-t border-line pt-3 font-ui text-[12.5px] text-muted">{a.termen ? `Termen: ${formatTermen(a.termen)}` : 'Depunere continuă'}</p>
+                <p class="mt-1.5 inline-flex items-center gap-1.5 font-ui text-[13.5px] font-bold text-blue">Informații și înscriere<svg class="size-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></p>
               </div>
             </a>
           ))}

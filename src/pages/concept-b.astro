@@ -38,14 +38,14 @@ const pasi = [
   <div class="cb">
     <!-- PRIMA VEDERE -->
     <section class="relative overflow-hidden bg-gradient-to-b from-white to-[var(--cer)]">
-      <div class="container-site grid items-center gap-14 py-16 lg:grid-cols-2 lg:py-24">
+      <div class="container-site grid items-center gap-14 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
         <div>
           <p class="font-ui text-[15px] font-bold text-blue">Centrul de Dezvoltare SMART</p>
           <h1 class="mt-4 text-[2.5rem] font-extrabold leading-[1.05] tracking-tight text-navy sm:text-[3.4rem] lg:text-[3.9rem]">Deschide-ți drumul spre finanțare și dezvoltare</h1>
           <p class="mt-6 max-w-xl text-[1.15rem] leading-relaxed text-ink/80">Consultanță în fonduri europene, consiliere juridică și proiecte proprii pentru firme, primării, ONG-uri și fermieri. Din București și Galați, de peste 20 de ani.</p>
           <div class="mt-9 flex flex-wrap gap-3">
-            <a href={url('/finantari')} class="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-4 font-ui text-[15px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-blue">Vezi cele {active.length} finanțări active</a>
-            <a href={url(linkuriExterne.programare)} class="inline-flex items-center gap-2 rounded-full bg-green px-7 py-4 font-ui text-[15px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-dark">Programează o sesiune de consultanță</a>
+            <a href={url('/finantari')} class="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-4 font-ui text-[14.5px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-blue">Vezi cele {active.length} finanțări active</a>
+            <a href={url(linkuriExterne.programare)} class="inline-flex items-center gap-2 rounded-full bg-green px-6 py-4 font-ui text-[14.5px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-dark">Programează o consultanță</a>
           </div>
         </div>
 
@@ -67,7 +67,7 @@ const pasi = [
           {urgent && (
             <a href={url(`/finantari/${urgent.id}`)} class="strat absolute bottom-4 left-2 max-w-[78%] sm:left-6" data-adancime="30">
               <div class="pluteste d3 rounded-2xl bg-navy px-5 py-4 text-white shadow-xl">
-                <p class="flex items-center gap-2 font-ui text-[12px] font-bold text-[var(--portocaliu)]">Termen: <span data-zile={urgent.termen}></span></p>
+                <p class="flex items-center gap-2 font-ui text-[12px] font-bold text-white/80">Termen <span class="termen-badge rounded-full bg-white px-2 py-0.5 text-ink" data-zile={urgent.termen}></span></p>
                 <p class="mt-1 line-clamp-2 text-[14.5px] font-bold leading-snug">{simplu(urgent.titlu)}</p>
               </div>
             </a>
