@@ -5,7 +5,7 @@ name: Import conținut WordPress
 on:
   push:
     branches: [main]
-    paths: ['scripts/import-programe.mjs', 'scripts/.import-ruleaza']
+    paths: ['scripts/import-programe.mjs', 'scripts/import-media.mjs', 'scripts/.import-ruleaza']
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/import-programe.mjs
+      - run: node scripts/import-media.mjs
       - name: Salvează fișierele noi în repository
         run: |
           git config user.name "github-actions[bot]"

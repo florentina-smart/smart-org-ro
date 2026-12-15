@@ -53,4 +53,17 @@ const pagini = defineCollection({
   schema: z.object({ titlu: z.string(), linkVechi: z.string().optional() }),
 });
 
-export const collections = { proiecte, achizitii, servicii, pagini };
+// Noutăți și comunicate (pagina Media), preluate din categoria „Media” a site-ului vechi
+const media = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/media' }),
+  schema: z.object({
+    titlu: z.string(),
+    data: z.coerce.date(),
+    tip: z.enum(['smart', 'finantari']), // smart = comunicate și noutăți despre asociație; finantari = noutăți despre apeluri
+    imagine: z.string().optional(),
+    rezumat: z.string().optional(),
+    linkVechi: z.string().optional(),
+  }),
+});
+
+export const collections = { proiecte, achizitii, servicii, pagini, media };
