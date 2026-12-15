@@ -81,16 +81,14 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
 
   <!-- Cele trei casete SMART: ce facem -->
   <div class="container-site relative z-10 -mt-24">
-    <ul class="grid gap-4 md:grid-cols-3 md:gap-5">
+    <ul class="grid gap-4 md:grid-cols-3">
       {caseteSmart.map((c, i) => (
         <li>
-          <a href={url(c.link)} class="group flex h-full flex-col rounded-[14px] border-t-4 border-cyan bg-white p-7 shadow-[0_30px_60px_-30px_rgba(12,18,57,.55)] transition-all duration-300 hover:-translate-y-1.5 hover:bg-blue sm:p-8" data-reveal style={`--d:${150 + i * 110}ms`}>
-            <span class="grid size-14 place-items-center rounded-full bg-sky text-blue transition-colors group-hover:bg-white/15 group-hover:text-white">
-              <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconite[c.icon]} /></svg>
-            </span>
-            <h2 class="mt-5 text-[1.35rem] font-bold leading-tight text-blue transition-colors group-hover:text-white">{c.titlu}</h2>
-            <p class="mt-2.5 text-[15.5px] leading-relaxed text-ink/80 transition-colors group-hover:text-white/85">{c.text}</p>
-            <span class="mt-auto inline-flex items-center gap-2 pt-6 font-ui text-[14px] font-bold text-cyan transition-colors group-hover:text-white">
+          <a href={url(c.link)} class="group relative flex h-full flex-col overflow-hidden rounded-[10px] bg-violet/85 p-7 text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:bg-blue" data-reveal style={`--d:${150 + i * 120}ms`}>
+            <svg class="size-10 text-cyan transition-colors group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconite[c.icon]} /></svg>
+            <h2 class="mt-4 text-[1.3rem] font-light uppercase leading-tight tracking-wide text-white">{c.titlu}</h2>
+            <p class="mt-2 text-[15px] text-white/80">{c.text}</p>
+            <span class="mt-auto inline-flex items-center gap-2 pt-5 font-ui text-[13px] font-bold uppercase tracking-wider text-cyan transition-colors group-hover:text-white">
               {c.buton}
               <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={sageata}/></svg>
             </span>
