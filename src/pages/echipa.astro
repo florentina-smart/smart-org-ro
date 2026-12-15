@@ -1,29 +1,46 @@
 ---
-import { url } from '../lib/site';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { echipa } from '../data/echipa';
+import { url } from '../lib/site';
 const [presedinte, ...restul] = echipa;
 ---
 <Base titlu="Echipa">
-  <PageHeader titlu="Echipa SMART" subtitlu="Consultanți, manageri de proiect, juriști și specialiști care lucrează împreună de peste 15 ani." />
-  <section class="container-site py-12">
-    <figure class="grid items-center gap-8 md:grid-cols-[14rem_1fr]">
-      <img src={url(presedinte.foto)} alt={presedinte.nume} class="aspect-square w-56 rounded-brand object-cover" />
+  <PageHeader motto="Echipa" titlu="Oamenii din spatele proiectelor SMART" subtitlu="Consultanți, manageri de proiect, juriști și specialiști care lucrează împreună pentru comunitate." imagine="https://www.smart.org.ro/wp-content/uploads/young-business-team-e1713871676763.jpg" />
+  <section class="container-site py-16">
+    <figure class="grid items-center gap-8 rounded-[14px] bg-panel p-6 sm:grid-cols-[9rem_1fr] sm:p-10" data-reveal>
+      <img src={url(presedinte.foto)} alt={presedinte.nume} class="size-36 rounded-full object-cover ring-4 ring-white" />
       <div>
-        <blockquote class="max-w-[60ch] font-display text-xl font-medium leading-relaxed text-ink">„{presedinte.citat}”</blockquote>
-        <figcaption class="mt-4"><span class="font-semibold text-ink">{presedinte.nume}</span>, {presedinte.rol.toLowerCase()}</figcaption>
+        <blockquote class="max-w-[62ch] text-[1.15rem] leading-relaxed text-ink">„{presedinte.citat}”</blockquote>
+        <figcaption class="mt-4"><span class="font-ui font-bold uppercase tracking-wide text-ink">{presedinte.nume}</span><span class="block text-[15px] font-semibold text-blue">{presedinte.rol}</span></figcaption>
       </div>
     </figure>
-    <ul class="mt-16 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-      {restul.map((m) => (
-        <li>
-          <img src={url(m.foto)} alt={m.nume} loading="lazy" class="aspect-[4/5] w-full rounded-brand bg-panel object-cover" />
-          <h2 class="mt-4 text-lg font-semibold">{m.nume}</h2>
-          {m.rol && <p class="text-[15px] text-blue-dark">{m.rol}</p>}
-          {m.citat && <p class="mt-2 text-[15px] leading-relaxed">{m.citat.startsWith('„') ? m.citat : `„${m.citat}”`}</p>}
+
+    <p class="mt-14 text-center text-[15px]" data-reveal>Apasă pe un coleg ca să citești ce spune despre munca lui.</p>
+    <ul class="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      {restul.map((m, i) => (
+        <li data-reveal style={`--d:${(i % 6) * 60}ms`}>
+          <button type="button" class="group w-full text-center" data-membru={i} aria-expanded="false" disabled={!m.citat}>
+            <span class="relative mx-auto block size-28 sm:size-32">
+              <span class="absolute inset-0 rounded-full bg-cyan opacity-0 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 group-aria-expanded:scale-110 group-aria-expanded:opacity-100"></span>
+              <img src={url(m.foto)} alt="" loading="lazy" class="relative size-full rounded-full object-cover ring-4 ring-white" />
+            </span>
+            <span class="mt-4 block font-ui text-[15px] font-bold text-ink">{m.nume}</span>
+            {m.rol && <span class="block text-[13px] font-semibold text-blue">{m.rol}</span>}
+          </button>
+          {m.citat && <p class="citat mt-3 hidden rounded-[10px] bg-sky p-4 text-left text-[14px] leading-relaxed text-ink">{m.citat.startsWith('„') ? m.citat : `„${m.citat}”`}</p>}
         </li>
       ))}
     </ul>
   </section>
 </Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-membru]').forEach((b) => b.addEventListener('click', () => {
+    const p = b.parentElement!.querySelector<HTMLElement>('.citat');
+    if (!p) return;
+    const deschis = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!deschis));
+    p.classList.toggle('hidden', deschis);
+    if (!deschis) p.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 300 });
+  }));
+</script>

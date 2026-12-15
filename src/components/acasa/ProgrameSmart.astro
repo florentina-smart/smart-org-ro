@@ -1,0 +1,67 @@
+---
+// Programele prezentate de SMART (naționale, regionale, rurale), într-un carusel care se poate trage.
+import { programeSmart } from '../../data/acasa';
+import { url } from '../../lib/site';
+const grupe = [
+  { id: 'nationale', titlu: 'Naționale', lista: programeSmart.nationale },
+  { id: 'regionale', titlu: 'Regionale', lista: programeSmart.regionale },
+  { id: 'rurale', titlu: 'Rurale', lista: programeSmart.rurale },
+];
+---
+<section class="relative overflow-hidden bg-navy py-24 text-white">
+  <svg class="val-desen pointer-events-none absolute left-0 top-10 h-40 w-full text-cyan/25" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130C260 60 560 40 860 70c130 12 240 30 340 50" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+  <div class="container-site relative">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div>
+        <h2 class="text-[1.9rem] font-bold leading-tight text-white sm:text-[2.3rem]">Finanțare nerambursabilă SMART</h2>
+        <p class="mt-3 max-w-[52ch] text-white/75">Programele pentru care am pregătit ghiduri și condiții explicate pe înțelesul tuturor.</p>
+      </div>
+      <div class="flex rounded-full bg-white/10 p-1" role="tablist" aria-label="Tip de program">
+        {grupe.map((g, i) => (
+          <button type="button" role="tab" data-grupa={g.id} aria-selected={i === 0 ? 'true' : 'false'} class="rounded-full px-5 py-2 font-ui text-[13px] font-semibold transition-colors aria-selected:bg-cyan aria-selected:text-white">{g.titlu}</button>
+        ))}
+      </div>
+    </div>
+  </div>
+  {grupe.map((g, gi) => (
+    <div data-lista={g.id} hidden={gi !== 0} class="carusel mt-12 flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto px-[max(1.25rem,calc((100vw-76rem)/2+2rem))] pb-6 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden">
+      {g.lista.map((p, i) => (
+        <a href={url(p.link)} draggable="false" class="group relative h-[420px] w-[300px] shrink-0 snap-start overflow-hidden rounded-[14px] sm:w-[360px]" data-reveal="zoom" style={`--d:${i * 80}ms`}>
+          <img src={url(p.imagine)} alt="" loading="lazy" draggable="false" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent transition-colors duration-500 group-hover:from-blue"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6">
+            <span class="chip bg-green text-white">ACTIV</span>
+            <span class="chip ml-1 bg-white/15 text-white backdrop-blur">{p.zona}</span>
+            <h3 class="mt-3 text-[1.25rem] font-bold leading-snug text-white">{p.titlu}</h3>
+            <span class="mt-4 inline-flex max-h-0 items-center gap-2 overflow-hidden font-ui text-[13px] font-bold uppercase tracking-wider text-cyan opacity-0 transition-all duration-500 group-hover:max-h-8 group-hover:text-white group-hover:opacity-100">
+              Detalii program <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  ))}
+  <div class="container-site flex justify-end gap-2">
+    <button type="button" data-deruleaza="-1" class="grid size-11 place-items-center rounded-full border border-white/25 transition-colors hover:bg-cyan" aria-label="Înapoi"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button type="button" data-deruleaza="1" class="grid size-11 place-items-center rounded-full border border-white/25 transition-colors hover:bg-cyan" aria-label="Înainte"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+</section>
+<script>
+  const activ = () => document.querySelector<HTMLElement>('.carusel:not([hidden])')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-grupa]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-grupa]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-lista]').forEach((l) => {
+      l.hidden = l.dataset.lista !== b.dataset.grupa;
+      if (!l.hidden) { l.scrollLeft = 0; l.querySelectorAll('[data-reveal]').forEach((c, i) => { c.classList.remove('vizibil'); setTimeout(() => c.classList.add('vizibil'), 30 + i * 70); }); }
+    });
+  }));
+  document.querySelectorAll<HTMLButtonElement>('[data-deruleaza]').forEach((b) => b.addEventListener('click', () => activ().scrollBy({ left: Number(b.dataset.deruleaza) * 380, behavior: 'smooth' })));
+  // tragere cu mouse-ul
+  document.querySelectorAll<HTMLElement>('.carusel').forEach((c) => {
+    let jos = false, x0 = 0, s0 = 0, mutat = false;
+    c.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; jos = true; mutat = false; x0 = e.clientX; s0 = c.scrollLeft; c.style.scrollSnapType = 'none'; });
+    addEventListener('pointermove', (e) => { if (!jos) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) mutat = true; c.scrollLeft = s0 - dx; });
+    addEventListener('pointerup', () => { if (!jos) return; jos = false; c.style.scrollSnapType = ''; });
+    c.addEventListener('click', (e) => { if (mutat) { e.preventDefault(); mutat = false; } }, true);
+  });
+</script>

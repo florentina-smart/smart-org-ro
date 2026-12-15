@@ -12,8 +12,8 @@ const { Content } = await render(s);
 const link = linkuriExterne[s.data.actiune.link as keyof typeof linkuriExterne] ?? s.data.actiune.link;
 ---
 <Base titlu={s.data.titlu} descriere={s.data.rezumat} imagine={s.data.imagine}>
-  <PageHeader motto={s.data.motto} titlu={s.data.titlu} subtitlu={s.data.rezumat}>
-    <a href={link} class="btn-primary mt-7">{s.data.actiune.text}</a>
+  <PageHeader motto={s.data.motto} titlu={s.data.titlu} subtitlu={s.data.rezumat} imagine={s.data.imagine}>
+    <a href={link} class="btn-blue mt-7">{s.data.actiune.text}</a>
   </PageHeader>
   <section class="container-site grid gap-12 py-12 lg:grid-cols-[1fr_22rem]">
     <article class="prose-smart"><Content /></article>
@@ -22,7 +22,7 @@ const link = linkuriExterne[s.data.actiune.link as keyof typeof linkuriExterne] 
       <div class="mt-5 rounded-brand bg-navy p-6 text-white">
         <p class="font-display text-lg font-semibold text-white">Hai să discutăm</p>
         <p class="mt-1 text-[15px] text-white/75">Spune-ne despre proiectul tău și revenim cu pașii următori.</p>
-        <a href={link} class="btn mt-4 w-full bg-blue-dark text-white hover:bg-blue">{s.data.actiune.text}</a>
+        <a href={link} class="btn mt-4 w-full bg-blue text-white hover:bg-blue">{s.data.actiune.text}</a>
       </div>
     </aside>
   </section>

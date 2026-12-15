@@ -1,16 +1,19 @@
 ---
-// Antetul paginilor interioare: titlu, text scurt, curba din siglă ca element grafic.
-interface Props { titlu: string; subtitlu?: string; motto?: string }
-const { titlu, subtitlu, motto } = Astro.props;
+// Antetul paginilor interioare: fotografie (opțional) cu voal bleumarin, titlu alb, curba din siglă desenată.
+interface Props { titlu: string; subtitlu?: string; motto?: string; imagine?: string }
+const { titlu, subtitlu, motto, imagine } = Astro.props;
+import { url } from '../lib/site';
 ---
-<section class="relative overflow-hidden bg-panel">
-  <svg class="pointer-events-none absolute -bottom-1 left-0 h-16 w-full text-white" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 64V44C260 14 560 4 860 22c130 8 240 20 340 32v10Z" fill="currentColor" />
+<section class="relative overflow-hidden bg-navy text-white">
+  {imagine && <img src={url(imagine)} alt="" class="kenburns absolute inset-0 size-full object-cover opacity-35" />}
+  <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/30"></div>
+  <svg class="val-desen pointer-events-none absolute -bottom-2 left-0 h-24 w-full text-cyan/70" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70C260 30 560 18 860 40c130 10 240 22 340 34" stroke="currentColor" stroke-width="2.5" fill="none" />
   </svg>
-  <div class="container-site relative pb-20 pt-14 sm:pb-24 sm:pt-16">
-    {motto && <p class="mb-3 font-display text-[15px] font-bold text-blue-dark">{motto}</p>}
-    <h1 class="max-w-[22ch] text-[2.1rem] font-bold leading-[1.12] sm:text-[2.75rem]">{titlu}</h1>
-    {subtitlu && <p class="mt-4 max-w-[60ch] text-lg">{subtitlu}</p>}
-    <slot />
+  <div class="container-site relative py-16 sm:py-24">
+    {motto && <p class="mb-3 font-ui text-[14px] font-bold uppercase tracking-[.2em] text-cyan" data-reveal>{motto}</p>}
+    <h1 class="max-w-[24ch] text-[2.1rem] font-bold leading-[1.12] text-white sm:text-[3rem]" data-reveal style="--d:80ms">{titlu}</h1>
+    {subtitlu && <p class="mt-5 max-w-[60ch] text-lg text-white/80" data-reveal style="--d:160ms">{subtitlu}</p>}
+    <div data-reveal style="--d:240ms"><slot /></div>
   </div>
 </section>

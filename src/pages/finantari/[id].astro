@@ -42,9 +42,9 @@ const s = a.sinteza;
       {a.suma && <div><p class="text-muted">Valoare</p><p class="font-semibold text-ink">{a.suma}</p></div>}
       {a.beneficiari && <div><p class="text-muted">Beneficiari</p><p class="text-ink">{a.beneficiari}</p></div>}
       {s?.perioada && <div><p class="text-muted">Perioada de depunere</p><p class="text-ink">{s.perioada}</p></div>}
-      <a href={a.url} target="_blank" rel="noopener" class="block font-semibold text-blue-dark underline underline-offset-2">Pagina oficială a apelului</a>
-      <a href={linkuriExterne.verificaEligibilitatea} class="btn-primary w-full">Verifică eligibilitatea</a>
-      <a href={url('/finantari')} class="block text-center font-display text-[14px] font-semibold text-blue-dark">Înapoi la toate finanțările</a>
+      <a href={a.url} target="_blank" rel="noopener" class="block font-semibold text-blue underline underline-offset-2">Pagina oficială a apelului</a>
+      <a href={linkuriExterne.verificaEligibilitatea} class="btn-blue w-full">Verifică eligibilitatea</a>
+      <a href={url('/finantari')} class="block text-center font-display text-[14px] font-semibold text-blue">Înapoi la toate finanțările</a>
     </aside>
   </div>
   <ZileScript />

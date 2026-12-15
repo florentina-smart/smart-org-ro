@@ -11,8 +11,8 @@ const servicii = (await getCollection('servicii')).sort((a, b) => a.data.ordine 
     {servicii.map((s) => (
       <a href={url(`/servicii/${s.id}`)} class="group">
         <img src={url(s.data.imagine)} alt="" loading="lazy" class="aspect-[3/2] w-full rounded-brand object-cover" />
-        <p class="mt-4 font-display text-[14px] font-bold text-blue-dark">{s.data.motto}</p>
-        <h2 class="mt-1 text-2xl font-semibold group-hover:text-blue-dark">{s.data.titlu}</h2>
+        <p class="mt-4 font-display text-[14px] font-bold text-blue">{s.data.motto}</p>
+        <h2 class="mt-1 text-2xl font-semibold group-hover:text-blue">{s.data.titlu}</h2>
         <p class="mt-2">{s.data.rezumat}</p>
       </a>
     ))}

@@ -5,6 +5,7 @@ import ApelCard from '../../components/ApelCard.astro';
 import ZileScript from '../../components/ZileScript.astro';
 import { getFinantari } from '../../lib/finantari';
 import { linkuriExterne } from '../../data/site';
+import { segmente } from '../../lib/segmente';
 
 const { apeluri, actualizat } = await getFinantari();
 const azi = new Date().toISOString().slice(0, 10);
@@ -14,12 +15,17 @@ const regiuni = [...new Set(deschise.map((a) => a.regiune).filter(Boolean))].sor
 const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base titlu="Finanțări active" descriere={`${deschise.length} apeluri de finanțare deschise în România, verificate de echipa SMART.`}>
-  <PageHeader titlu="Finanțări active în România" subtitlu={`${deschise.length} apeluri deschise, verificate de echipa SMART din surse oficiale. Lista a fost actualizată pe ${data}.`} />
+  <PageHeader motto="Finanțări" imagine="https://www.smart.org.ro/wp-content/uploads/finantari-proiecte-europene.jpg" titlu="Finanțări active în România" subtitlu={`${deschise.length} apeluri deschise, verificate de echipa SMART din surse oficiale. Lista a fost actualizată pe ${data}.`} />
 
   <section class="container-site py-10">
-    <form class="grid gap-3 rounded-brand border border-line bg-white p-4 md:grid-cols-[2fr_1fr_1fr]" role="search" onsubmit="return false">
+    <form class="grid gap-3 rounded-[10px] border border-line bg-white p-4 shadow-[0_20px_40px_-30px_rgba(12,18,57,.4)] md:grid-cols-[2fr_1fr_1fr_1fr]" role="search" onsubmit="return false">
       <label class="sr-only" for="cauta">Caută</label>
       <input id="cauta" type="search" placeholder="Caută după titlu, beneficiari, program…" class="rounded-brand border border-line px-4 py-2.5 focus:border-blue focus:outline-none" />
+      <label class="sr-only" for="pentru">Pentru cine</label>
+      <select id="pentru" class="rounded-brand border border-line bg-white px-3 py-2.5">
+        <option value="">Pentru oricine</option>
+        {segmente.map((s) => <option value={s.id}>{s.titlu}</option>)}
+      </select>
       <label class="sr-only" for="program">Program</label>
       <select id="program" class="rounded-brand border border-line bg-white px-3 py-2.5">
         <option value="">Toate programele</option>
@@ -31,7 +37,7 @@ const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', 
         {regiuni.map((r) => <option value={r}>{r}</option>)}
       </select>
     </form>
-    <p class="mt-4 text-[15px]" aria-live="polite"><span id="numar">{deschise.length}</span> apeluri afișate</p>
+    <p class="mt-4 font-ui text-[14px] font-semibold text-ink" aria-live="polite"><span id="numar">{deschise.length}</span> apeluri afișate</p>
 
     <div id="lista" class="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {deschise.map((a) => <ApelCard a={a} />)}
@@ -43,7 +49,7 @@ const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', 
         <h2 class="text-xl font-semibold text-white">Nu ești sigur dacă te încadrezi?</h2>
         <p class="mt-1 text-white/75">Verificăm eligibilitatea împreună și îți spunem ce apel ți se potrivește.</p>
       </div>
-      <a href={linkuriExterne.verificaEligibilitatea} class="btn bg-blue-dark text-white hover:bg-blue">Verifică eligibilitatea</a>
+      <a href={linkuriExterne.verificaEligibilitatea} class="btn bg-blue text-white hover:bg-blue">Verifică eligibilitatea</a>
     </div>
   </section>
   <ZileScript />
@@ -51,17 +57,20 @@ const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', 
     const cauta = document.getElementById('cauta') as HTMLInputElement;
     const program = document.getElementById('program') as HTMLSelectElement;
     const regiune = document.getElementById('regiune') as HTMLSelectElement;
+    const pentru = document.getElementById('pentru') as HTMLSelectElement;
+    pentru.value = new URLSearchParams(location.search).get('pentru') ?? '';
     const carduri = [...document.querySelectorAll<HTMLElement>('#lista > article')];
     function filtreaza() {
       const q = cauta.value.trim().toLowerCase();
       let n = 0;
       for (const c of carduri) {
-        const ok = (!q || c.dataset.cauta!.includes(q)) && (!program.value || c.dataset.program === program.value) && (!regiune.value || c.dataset.regiune === regiune.value);
+        const ok = (!q || c.dataset.cauta!.includes(q)) && (!program.value || c.dataset.program === program.value) && (!regiune.value || c.dataset.regiune === regiune.value) && (!pentru.value || c.dataset.segmente!.split(' ').includes(pentru.value));
         c.hidden = !ok; if (ok) n++;
       }
       document.getElementById('numar')!.textContent = String(n);
       document.getElementById('gol')!.hidden = n > 0;
     }
-    [cauta, program, regiune].forEach((el) => el.addEventListener('input', filtreaza));
+    [cauta, program, regiune, pentru].forEach((el) => el.addEventListener('input', filtreaza));
+    filtreaza();
   </script>
 </Base>

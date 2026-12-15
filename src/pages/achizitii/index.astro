@@ -16,7 +16,7 @@ const randate = await Promise.all(toate.map(async (a) => ({ a, Content: (await r
   <PageHeader titlu="Anunțuri de achiziții" subtitlu="Anunțuri de participare, de atribuire și clarificări pentru achizițiile din proiectele asociației." />
   <div class="container-site py-10">
     <nav class="flex flex-wrap gap-2" aria-label="Tipuri de anunțuri">
-      {grupuri.map((g) => <a href={`#${g.id}`} class="btn-outline py-2">{g.titlu}</a>)}
+      {grupuri.map((g) => <a href={`#${g.id}`} class="btn-ghost py-2">{g.titlu}</a>)}
     </nav>
     {grupuri.map((g) => {
       const lista = randate.filter(({ a }) => a.data.tip === g.id);
@@ -27,11 +27,11 @@ const randate = await Promise.all(toate.map(async (a) => ({ a, Content: (await r
             <ul class="mt-6 divide-y divide-line border-y border-line">
               {lista.map(({ a, Content }) => (
                 <li class="grid gap-2 py-5 md:grid-cols-[9rem_1fr]">
-                  <span class="text-[14px] font-semibold text-slate">{a.data.data ? formatData(a.data.data) : ''}</span>
+                  <span class="text-[14px] font-semibold text-muted">{a.data.data ? formatData(a.data.data) : ''}</span>
                   <div>
                     <h3 class="font-semibold leading-snug">{a.data.titlu}</h3>
                     <div class="prose-smart mt-1 text-[15px] [&_p]:mb-1"><Content /></div>
-                    {a.data.documente.map((d) => <a class="mt-1 inline-block font-semibold text-blue-dark underline underline-offset-2" href={url(d.fisier)}>{d.titlu}</a>)}
+                    {a.data.documente.map((d) => <a class="mt-1 inline-block font-semibold text-blue underline underline-offset-2" href={url(d.fisier)}>{d.titlu}</a>)}
                   </div>
                 </li>
               ))}

@@ -1,0 +1,28 @@
+<script>
+  // Face să apară elementele cu [data-reveal] când intră în ecran și pornește contoarele [data-numara].
+  const io = new IntersectionObserver((intrari) => {
+    for (const e of intrari) {
+      if (!e.isIntersecting) continue;
+      const el = e.target as HTMLElement;
+      el.classList.add('vizibil');
+      el.querySelectorAll<HTMLElement>('[data-numara]').forEach(numara);
+      if (el.dataset.numara) numara(el);
+      io.unobserve(el);
+    }
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('[data-reveal], [data-numara]').forEach((el) => io.observe(el));
+
+  function numara(el: HTMLElement) {
+    if (el.dataset.gata) return;
+    el.dataset.gata = '1';
+    const tinta = Number(el.dataset.numara);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = String(tinta); return; }
+    const t0 = performance.now(), durata = 1600;
+    const pas = (t: number) => {
+      const p = Math.min(1, (t - t0) / durata);
+      el.textContent = String(Math.round(tinta * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(pas);
+    };
+    requestAnimationFrame(pas);
+  }
+</script>

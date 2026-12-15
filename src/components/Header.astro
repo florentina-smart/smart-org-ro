@@ -1,31 +1,53 @@
 ---
 import { meniu } from '../data/navigatie';
-import { linkuriExterne } from '../data/site';
+import { linkuriExterne, contact } from '../data/site';
 import { url } from '../lib/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const curent = Astro.url.pathname.replace(base, '') || '/';
 const activ = (href: string) => href !== '/' && curent.startsWith(href.split('#')[0]);
+const [galati, bucuresti] = contact.birouri;
 ---
-<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-  <div class="container-site flex h-[72px] items-center justify-between gap-6">
+<!-- Bara de sus: alegi biroul și vezi telefonul și adresa lui, ca pe site-ul actual -->
+<div class="hidden bg-navy font-ui text-[13px] text-white/80 md:block">
+  <div class="container-site flex h-10 items-center gap-6">
+    <div class="flex rounded-full bg-white/10 p-0.5" role="group" aria-label="Alege biroul">
+      {[bucuresti, galati].map((b, i) => (
+        <button type="button" data-oras={b.oras} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full px-3 py-0.5 transition-colors aria-pressed:bg-cyan aria-pressed:text-white">{b.oras}</button>
+      ))}
+    </div>
+    {[bucuresti, galati].map((b, i) => (
+      <div data-birou={b.oras} class:list={['flex items-center gap-6', i > 0 && 'hidden']}>
+        <a href={`tel:${b.telefon.replace(/\s/g, '')}`} class="hover:text-white">Tel. {b.telefon}</a>
+        <span>{b.adresa}</span>
+      </div>
+    ))}
+    <a href={`mailto:${contact.email}`} class="ml-auto hover:text-white">{contact.email}</a>
+  </div>
+</div>
+
+<header id="antet" class="sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow">
+  <div class="container-site flex h-[76px] items-center justify-between gap-6">
     <a href={url('/')} class="shrink-0" aria-label="Centrul de Dezvoltare SMART, pagina principală">
-      <img src={`${base}/smart-logo.svg`} alt="SMART" width="105" height="42" class="h-[42px] w-auto" />
+      <img src={`${base}/smart-logo.svg`} alt="SMART" width="120" height="48" class="h-12 w-auto" />
     </a>
 
     <nav aria-label="Meniu principal" class="hidden xl:block">
-      <ul class="flex items-center font-display text-[15px] font-semibold text-ink">
+      <ul class="flex items-center font-ui text-[13.5px] font-semibold uppercase tracking-wide text-ink">
         {meniu.map((item) => (
           <li class="group relative">
             <a
               href={url(item.href)}
-              class:list={['block px-3 py-6 transition-colors hover:text-blue-dark', activ(item.href) && 'text-blue-dark']}
+              class:list={['relative block px-3.5 py-7 transition-colors hover:text-blue', activ(item.href) && 'text-blue']}
               aria-current={activ(item.href) ? 'page' : undefined}
-            >{item.label}</a>
+            >
+              {item.label}
+              <span class:list={['absolute inset-x-3.5 bottom-5 h-0.5 origin-left bg-cyan transition-transform duration-300 group-hover:scale-x-100', activ(item.href) ? 'scale-x-100' : 'scale-x-0']}></span>
+            </a>
             {item.copii && (
-              <ul class="invisible absolute left-0 top-full min-w-64 rounded-brand border border-line bg-white py-2 opacity-0 shadow-[0_12px_32px_-12px_rgba(12,18,57,.25)] transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <ul class="invisible absolute left-0 top-full min-w-64 translate-y-2 rounded-brand border-t-2 border-cyan bg-white py-2 opacity-0 shadow-[0_18px_40px_-12px_rgba(12,18,57,.3)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 {item.copii.map((c) => (
-                  <li><a href={url(c.href)} class="block px-4 py-2 font-sans text-[15px] font-normal text-ink hover:bg-sky hover:text-navy">{c.label}</a></li>
+                  <li><a href={url(c.href)} class="block px-5 py-2.5 font-sans text-[15px] font-normal normal-case tracking-normal text-ink transition-colors hover:bg-panel hover:pl-6 hover:text-blue">{c.label}</a></li>
                 ))}
               </ul>
             )}
@@ -34,25 +56,47 @@ const activ = (href: string) => href !== '/' && curent.startsWith(href.split('#'
       </ul>
     </nav>
 
-    <a href={linkuriExterne.programare} class="btn-primary hidden xl:inline-flex">Programează consultanță</a>
+    <a href={linkuriExterne.programare} class="btn-cyan hidden xl:inline-flex">Programare consultanță</a>
 
-    <details class="xl:hidden">
-      <summary class="btn-outline cursor-pointer list-none [&::-webkit-details-marker]:hidden">Meniu</summary>
-      <div class="absolute inset-x-0 top-[72px] max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-line bg-white px-5 pb-6 pt-2 shadow-lg">
-        <ul>
-          {meniu.map((item) => (
-            <li class="border-b border-line py-1">
-              <a href={url(item.href)} class="block py-2 font-display text-lg font-semibold text-ink">{item.label}</a>
-              {item.copii && (
-                <ul class="mb-2 pl-3">
-                  {item.copii.map((c) => <li><a href={url(c.href)} class="block py-1.5 text-[15px]">{c.label}</a></li>)}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-        <a href={linkuriExterne.programare} class="btn-primary mt-5 w-full">Programează consultanță</a>
-      </div>
-    </details>
+    <button id="buton-meniu" type="button" class="flex size-11 flex-col items-center justify-center gap-1.5 rounded-brand border border-line xl:hidden" aria-expanded="false" aria-controls="meniu-mobil" aria-label="Deschide meniul">
+      <span class="h-0.5 w-5 bg-navy transition-transform"></span><span class="h-0.5 w-5 bg-navy transition-opacity"></span><span class="h-0.5 w-5 bg-navy transition-transform"></span>
+    </button>
+  </div>
+
+  <div id="meniu-mobil" hidden class="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line bg-white px-5 pb-8 pt-2 xl:hidden">
+    <ul>
+      {meniu.map((item) => (
+        <li class="border-b border-line py-1">
+          <a href={url(item.href)} class="block py-2.5 font-ui text-[15px] font-semibold uppercase tracking-wide text-ink">{item.label}</a>
+          {item.copii && <ul class="mb-2 pl-3">{item.copii.map((c) => <li><a href={url(c.href)} class="block py-1.5 text-[15px]">{c.label}</a></li>)}</ul>}
+        </li>
+      ))}
+    </ul>
+    <a href={linkuriExterne.programare} class="btn-cyan mt-6 w-full">Programare consultanță</a>
+    <p class="mt-6 text-[14px]">{contact.birouri.map((b) => <span class="block">{b.oras}: <a class="text-blue" href={`tel:${b.telefon.replace(/\s/g, '')}`}>{b.telefon}</a></span>)}</p>
   </div>
 </header>
+
+<script>
+  // Comutatorul de birou din bara de sus
+  document.querySelectorAll<HTMLButtonElement>('[data-oras]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-oras]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-birou]').forEach((d) => d.classList.toggle('hidden', d.dataset.birou !== b.dataset.oras));
+  }));
+  // Umbră sub meniu după ce începi să derulezi
+  const antet = document.getElementById('antet')!;
+  const umbra = () => antet.classList.toggle('shadow-[0_6px_24px_-12px_rgba(12,18,57,.25)]', scrollY > 10);
+  addEventListener('scroll', umbra, { passive: true }); umbra();
+  // Meniul de pe telefon
+  const buton = document.getElementById('buton-meniu')!;
+  const meniuMobil = document.getElementById('meniu-mobil')!;
+  buton.addEventListener('click', () => {
+    const deschis = meniuMobil.hidden;
+    meniuMobil.hidden = !deschis;
+    buton.setAttribute('aria-expanded', String(deschis));
+    const [a, b, c] = buton.children as unknown as HTMLElement[];
+    a.style.transform = deschis ? 'translateY(8px) rotate(45deg)' : '';
+    b.style.opacity = deschis ? '0' : '';
+    c.style.transform = deschis ? 'translateY(-8px) rotate(-45deg)' : '';
+  });
+</script>

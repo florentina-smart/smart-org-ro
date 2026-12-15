@@ -1,0 +1,126 @@
+---
+// Sliderul de pe prima pagină, cu fotografiile și apelurile de pe site-ul actual.
+// Se schimbă singur la 7 secunde; se poate controla cu săgețile, cu bulinele sau prin glisare pe telefon.
+import { slideuri, caseteSmart } from '../../data/acasa';
+import { url } from '../../lib/site';
+
+const iconite: Record<string, string> = {
+  chat: 'M4 5h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2V8a3 3 0 0 1 0-3Zm16 4h0a3 3 0 0 1 2 3v5a2 2 0 0 1-1 2v3l-3-2h-5',
+  euro: 'M17 6.5A7 7 0 1 0 17 17.5M4 10h10M4 14h10',
+  stea: 'm12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z',
+};
+---
+<section class="relative bg-navy" aria-roledescription="carusel" aria-label="Finanțări și proiecte SMART">
+  <div id="slider" class="relative h-[640px] overflow-hidden sm:h-[680px] lg:h-[720px]">
+    {slideuri.map((s, i) => (
+      <div class:list={['slide absolute inset-0 transition-opacity duration-1000', i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0']} data-index={i} aria-roledescription="slide" aria-label={`${i + 1} din ${slideuri.length}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+        <img src={url(s.imagine)} alt="" class:list={['absolute inset-0 size-full object-cover', i === 0 && 'kenburns']} fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/10"></div>
+        <div class="container-site relative flex h-full flex-col justify-center pb-40">
+          <div class="slide-text max-w-2xl">
+            <p class="font-ui text-[13px] font-bold uppercase tracking-[.25em] text-cyan">{s.eticheta}</p>
+            <h2 class="mt-4 text-[2.4rem] font-extrabold leading-[1.05] text-white sm:text-[3.6rem] lg:text-[4.2rem]">{s.titlu}</h2>
+            <p class="mt-5 max-w-xl text-lg text-white/85">{s.text}</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href={url(s.link)} class="btn-cyan px-7 py-3.5">{s.buton}</a>
+              <a href={url('/finantari')} class="btn-line px-7 py-3.5 text-white">Toate finanțările</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+
+    <!-- Comenzi -->
+    <div class="container-site absolute inset-x-0 bottom-44 z-10 flex items-center gap-4 sm:bottom-48">
+      <div class="flex flex-1 gap-2" role="tablist" aria-label="Alege slide-ul">
+        {slideuri.map((s, i) => (
+          <button type="button" role="tab" data-bulina={i} aria-label={s.titlu} aria-selected={i === 0 ? 'true' : 'false'} class="group relative h-1 flex-1 overflow-hidden rounded-full bg-white/25 py-0">
+            <span class="bara absolute inset-0 origin-left scale-x-0 rounded-full bg-cyan"></span>
+          </button>
+        ))}
+      </div>
+      <button type="button" id="slide-pauza" class="grid size-10 place-items-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10" aria-label="Oprește derularea automată">
+        <svg class="pauza size-4" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        <svg class="porneste hidden size-4" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5Z"/></svg>
+      </button>
+      <button type="button" id="slide-inapoi" class="grid size-10 place-items-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10" aria-label="Slide-ul anterior">
+        <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg>
+      </button>
+      <button type="button" id="slide-inainte" class="grid size-10 place-items-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10" aria-label="Slide-ul următor">
+        <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cele trei casete SMART, peste fotografie, ca pe site-ul actual -->
+  <div class="container-site relative z-10 -mt-40">
+    <div class="grid gap-4 md:grid-cols-3">
+      {caseteSmart.map((c, i) => (
+        <a href={url(c.link)} class="group relative overflow-hidden rounded-[10px] bg-violet/85 p-7 text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:bg-blue" data-reveal style={`--d:${200 + i * 120}ms`}>
+          <svg class="size-10 text-cyan transition-colors group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconite[c.icon]} /></svg>
+          <h2 class="mt-4 text-[1.3rem] font-light uppercase leading-tight tracking-wide text-white">{c.titlu}</h2>
+          <p class="mt-2 text-[15px] text-white/80">{c.text}</p>
+          <span class="mt-5 inline-flex items-center gap-2 font-ui text-[13px] font-bold uppercase tracking-wider text-cyan transition-colors group-hover:text-white">
+            {c.buton}
+            <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const slideuri = [...document.querySelectorAll<HTMLElement>('#slider .slide')];
+  const buline = [...document.querySelectorAll<HTMLButtonElement>('[data-bulina]')];
+  const pauzaBtn = document.getElementById('slide-pauza')!;
+  const DURATA = 7000;
+  const faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let curent = 0, timer: number | undefined, oprit = faraMiscare;
+
+  function arata(n: number) {
+    const vechi = slideuri[curent];
+    curent = (n + slideuri.length) % slideuri.length;
+    const nou = slideuri[curent];
+    vechi.classList.replace('opacity-100', 'opacity-0'); vechi.classList.add('pointer-events-none'); vechi.setAttribute('aria-hidden', 'true');
+    nou.classList.replace('opacity-0', 'opacity-100'); nou.classList.remove('pointer-events-none'); nou.setAttribute('aria-hidden', 'false');
+    const img = nou.querySelector('img')!; img.classList.remove('kenburns'); void img.offsetWidth; img.classList.add('kenburns');
+    const text = nou.querySelector<HTMLElement>('.slide-text')!;
+    text.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    bulineActive();
+    porneste();
+  }
+  function bulineActive() {
+    buline.forEach((b, i) => {
+      b.setAttribute('aria-selected', String(i === curent));
+      const bara = b.querySelector<HTMLElement>('.bara')!;
+      bara.getAnimations().forEach((a) => a.cancel());
+      bara.style.transform = i < curent ? 'scaleX(1)' : 'scaleX(0)';
+      if (i === curent) {
+        if (oprit) bara.style.transform = 'scaleX(1)';
+        else bara.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DURATA, easing: 'linear', fill: 'forwards' });
+      }
+    });
+  }
+  function porneste() { clearTimeout(timer); if (!oprit) timer = window.setTimeout(() => arata(curent + 1), DURATA); }
+
+  document.getElementById('slide-inainte')!.addEventListener('click', () => arata(curent + 1));
+  document.getElementById('slide-inapoi')!.addEventListener('click', () => arata(curent - 1));
+  buline.forEach((b, i) => b.addEventListener('click', () => arata(i)));
+  pauzaBtn.addEventListener('click', () => {
+    oprit = !oprit;
+    pauzaBtn.querySelector('.pauza')!.classList.toggle('hidden', oprit);
+    pauzaBtn.querySelector('.porneste')!.classList.toggle('hidden', !oprit);
+    pauzaBtn.setAttribute('aria-label', oprit ? 'Pornește derularea automată' : 'Oprește derularea automată');
+    bulineActive(); porneste();
+  });
+  // glisare pe telefon
+  let x0 = 0;
+  const zona = document.getElementById('slider')!;
+  zona.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  zona.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) arata(curent + (dx < 0 ? 1 : -1)); });
+  // pauză cât timp tab-ul nu e vizibil
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else porneste(); });
+
+  bulineActive(); porneste();
+</script>

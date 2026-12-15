@@ -15,7 +15,7 @@ const fise = [
 ].filter(([, v]) => v);
 ---
 <Base titlu={p.data.titlu} descriere={p.data.rezumat} imagine={p.data.imagine}>
-  <PageHeader motto={p.data.stare === 'finalizat' ? 'Proiect finalizat' : 'Proiect în derulare'} titlu={p.data.titlu} />
+  <PageHeader motto={p.data.stare === 'finalizat' ? 'Proiect finalizat' : 'Proiect în derulare'} titlu={p.data.titlu} imagine={p.data.imagine} />
   <div class="container-site grid gap-12 py-10 lg:grid-cols-[1fr_20rem]">
     <article>
       {p.data.imagine && <img src={url(p.data.imagine)} alt="" class="mb-8 aspect-[16/9] w-full max-w-[68ch] rounded-brand object-cover" />}
@@ -23,8 +23,8 @@ const fise = [
     </article>
     <aside class="h-fit space-y-4 rounded-brand border border-line p-6 text-[15px]">
       {fise.map(([k, v]) => <div><p class="text-muted">{k}</p><p class="text-ink">{v}</p></div>)}
-      {p.data.documente.map((d) => <a class="block font-semibold text-blue-dark underline" href={url(d.fisier)}>{d.titlu}</a>)}
-      <a href={url('/proiecte')} class="block font-display text-[14px] font-semibold text-blue-dark">Toate proiectele</a>
+      {p.data.documente.map((d) => <a class="block font-semibold text-blue underline" href={url(d.fisier)}>{d.titlu}</a>)}
+      <a href={url('/proiecte')} class="block font-display text-[14px] font-semibold text-blue">Toate proiectele</a>
     </aside>
   </div>
 </Base>

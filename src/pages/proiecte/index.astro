@@ -10,7 +10,7 @@ const finalizate = toate.filter((p) => p.data.stare === 'finalizat');
 ---
 <Base titlu="Proiecte">
   <PageHeader titlu="Proiectele SMART" subtitlu={`Pentru sprijinirea comunității, ca să dezvoltăm afaceri și oameni de succes. ${inDerulare.length} proiecte în derulare și ${finalizate.length} finalizate.`}>
-    <a href={url('/achizitii')} class="btn-outline mt-7">Anunțuri de achiziții</a>
+    <a href={url('/achizitii')} class="btn-ghost mt-7">Anunțuri de achiziții</a>
   </PageHeader>
 
   <section id="in-derulare" class="container-site scroll-mt-24 py-12">
@@ -20,7 +20,7 @@ const finalizate = toate.filter((p) => p.data.stare === 'finalizat');
         <a href={url(`/proiecte/${p.id}`)} class="group overflow-hidden rounded-brand border border-line">
           <img src={url(p.data.imagine)} alt="" loading="lazy" class="aspect-[16/9] w-full object-cover" />
           <div class="p-5">
-            <h3 class="font-semibold leading-snug group-hover:text-blue-dark">{p.data.titlu}</h3>
+            <h3 class="font-semibold leading-snug group-hover:text-blue">{p.data.titlu}</h3>
             {p.data.perioada && <p class="mt-2 text-[14px]">{p.data.perioada}</p>}
           </div>
         </a>
@@ -35,7 +35,7 @@ const finalizate = toate.filter((p) => p.data.stare === 'finalizat');
         <li class="border-t border-line">
           <a href={url(`/proiecte/${p.id}`)} class="group flex items-center gap-4 py-4">
             <img src={url(p.data.imagine)} alt="" loading="lazy" width="96" height="54" class="aspect-[16/9] w-24 shrink-0 rounded object-cover" />
-            <span class="font-semibold leading-snug text-ink group-hover:text-blue-dark">{p.data.titlu}</span>
+            <span class="font-semibold leading-snug text-ink group-hover:text-blue">{p.data.titlu}</span>
           </a>
         </li>
       ))}

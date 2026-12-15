@@ -1,0 +1,88 @@
+---
+// „Ce te aduce la SMART?” — vizitatorul alege cine este și vede imediat apelurile deschise pentru el.
+import { segmente, apartine } from '../../lib/segmente';
+import { formatTermen, type Apel } from '../../lib/finantari';
+import { url } from '../../lib/site';
+interface Props { deschise: Apel[] }
+const { deschise } = Astro.props;
+const grupuri = segmente.map((s) => ({ ...s, apeluri: deschise.filter((a) => apartine(a, s.regula)) }));
+const iconite: Record<string, string> = {
+  firme: 'M3 21V8l6-4v4l6-4v4l6-4v17H3Zm4-4h2m4 0h2m-8-4h2m4 0h2',
+  public: 'M3 21h18M5 21V10m14 11V10M9 21v-6h6v6M2 10l10-6 10 6',
+  ong: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z',
+  rural: 'M12 21V11m0 0c0-4 3-7 7-7 0 4-3 7-7 7Zm0 0c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5ZM4 21h16',
+};
+---
+<section class="relative overflow-hidden bg-panel py-24">
+  <div class="container-site">
+    <div class="text-center" data-reveal>
+      <h2 class="titlu-sectiune linie linie-centru">Ce te aduce la SMART?</h2>
+      <p class="mx-auto mt-5 max-w-[52ch] text-lg">Alege ce reprezinți și îți arătăm apelurile deschise acum pentru tine, verificate de echipa noastră.</p>
+    </div>
+
+    <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Tip de solicitant">
+      {grupuri.map((g, i) => (
+        <button type="button" role="tab" id={`tab-${g.id}`} aria-controls={`panou-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-segment={g.id}
+          class="group flex items-center gap-4 rounded-[10px] border-2 border-transparent bg-white p-5 text-left shadow-[0_10px_30px_-18px_rgba(12,18,57,.35)] transition-all duration-300 hover:-translate-y-1 aria-selected:border-cyan aria-selected:bg-blue aria-selected:text-white"
+          data-reveal style={`--d:${i * 90}ms`}>
+          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-sky text-blue transition-colors group-aria-selected:bg-white/15 group-aria-selected:text-white">
+            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconite[g.id]} /></svg>
+          </span>
+          <span>
+            <span class="block font-ui text-[15px] font-bold text-ink group-aria-selected:text-white">{g.titlu}</span>
+            <span class="block text-[13px] text-muted group-aria-selected:text-white/80"><b class="font-ui text-cyan group-aria-selected:text-white">{g.apeluri.length}</b> apeluri deschise</span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    {grupuri.map((g, i) => (
+      <div id={`panou-${g.id}`} role="tabpanel" aria-labelledby={`tab-${g.id}`} hidden={i !== 0} class="panou mt-6 overflow-hidden rounded-[10px] bg-white shadow-[0_20px_50px_-30px_rgba(12,18,57,.4)]">
+        <div class="grid lg:grid-cols-[1fr_2fr]">
+          <div class="relative flex flex-col justify-between bg-blue p-8 text-white">
+            <svg class="pointer-events-none absolute -bottom-4 -right-6 h-40 w-72 text-white/10" viewBox="0 0 300 160" aria-hidden="true"><path d="M0 130C80 70 190 60 300 90" stroke="currentColor" stroke-width="28" fill="none" stroke-linecap="round"/></svg>
+            <div class="relative">
+              <p class="font-ui text-[13px] font-bold uppercase tracking-[.2em] text-cyan">{g.titlu}</p>
+              <p class="mt-4 font-ui text-[4.5rem] font-extrabold leading-none" data-numara={g.apeluri.length}>{g.apeluri.length}</p>
+              <p class="mt-1 text-white/80">apeluri deschise acum</p>
+              <p class="mt-5 text-[15px] text-white/80">{g.descriere}</p>
+            </div>
+            <a href={url(`/finantari?pentru=${g.id}`)} class="btn relative mt-8 self-start bg-white text-blue hover:bg-cyan hover:text-white">Vezi toate cele {g.apeluri.length}</a>
+          </div>
+          <ul class="divide-y divide-line">
+            {g.apeluri.slice(0, 5).map((a) => (
+              <li>
+                <a href={url(`/finantari/${a.id}`)} class="group grid grid-cols-[1fr_auto] items-center gap-4 px-6 py-4 transition-colors hover:bg-panel sm:px-8">
+                  <span>
+                    <span class="flex flex-wrap items-center gap-2">
+                      <span class="chip bg-green/10 text-green"><span class="size-1.5 rounded-full bg-green puls"></span>Deschis</span>
+                      <span class="font-ui text-[12px] font-semibold text-muted">{[a.program, a.regiune].filter(Boolean).join(', ')}</span>
+                    </span>
+                    <span class="mt-1.5 block font-semibold leading-snug text-ink group-hover:text-blue">{a.titlu}</span>
+                  </span>
+                  <span class="text-right font-ui text-[12px] text-muted">
+                    {a.termen ? <>până la<span class="block text-[13px] font-bold text-ink">{formatTermen(a.termen)}</span></> : <span class="font-bold text-ink">Depunere continuă</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  const taburi = [...document.querySelectorAll<HTMLButtonElement>('[data-segment]')];
+  taburi.forEach((t) => t.addEventListener('click', () => {
+    taburi.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll<HTMLElement>('.panou').forEach((p) => {
+      const activ = p.id === `panou-${t.dataset.segment}`;
+      p.hidden = !activ;
+      if (activ) {
+        p.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        p.querySelectorAll<HTMLElement>('[data-numara]').forEach((n) => { delete n.dataset.gata; const tinta = Number(n.dataset.numara); const t0 = performance.now(); const pas = (now: number) => { const k = Math.min(1, (now - t0) / 900); n.textContent = String(Math.round(tinta * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas); });
+      }
+    });
+  }));
+</script>
