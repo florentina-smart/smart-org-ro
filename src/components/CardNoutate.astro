@@ -16,5 +16,5 @@ const { n, mare = false } = Astro.props;
   <time datetime={n.data.data.toISOString().slice(0, 10)} class="mt-5 font-ui text-[13px] font-semibold text-muted">{formatData(n.data.data)}</time>
   <h3 class:list={['mt-2 font-bold leading-snug text-ink transition-colors group-hover:text-blue', mare ? 'text-[1.5rem] sm:text-[1.75rem]' : 'line-clamp-3 text-[1.15rem]']}>{n.data.titlu}</h3>
   {n.data.rezumat && <p class:list={['mt-3 text-[15.5px] leading-relaxed', mare ? 'line-clamp-4' : 'line-clamp-3']}>{n.data.rezumat}</p>}
-  <span class="mt-auto inline-flex items-center gap-2 pt-4 font-ui text-[14px] font-bold text-cyan">Citește<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
+  <span class="mt-auto inline-flex items-center gap-2 pt-4 font-ui text-[14px] font-bold text-blue">Citește<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
 </a>

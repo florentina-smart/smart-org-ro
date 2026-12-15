@@ -80,6 +80,29 @@ const cifre = [
 
   <ApeluriStiva apeluri={active.filter((a) => a.termen).slice(0, 5)} active={active} />
 
+  <!-- SERVICII -->
+  <section class="py-24">
+    <div class="container-site">
+      <div class="text-center" data-reveal>
+        <h2 class="titlu-sectiune linie linie-centru">Cu ce te ajutăm</h2>
+        <p class="mx-auto mt-5 max-w-[50ch] text-lg">De la prima idee până la ultima cerere de plată, sub același acoperiș.</p>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {servicii.map((s, i) => (
+          <a href={url(`/servicii/${s.id}`)} class="group relative h-[300px] overflow-hidden rounded-[14px] sm:h-[380px] lg:h-[440px]" data-reveal style={`--d:${i * 100}ms`}>
+            <img src={url(s.data.imagine)} alt="" loading="lazy" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-violet via-violet/60 to-transparent transition-all duration-500 group-hover:via-blue/80 group-hover:from-blue"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+              <p class="font-ui text-[13px] font-bold tracking-[.15em] text-cyan transition-colors group-hover:text-white">{s.data.motto}</p>
+              <h3 class="mt-2 text-[1.35rem] font-bold leading-tight text-white">{s.data.titlu}</h3>
+              <p class="mt-3 max-h-40 overflow-hidden text-[15px] text-white/90 transition-all duration-500 lg:mt-0 lg:max-h-0 lg:opacity-0 lg:group-hover:mt-3 lg:group-hover:max-h-40 lg:group-hover:opacity-100 lg:group-focus-visible:mt-3 lg:group-focus-visible:max-h-40 lg:group-focus-visible:opacity-100">{s.data.rezumat}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- PREȘEDINTELE -->
   <section class="relative overflow-hidden bg-panel py-24">
     <div class="container-site grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -89,12 +112,8 @@ const cifre = [
       </div>
       <div data-reveal="right">
         <p class="font-ui text-[13px] font-bold uppercase tracking-[.2em] text-cyan">Centrul de Dezvoltare SMART</p>
-        <h2 class="titlu-sectiune linie mt-3">Dezvoltă-ți afacerea prin fonduri structurale nerambursabile!</h2>
-        <div class="mt-6 space-y-4 text-[17px] leading-relaxed">
-          <p>La Centrul de Dezvoltare Smart, credem că fiecare persoană are în sine potențialul de a lansa o afacere de succes. Prin investiție personală și un plan solid, oricine poate ajunge departe. De aceea, ne-am dedicat să oferim suportul de care ai nevoie pentru a-ți transforma ideile în realitate.</p>
-          <p>Pe lângă ajutorul pentru obținerea finanțărilor nerambursabile și programele de dezvoltare personală și profesională, oferim mentorat, consultanță pentru planul de afaceri și suport juridic specific pentru proiectele cu fonduri europene.</p>
-          <p>Suntem convinși că sprijinirea comunității și succesul în afaceri merg mână în mână. Prin proiectele noastre, vrem să arătăm că este posibil să câștigi și să ajuți în același timp.</p>
-        </div>
+        <h2 class="titlu-sectiune linie mt-3">Sprijinirea comunității și succesul în afaceri merg mână în mână</h2>
+        <p class="mt-6 text-[17px] leading-relaxed">Pe lângă ajutorul pentru obținerea finanțărilor nerambursabile și programele de dezvoltare personală și profesională, oferim mentorat, consultanță pentru planul de afaceri și suport juridic specific pentru proiectele cu fonduri europene. Prin proiectele noastre, vrem să arătăm că este posibil să câștigi și să ajuți în același timp.</p>
         <p class="mt-8 font-ui text-lg font-bold uppercase tracking-wide text-ink">Iulian Cazacu</p>
         <p class="text-[15px] font-semibold text-blue">Președinte al Asociației Centrul de Dezvoltare SMART</p>
         <div class="mt-8 flex flex-wrap gap-3">
@@ -128,7 +147,7 @@ const cifre = [
           {principal.data.valoare && <div><dt class="font-ui text-[12px] font-bold text-muted">Valoare</dt><dd class="mt-1 font-ui text-[15px] font-bold text-blue">{principal.data.valoare.split(' (')[0]}</dd></div>}
           {principal.data.perioada && <div><dt class="font-ui text-[12px] font-bold text-muted">Perioadă</dt><dd class="mt-1 font-ui text-[15px] font-semibold text-ink">{principal.data.perioada}</dd></div>}
         </dl>
-        <span class="mt-6 inline-flex items-center gap-2 font-ui text-[14px] font-bold text-cyan">Detalii proiect<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
+        <span class="mt-6 inline-flex items-center gap-2 font-ui text-[14px] font-bold text-blue">Detalii proiect<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
       </a>
 
       <!-- Lista celorlalte proiecte -->
@@ -167,30 +186,7 @@ const cifre = [
     </div>
   </section>
 
-  <!-- SERVICII -->
-  <section class="py-24">
-    <div class="container-site">
-      <div class="text-center" data-reveal>
-        <h2 class="titlu-sectiune linie linie-centru">Cu ce te ajutăm</h2>
-        <p class="mx-auto mt-5 max-w-[50ch] text-lg">De la prima idee până la ultima cerere de plată, sub același acoperiș.</p>
-      </div>
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {servicii.map((s, i) => (
-          <a href={url(`/servicii/${s.id}`)} class="group relative h-[440px] overflow-hidden rounded-[14px]" data-reveal style={`--d:${i * 100}ms`}>
-            <img src={url(s.data.imagine)} alt="" loading="lazy" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-violet via-violet/60 to-transparent transition-all duration-500 group-hover:via-blue/80 group-hover:from-blue"></div>
-            <div class="absolute inset-x-0 bottom-0 p-6 text-white">
-              <p class="font-ui text-[13px] font-bold tracking-[.15em] text-cyan transition-colors group-hover:text-white">{s.data.motto}</p>
-              <h3 class="mt-2 text-[1.35rem] font-bold leading-tight text-white">{s.data.titlu}</h3>
-              <p class="mt-0 max-h-0 overflow-hidden text-[15px] text-white/90 opacity-0 transition-all duration-500 group-hover:mt-3 group-hover:max-h-40 group-hover:opacity-100">{s.data.rezumat}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <Testimoniale />
+  <Testimoniale fundal="alb" />
 
   <!-- PARTENERI -->
   <section class="overflow-hidden py-20" aria-label="Parteneri SMART">
@@ -209,7 +205,7 @@ const cifre = [
     <svg class="val-desen pointer-events-none absolute -bottom-6 left-0 h-48 w-full text-white/15" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C260 80 560 60 860 90c130 12 240 30 340 50" stroke="currentColor" stroke-width="3" fill="none"/></svg>
     <div class="container-site relative grid gap-12 lg:grid-cols-[1fr_1.1fr]">
       <div data-reveal="left">
-        <h2 class="text-[2.2rem] font-bold leading-tight text-white sm:text-[2.8rem]">Un proiect bun începe cu o discuție.</h2>
+        <h2 class="text-[2.2rem] font-bold leading-tight text-white sm:text-[2.8rem]">Un proiect bun începe cu o discuție</h2>
         <p class="mt-5 max-w-[46ch] text-lg text-white/85">Spune-ne pe scurt ce vrei să faci. Un consultant SMART îți răspunde cu pașii următori și finanțările potrivite.</p>
         <ul class="mt-8 space-y-4">
           {contact.birouri.map((b) => (
@@ -232,7 +228,7 @@ const cifre = [
             <span class="min-w-0">
               <span class="block text-[1.3rem] font-bold leading-tight text-blue">{o.titlu}</span>
               <span class="mt-2 block text-[15.5px] leading-relaxed text-ink/80">{o.text}</span>
-              <span class="mt-4 inline-flex items-center gap-2 font-ui text-[14px] font-bold text-cyan">{o.buton}<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
+              <span class="mt-4 inline-flex items-center gap-2 font-ui text-[14px] font-bold text-blue">{o.buton}<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
             </span>
           </a>
         ))}

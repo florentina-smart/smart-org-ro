@@ -17,7 +17,7 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
     <div class="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end" data-reveal>
       <div>
         <h2 class="titlu-sectiune linie">Finanțări active</h2>
-        <p class="mt-5 max-w-[56ch] text-lg">Urmărim zilnic <b class="text-blue">{active.length} apeluri active</b>. Mai jos sunt cele care se închid primele.</p>
+        <p class="mt-5 max-w-[56ch] text-lg">Apelurile verificate de echipa SMART care se închid primele.</p>
       </div>
       <div class="lg:text-right">
         <p class="font-ui text-[13px] font-semibold text-muted">Vezi apelurile pentru:</p>
@@ -31,16 +31,16 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
 
     <div class="mt-14">
       {apeluri.map((a, i) => (
-        <article class="carte-stiva sticky mb-8 overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-35px_rgba(12,18,57,.6)] will-change-transform" style={`top: calc(100px + ${i * 14}px)`}>
+        <article class="carte-stiva mb-6 md:sticky md:mb-8 overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-35px_rgba(12,18,57,.6)] will-change-transform" style={`top: calc(100px + ${i * 14}px)`}>
           <div class="estompare pointer-events-none absolute inset-0 z-10 bg-blue opacity-0"></div>
           <div class="grid md:grid-cols-[2fr_3fr]">
             <!-- Fotografia și zilele rămase -->
-            <div class="relative min-h-56 md:min-h-[340px]">
+            <div class="relative h-40 md:h-auto md:min-h-[340px]">
               <img src={url(imagineApel(a))} alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent"></div>
               {a.termen && (
                 <div class="absolute bottom-5 left-5 text-white">
-                  <span class="block font-ui text-[3.4rem] font-extrabold leading-none" data-zile={a.termen} data-mod="numar">–</span>
+                  <span class="block font-ui text-[2.4rem] font-extrabold leading-none md:text-[3.4rem]" data-zile={a.termen} data-mod="numar">–</span>
                   <span class="mt-1 block font-ui text-[13px] font-semibold text-white/85"><span data-zile={a.termen} data-mod="eticheta">zile rămase</span><span data-zile={a.termen} data-mod="pana">, până pe {formatTermen(a.termen)}</span></span>
                 </div>
               )}
@@ -51,13 +51,13 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-green px-2.5 py-0.5 font-bold text-white"><span class="size-1.5 rounded-full bg-white puls"></span>Activ</span>
                 <span>{a.program}{a.regiune ? `, ${a.regiune}` : ''}</span>
               </p>
-              <div class="flex flex-1 flex-col p-6 sm:p-8">
-                <h3 class="text-[1.35rem] font-bold leading-snug text-blue sm:text-[1.55rem]">{simplu(a.titlu)}</h3>
-                <dl class="mt-5 grid gap-5 sm:grid-cols-2">
+              <div class="flex flex-1 flex-col p-5 sm:p-8">
+                <h3 class="line-clamp-3 text-[1.2rem] font-bold leading-snug text-blue sm:line-clamp-none sm:text-[1.55rem]">{simplu(a.titlu)}</h3>
+                <dl class="mt-4 grid gap-5 sm:mt-5 sm:grid-cols-2">
                   {a.beneficiari && <div><dt class="font-ui text-[12px] font-bold text-muted">Beneficiari eligibili</dt><dd class="mt-1 text-[15px] text-ink">{scurt(simplu(a.beneficiari), 120)}</dd></div>}
-                  {(a.descriere || a.sinteza?.obiectiv) && <div><dt class="font-ui text-[12px] font-bold text-muted">Ce se poate finanța</dt><dd class="mt-1 text-[15px] text-ink">{scurt(simplu(a.descriere || a.sinteza?.obiectiv), 120)}</dd></div>}
+                  {(a.descriere || a.sinteza?.obiectiv) && <div class="hidden sm:block"><dt class="font-ui text-[12px] font-bold text-muted">Ce se poate finanța</dt><dd class="mt-1 text-[15px] text-ink">{scurt(simplu(a.descriere || a.sinteza?.obiectiv), 120)}</dd></div>}
                 </dl>
-                <div class="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
+                <div class="mt-auto flex flex-wrap items-end justify-between gap-4 pt-5 sm:pt-6">
                   {a.suma && <p class="max-w-[28ch] font-ui text-[1.15rem] font-extrabold leading-snug text-navy">{scurt(simplu(a.suma), 70)}</p>}
                   <a href={url(`/finantari/${a.id}`)} class="btn-cyan px-6 py-3">Informații și înscriere</a>
                 </div>
@@ -68,7 +68,7 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
       ))}
     </div>
     <div class="mt-4 text-center" data-reveal>
-      <a href={url('/finantari')} class="btn-blue px-8 py-4">Vezi toate cele {active.length} finanțări active</a>
+      <a href={url('/finantari')} class="btn-blue px-8 py-4">Vezi toate finanțările active</a>
     </div>
   </div>
 </section>
@@ -86,5 +86,9 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
       (c.querySelector('.estompare') as HTMLElement).style.opacity = String(p * 0.55);
     });
   }
-  if (!faraMiscare) { addEventListener('scroll', () => requestAnimationFrame(actualizeaza), { passive: true }); actualizeaza(); }
+  // Pe telefon cardurile stau unul sub altul (sunt mai înalte decât ecranul), fără suprapunere
+  const ecranMare = matchMedia('(min-width: 768px)');
+  addEventListener('scroll', () => { if (ecranMare.matches && !faraMiscare) requestAnimationFrame(actualizeaza); }, { passive: true });
+  ecranMare.addEventListener('change', () => { if (!ecranMare.matches) carti.forEach((c) => { c.style.transform = ''; (c.querySelector('.estompare') as HTMLElement).style.opacity = '0'; }); });
+  if (ecranMare.matches && !faraMiscare) actualizeaza();
 </script>
