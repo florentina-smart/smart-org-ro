@@ -56,7 +56,7 @@ const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', 
           <button type="button" id="arata-filtre" aria-expanded="false" aria-controls="filtre-extra" class="shrink-0 rounded-brand border border-line px-4 font-ui text-[13px] font-semibold text-blue md:hidden">Filtre</button>
         </div>
         <div id="filtre-extra" class="hidden min-w-0 gap-2 md:contents">
-        <label class="sr-only" for="pentru">Pentru cine</label>
+        <label class="sr-only" for="pentru">Cui se adresează</label>
         <select id="pentru" class="w-full min-w-0 rounded-brand border border-line bg-white px-3 py-2.5 text-[15px]">
           <option value="">Pentru oricine</option>
           {segmente.map((s) => <option value={s.id}>{s.titlu}</option>)}
