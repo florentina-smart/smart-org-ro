@@ -1,20 +1,22 @@
 ---
-// Cardul unei noutăți (pagina Media și prima pagină): fotografie, tip, dată, titlu și rezumat.
+// Cardul unei noutăți (pagina Media și prima pagină), în același stil ca celelalte carduri ale site-ului.
 import type { CollectionEntry } from 'astro:content';
 import { tipuriMedia } from '../lib/media';
 import { url, formatData } from '../lib/site';
 interface Props { n: CollectionEntry<'media'>; mare?: boolean }
 const { n, mare = false } = Astro.props;
 ---
-<a href={url(`/media/${n.id}`)} class="card-noutate group flex h-full flex-col" data-tip={n.data.tip}>
-  <div class="relative overflow-hidden rounded-[14px] bg-panel">
+<a href={url(`/media/${n.id}`)} class="card-smart group flex h-full flex-col" data-tip={n.data.tip}>
+  <div class="relative overflow-hidden bg-panel">
     {n.data.imagine
       ? <img src={url(n.data.imagine)} alt="" loading="lazy" class:list={['w-full object-cover transition-transform duration-700 group-hover:scale-105', mare ? 'aspect-[16/9]' : 'aspect-[16/10]']} />
       : <div class:list={['grid w-full place-items-center bg-navy', mare ? 'aspect-[16/9]' : 'aspect-[16/10]']}><img src={url('/smart-logo-alb.svg')} alt="" class="h-12 opacity-80" /></div>}
     <span class:list={['chip absolute left-4 top-4', n.data.tip === 'smart' ? 'bg-cyan text-white' : 'bg-white text-ink']}>{tipuriMedia[n.data.tip]}</span>
   </div>
-  <time datetime={n.data.data.toISOString().slice(0, 10)} class="mt-5 font-ui text-[13px] font-semibold text-muted">{formatData(n.data.data)}</time>
-  <h3 class:list={['mt-2 font-bold leading-snug text-ink transition-colors group-hover:text-blue', mare ? 'text-[1.5rem] sm:text-[1.75rem]' : 'line-clamp-3 text-[1.15rem]']}>{n.data.titlu}</h3>
-  {n.data.rezumat && <p class:list={['mt-3 text-[15.5px] leading-relaxed', mare ? 'line-clamp-4' : 'line-clamp-3']}>{n.data.rezumat}</p>}
-  <span class="mt-auto inline-flex items-center gap-2 pt-4 font-ui text-[14px] font-bold text-blue">Citește<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
+  <div class:list={['flex flex-1 flex-col', mare ? 'p-7' : 'p-6']}>
+    <time datetime={n.data.data.toISOString().slice(0, 10)} class="font-ui text-[13px] font-semibold text-muted">{formatData(n.data.data)}</time>
+    <h3 class:list={['mt-2 font-bold leading-snug text-ink transition-colors group-hover:text-blue', mare ? 'text-[1.5rem] sm:text-[1.75rem]' : 'line-clamp-3 text-[1.15rem]']}>{n.data.titlu}</h3>
+    {n.data.rezumat && <p class:list={['mt-3 text-[15px] leading-relaxed', mare ? 'line-clamp-4' : 'line-clamp-3']}>{n.data.rezumat}</p>}
+    <span class="mt-auto inline-flex items-center gap-2 pt-5 font-ui text-[14px] font-bold text-blue">Citește<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
+  </div>
 </a>

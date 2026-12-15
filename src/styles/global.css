@@ -23,8 +23,8 @@
   --color-navy: #0c1239;        /* bara de sus, subsol, secțiuni închise */
   --color-navy-2: #18206a;
   --color-violet: #423f62;      /* casetele de peste fotografii */
-  --color-green: #258535;       /* ACTIV și Programare consultanță (verdele SMART, puțin închis ca textul alb să se citească) */
-  --color-green-dark: #1d6a2a;  /* butonul Programare consultanță la hover */
+  --color-green: #36b04a;       /* ACTIV și Programare consultanță (verdele de pe site-ul actual) */
+  --color-green-dark: #2e9b41;  /* butonul Programare consultanță la hover */
   --color-ink: #222222;
   --color-muted: #5d6170;
   --color-line: #e1e6ee;
@@ -54,6 +54,8 @@
 @utility btn-line { @apply btn border border-current hover:bg-white hover:text-navy; }
 @utility btn-ghost { @apply btn border border-line bg-white text-blue hover:border-cyan; }
 @utility titlu-sectiune { @apply text-[1.9rem] font-bold leading-tight sm:text-[2.3rem]; color: var(--color-blue); }
+/* Același card peste tot pe prima pagină (finanțări, servicii, proiecte, noutăți) */
+@utility card-smart { @apply overflow-hidden rounded-[12px] border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-cyan/50 hover:shadow-[0_24px_48px_-30px_rgba(12,18,57,.55)]; }
 @utility chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-ui text-[12px] font-semibold; }
 
 @layer components {

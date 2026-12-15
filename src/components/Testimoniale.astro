@@ -2,12 +2,14 @@
 // „Ce spun clienții și partenerii noștri”: un citat mare care se schimbă singur, cu siglele clienților dedesubt.
 import { testimoniale } from '../data/testimoniale';
 import { url } from '../lib/site';
-interface Props { fundal?: 'alb' | 'panou' }
-const { fundal = 'panou' } = Astro.props;
+// `inclus`: doar citatele, fără secțiune și titlu (prima pagină își pune singură antetul)
+interface Props { fundal?: 'alb' | 'panou'; inclus?: boolean }
+const { fundal = 'panou', inclus = false } = Astro.props;
+const Tag = inclus ? 'div' : 'section';
 ---
-<section class:list={['py-20', fundal === 'panou' ? 'bg-panel' : 'bg-white']} aria-roledescription="carusel" aria-label="Ce spun clienții și partenerii noștri">
-  <div class="container-site">
-    <h2 class="titlu-sectiune linie linie-centru text-center" data-reveal>Ce spun clienții și partenerii noștri</h2>
+<Tag class:list={[!inclus && 'py-20', !inclus && (fundal === 'panou' ? 'bg-panel' : 'bg-white')]} aria-roledescription="carusel" aria-label="Ce spun clienții și partenerii noștri">
+  <div class:list={[!inclus && 'container-site']}>
+    {!inclus && <h2 class="titlu-sectiune linie linie-centru text-center" data-reveal>Ce spun clienții și partenerii noștri</h2>}
     <div class="relative mx-auto mt-12 max-w-4xl" data-reveal>
       <svg class="absolute -left-2 -top-6 size-20 text-cyan/25 sm:-left-10" viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M0 32V19C0 8 6 1.5 16 0l1.7 4.2C12 6 9.3 9.6 9 15h7v17H0Zm23 0V19C23 8 29 1.5 39 0l1 4.2C35 6 32.3 9.6 32 15h7v17H23Z"/></svg>
       {testimoniale.map((t, i) => (
@@ -29,7 +31,7 @@ const { fundal = 'panou' } = Astro.props;
       ))}
     </div>
   </div>
-</section>
+</Tag>
 <script>
   const figuri = [...document.querySelectorAll<HTMLElement>('.testimonial')];
   const butoane = [...document.querySelectorAll<HTMLButtonElement>('[data-alege]')];

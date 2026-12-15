@@ -6,6 +6,7 @@ import { formatTermen, type Apel } from '../../lib/finantari';
 import { imagineApel } from '../../lib/imagini-finantari';
 import { segmente, apartine } from '../../lib/segmente';
 import { url } from '../../lib/site';
+import SectiuneAntet from '../SectiuneAntet.astro';
 interface Props { apeluri: Apel[]; active: Apel[] }
 const { apeluri, active } = Astro.props;
 const scurt = (t = '', n = 150) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
@@ -14,24 +15,17 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
 ---
 <section id="finantari-active" class="relative bg-panel py-24">
   <div class="container-site">
-    <div class="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end" data-reveal>
-      <div>
-        <h2 class="titlu-sectiune linie">Finanțări active</h2>
-        <p class="mt-5 max-w-[56ch] text-lg">Apelurile verificate de echipa SMART care se închid primele.</p>
-      </div>
-      <div class="lg:text-right">
-        <p class="font-ui text-[13px] font-semibold text-muted">Vezi apelurile pentru:</p>
-        <div class="mt-2 flex flex-wrap gap-2 lg:justify-end">
-          {filtre.map((f) => (
-            <a href={url(`/finantari?pentru=${f.id}`)} class="rounded-full border border-line bg-white px-3.5 py-1.5 font-ui text-[13px] font-semibold text-ink transition-colors hover:border-blue hover:bg-blue hover:text-white">{f.titlu} <span class="opacity-60">{f.n}</span></a>
-          ))}
-        </div>
-      </div>
+    <SectiuneAntet titlu="Finanțări active în România" text="Apelurile verificate de echipa SMART care se închid primele." link="/finantari" linkText="Toate finanțările active" />
+    <div class="mt-7 flex flex-wrap items-center gap-2" data-reveal>
+      <span class="mr-1 font-ui text-[13px] font-semibold text-muted">Apeluri pentru:</span>
+      {filtre.map((f) => (
+        <a href={url(`/finantari?pentru=${f.id}`)} class="rounded-full border border-line bg-white px-3.5 py-1.5 font-ui text-[13px] font-semibold text-ink transition-colors hover:border-blue hover:bg-blue hover:text-white">{f.titlu} <span class="opacity-60">{f.n}</span></a>
+      ))}
     </div>
 
     <div class="mt-14">
       {apeluri.map((a, i) => (
-        <article class="carte-stiva mb-6 md:sticky md:mb-8 overflow-hidden rounded-[14px] bg-white shadow-[0_30px_60px_-35px_rgba(12,18,57,.6)] will-change-transform" style={`top: calc(100px + ${i * 14}px)`}>
+        <article class="carte-stiva mb-6 md:sticky md:mb-8 overflow-hidden rounded-[12px] border border-line bg-white shadow-[0_30px_60px_-35px_rgba(12,18,57,.6)] will-change-transform" style={`top: calc(100px + ${i * 14}px)`}>
           <div class="estompare pointer-events-none absolute inset-0 z-10 bg-blue opacity-0"></div>
           <div class="grid md:grid-cols-[2fr_3fr]">
             <!-- Fotografia și zilele rămase -->
@@ -67,9 +61,7 @@ const filtre = segmente.map((s) => ({ id: s.id, titlu: nume[s.id], n: active.fil
         </article>
       ))}
     </div>
-    <div class="mt-4 text-center" data-reveal>
-      <a href={url('/finantari')} class="btn-blue px-8 py-4">Vezi toate finanțările active</a>
-    </div>
+    <div class="mt-2 text-center"><a href={url('/finantari')} class="btn-blue px-8 py-4">Vezi toate finanțările active</a></div>
   </div>
 </section>
 <script>
