@@ -1,5 +1,5 @@
 ---
-titlu: "INTERNATIONALIZAREA IMM-URILOR REGIUNEA DE DEZVOLTARE NORD-VEST"
+titlu: "Internaționalizare IMM-uri"
 categorie: regionale
 zona: "Nord-Vest"
 ordine: 12

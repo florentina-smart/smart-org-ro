@@ -1,5 +1,5 @@
 ---
-titlu: "Programul regional SUD-EST - Creșterea competitivității microîntreprinderilor"
+titlu: "Creșterea competitivității microîntreprinderilor"
 categorie: regionale
 zona: "Sud-Est"
 ordine: 13

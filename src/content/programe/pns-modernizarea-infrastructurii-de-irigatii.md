@@ -1,5 +1,5 @@
 ---
-titlu: "Modernizarea infrastructurii de irigații"
+titlu: "PNS: modernizarea infrastructurii de irigații"
 categorie: rurale
 zona: "Mediul rural"
 ordine: 18

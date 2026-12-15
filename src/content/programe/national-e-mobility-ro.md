@@ -1,5 +1,5 @@
 ---
-titlu: "Dezvoltarea infrastructurii de reîncărcare a vehiculelor electrice e-MOBILITY RO"
+titlu: "e-MOBILITY RO: infrastructură de reîncărcare a vehiculelor electrice"
 categorie: nationale
 zona: "Național"
 ordine: 5

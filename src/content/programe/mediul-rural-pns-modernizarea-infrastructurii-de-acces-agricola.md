@@ -1,5 +1,5 @@
 ---
-titlu: "Modernizarea infrastructurii de acces agricolă"
+titlu: "PNS: modernizarea infrastructurii de acces agricolă"
 categorie: rurale
 zona: "Mediul rural"
 ordine: 19

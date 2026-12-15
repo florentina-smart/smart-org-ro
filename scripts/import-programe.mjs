@@ -29,7 +29,6 @@ const programe = [
 const pagini = [
   ['termeni-si-conditii', 'Termeni și condiții'],
   ['politici-cookies', 'Politica de cookies'],
-  ['cookie-policy', 'Cookie policy'],
 ];
 
 const curat = (t) => t.replace(/\s+/g, ' ').trim();

@@ -1,5 +1,5 @@
 ---
-titlu: "Modernizarea infrastructurii rutiere de bază din spațiul rural"
+titlu: "PNS: modernizarea infrastructurii rutiere de bază"
 categorie: rurale
 zona: "Mediul rural"
 ordine: 14

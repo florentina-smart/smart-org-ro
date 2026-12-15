@@ -1,5 +1,5 @@
 ---
-titlu: "Dezvoltarea instalațiilor autonome de stocare în baterii a energiei electrice"
+titlu: "Instalații autonome de stocare în baterii a energiei electrice"
 categorie: nationale
 zona: "Național"
 ordine: 2

@@ -1,5 +1,5 @@
 ---
-titlu: "VEST (Arad, Caraș Severin, Hunedoara, Timiș) - Sprijin pentru inovare în IMM"
+titlu: "Sprijin pentru inovare în IMM"
 categorie: regionale
 zona: "Vest"
 ordine: 9

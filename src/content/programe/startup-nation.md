@@ -1,5 +1,5 @@
 ---
-titlu: "START-UP NATION ROMANIA 2024"
+titlu: "Start-Up Nation: înființare întreprinderi noi"
 categorie: nationale
 zona: "Național"
 ordine: 7

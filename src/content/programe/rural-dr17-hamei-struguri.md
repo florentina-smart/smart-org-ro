@@ -1,5 +1,5 @@
 ---
-titlu: "Investiții in hamei si sau struguri de masa"
+titlu: "Investiții în hamei și/sau struguri de masă"
 categorie: rurale
 zona: "Mediul rural"
 ordine: 17

@@ -1,5 +1,5 @@
 ---
-titlu: "Infrastructură pentru mobilitate cu emisii zero in sprijinul întreprinderilor si comunităților e-MOVE RO"
+titlu: "e-MOVE RO: infrastructură pentru mobilitate cu emisii zero"
 categorie: nationale
 zona: "Național"
 ordine: 3

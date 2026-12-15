@@ -1,5 +1,5 @@
 ---
-titlu: "Sprijinirea investițiilor destinate înlocuirii flotei întreprinderilor e-DRIVE"
+titlu: "e-DRIVE: înlocuirea flotei întreprinderilor"
 categorie: nationale
 zona: "Național"
 ordine: 4

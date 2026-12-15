@@ -1,5 +1,5 @@
 ---
-titlu: "PR NE 2021-2027 - Investiții pentru modernizarea microîntreprinderilor"
+titlu: "Investiții pentru modernizarea microîntreprinderilor"
 categorie: regionale
 zona: "Nord-Est"
 ordine: 10

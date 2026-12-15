@@ -1,5 +1,5 @@
 ---
-titlu: "Dezvoltarea unui model conceptual inovativ Proof of Concept"
+titlu: "Proof of Concept: model conceptual inovativ"
 categorie: nationale
 zona: "București-Ilfov"
 ordine: 6
