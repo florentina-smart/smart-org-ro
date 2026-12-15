@@ -1,9 +1,14 @@
 // Imaginile pentru apelurile de finanțare.
 // Ordinea în care se alege imaginea unui apel:
 //   1. câmpul „imagine” din datele de pe finantari.smart.org.ro (dacă îl adăugați acolo, în make_public_data.py);
-//   2. o imagine aleasă manual aici, în `imaginiAlese` (id-ul apelului → adresa imaginii);
-//   3. automat, după temă (din titlu, program, beneficiari și obiectiv), din biblioteca de fotografii SMART.
+//   2. fotografia Envato licențiată pentru apel (src/data/imagini-envato.json);
+//   3. o imagine aleasă manual aici, în `imaginiAlese` (id-ul apelului → adresa imaginii);
+//   4. automat, după temă (din titlu, program, beneficiari și obiectiv), din biblioteca de fotografii SMART.
 import type { Apel } from './finantari';
+import envato from '../data/imagini-envato.json';
+
+// Fotografiile licențiate din Envato Elements (proiectul „Centrul de Dezvoltare SMART”), câte una pe apel.
+const imaginiEnvato = envato as Record<string, { fisier: string; envato: string; titlu: string }>;
 
 const U = 'https://www.smart.org.ro/wp-content/uploads/';
 
@@ -34,6 +39,7 @@ const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >
 
 export function imagineApel(a: Apel & { imagine?: string }): string {
   if (a.imagine) return a.imagine;
+  if (imaginiEnvato[a.id]) return imaginiEnvato[a.id].fisier;
   if (imaginiAlese[a.id]) return imaginiAlese[a.id];
   const text = `${a.titlu} ${a.sinteza?.obiectiv ?? ''} ${a.beneficiari ?? ''} ${a.program}`;
   const tema = teme.find((t) => t.regula.test(text));
