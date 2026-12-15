@@ -1,141 +1,7 @@
 {
- "actualizat": "2026-12-14T10:23:51+02:00",
+ "actualizat": "2026-12-15T10:23:53+02:00",
  "sursa": "Centrul de Dezvoltare SMART",
  "apeluri": [
-  {
-   "id": "bid-diaspora-investeste-acasa",
-   "program": "Diaspora Investește Acasă",
-   "regiune": null,
-   "titlu": "Diaspora Investește Acasă – credit de investiții garantat BID, cu grant de până la 200.000 EUR pentru start-up-uri ale românilor din diaspora",
-   "beneficiari": "Start-up-uri IMM (sub 3 ani) cu majoritatea capitalului deținută de români cu domiciliul sau reședința în străinătate min. 12 luni din ultimele 18",
-   "suma": "Credit 5.000 – 500.000 EUR; grant până la 60% din credit, max. 200.000 EUR",
-   "descriere": "Programul „Diaspora Investește Acasă”, implementat de Banca de Investiții și Dezvoltare (BID), finanțează investiții în România ale firmelor nou-înființate deținute majoritar de români care au locuit în străinătate cel puțin 12 luni din ultimele 18. Finanțarea combină un credit de investiții în lei de 5.000 – 500.000 euro, acordat de o bancă sau o instituție financiară nebancară parteneră BID, o garanție BID de până la 80% din credit, care reduce dobânda și costurile cu cel puțin 0,3 puncte procentuale, și un grant de până la 60% din credit, maximum 200.000 euro. Grantul nu se primește la început: după finalizarea investiției, în cel mult 3 ani de la semnarea contractului de credit, el reduce soldul creditului rămas de rambursat. Creditul are o durată de până la 10 ani și o perioadă de grație de minimum 6 luni. Contractele se pot semna în perioada 2026–2029, în limita bugetului de 506 milioane lei pentru granturi. Cererile se depun la intermediarii financiari parteneri, a căror listă o publică BID.",
-   "termen": null,
-   "url": "https://www.bidromania.eu/",
-   "sinteza": {
-    "program": "Programul „Diaspora Investește Acasă” – Banca de Investiții și Dezvoltare (BID) și Ministerul Finanțelor",
-    "obiectiv": "Sprijin pentru firmele nou-înființate de românii din diaspora: credit de investiții garantat de BID, cu grant care reduce creditul după finalizarea investiției (schemă de ajutor de minimis; HG nr. 601/2026; Ghidul solicitantului din 11.12.2026)",
-    "perioada": "Contracte de credit semnate în perioada 2026 – 2029, în limita bugetului; depunerea se face continuu, la intermediarii financiari parteneri BID",
-    "sectiuni": [
-     {
-      "titlu": "Cui se adresează",
-      "blocuri": [
-       {
-        "p": "Firmelor nou-înființate (start-up), încadrate ca IMM, în care asociații majoritari sunt cetățeni români care au sau au avut domiciliul ori reședința în străinătate cel puțin 12 luni din ultimele 18 luni înainte de cererea de credit. Nu este obligatorie întoarcerea definitivă în țară, dar investiția și activitatea trebuie să fie în România."
-       },
-       {
-        "p": "Perioada în străinătate se dovedește cu pașaport CRDS, permis de ședere, certificat de rezidență, viză de lungă ședere, contract de muncă, facturi de utilități sau alte documente; de regulă e nevoie de mai multe documente care împreună acoperă cele 12 luni."
-       }
-      ]
-     },
-     {
-      "titlu": "Finanțare",
-      "blocuri": [
-       {
-        "ul": [
-         "Credit de investiții în lei, între 5.000 și 500.000 euro (echivalent la cursul BNR de la semnare), pe maximum 10 ani, cu perioadă de grație de minimum 6 luni.",
-         "Garanție BID de până la 80% din credit, care reduce dobânda și celelalte costuri ale creditului cu cel puțin 0,3 puncte procentuale.",
-         "Grant de până la 60% din valoarea creditului, maximum 200.000 euro, plătit după finalizarea investiției și folosit pentru reducerea soldului creditului (sau virat în cont dacă creditul a fost rambursat anticipat).",
-         "Buget pentru granturi: 506 milioane lei pentru 2026 – 2029."
-        ]
-       },
-       {
-        "b": "Contribuție proprie minimă"
-       },
-       {
-        "ul": [
-         "5% pentru investiții de până la 400.000 euro, dacă cel puțin un asociat majoritar eligibil are sub 35 de ani;",
-         "10% pentru celelalte investiții de până la 400.000 euro;",
-         "15% pentru investiții de peste 400.000 euro."
-        ]
-       },
-       {
-        "p": "Contribuția poate fi financiară sau în natură (teren, clădiri, utilaje, echipamente), evaluată după regulile intermediarului financiar."
-       }
-      ]
-     },
-     {
-      "titlu": "Criterii de eligibilitate solicitanți",
-      "blocuri": [
-       {
-        "ul": [
-         "IMM înființat de mai puțin de 3 ani la data semnării contractului de credit; o filială sau un punct de lucru al unei firme existente nu este start-up.",
-         "Asociații din diaspora dețin împreună majoritatea capitalului social și o păstrează 3 ani după finalizarea investiției (poate scădea până la 25% doar la intrarea unor fonduri de investiții sau parteneri strategici).",
-         "Asociatul majoritar sau administratorul dovedește minimum 9 luni de experiență, studii sau pregătire în domeniul investiției sau în management (contracte de muncă, diplome, certificate, adeverințe).",
-         "Nu depășește, ca întreprindere unică, plafonul de minimis de 300.000 euro în 3 ani; grantul se acordă o singură dată pe întreprindere unică.",
-         "Îndeplinește criteriile de credit ale intermediarului financiar: fără restanțe peste categoriile A/B la Centrala Riscului de Credit, fără incidente majore la Centrala Incidentelor de Plăți, fără datorii la buget la prima tragere, fără capitaluri proprii negative 2 ani consecutiv, fără insolvență sau restructurare."
-        ]
-       }
-      ]
-     },
-     {
-      "titlu": "Criterii de eligibilitate proiect",
-      "blocuri": [
-       {
-        "ul": [
-         "Investiția se realizează în România, la sediul social sau la un punct de lucru, pentru o activitate (cod CAEN) eligibilă.",
-         "Investiția se finalizează în maximum 3 ani de la semnarea contractului de credit, dar nu mai târziu de 31.12.2032; altfel grantul se pierde, iar garanția rămâne.",
-         "Respectă principiul DNSH („a nu prejudicia semnificativ mediul”): locația nu e în situri Natura 2000, avizele de mediu se obțin pentru codurile CAEN care le cer.",
-         "Activele finanțate se păstrează minimum 3 ani de la finalizarea investiției.",
-         "Nu se refinanțează credite existente."
-        ]
-       }
-      ]
-     },
-     {
-      "titlu": "Cheltuieli eligibile",
-      "blocuri": [
-       {
-        "ul": [
-         "Echipamente, utilaje și alte mijloace fixe care nu folosesc combustibili fosili (noi sau second-hand, cu specificații tehnice complete);",
-         "mijloace de transport exclusiv cu emisii zero: electrice cu baterii (BEV) sau cu hidrogen regenerabil (FCEV);",
-         "software, licențe, brevete, digitalizare și platforme de comerț electronic;",
-         "cumpărare de terenuri pentru construcție și de spații de producție, servicii sau comerciale;",
-         "construcții, modernizări, extinderi și reparații capitale ale spațiilor de lucru;",
-         "costuri salariale pentru implementarea și pornirea investiției, maximum 15% din valoarea activelor corporale și necorporale;",
-         "proiectare, avize și alte costuri direct legate de investiție."
-        ]
-       }
-      ]
-     },
-     {
-      "titlu": "Activități și cheltuieli neeligibile",
-      "blocuri": [
-       {
-        "ul": [
-         "Agricultură (producție primară) și pescuit/acvacultură;",
-         "structuri de cazare (CAEN 55) cu mai puțin de 10 camere/apartamente la nivelul întregului proiect;",
-         "activități legate de combustibili fosili și vehicule pe benzină, motorină, GPL, GNC, hibride sau plug-in hibride;",
-         "dezvoltare imobiliară, intermedieri financiare și asigurări, case de schimb valutar și amanet, cripto-active;",
-         "tutun, băuturi alcoolice (cu excepția berii și vinului), jocuri de noroc, industria pentru adulți, arme și muniție;",
-         "activități legate direct de export și refinanțarea creditelor existente."
-        ]
-       },
-       {
-        "p": "Lista completă este în Anexa 1 a ghidului."
-       }
-      ]
-     },
-     {
-      "titlu": "Cum se aplică",
-      "blocuri": [
-       {
-        "ul": [
-         "Pregătești planul de afaceri (ghidul conține un model) și documentele de eligibilitate.",
-         "Înființezi firma, dacă nu există.",
-         "Depui cererea de credit la un intermediar financiar partener BID (lista se publică pe www.bidromania.eu).",
-         "Banca analizează proiectul după propriile reguli de creditare și semnezi contractul de credit.",
-         "Realizezi investiția în maximum 3 ani, apoi banca verifică finalizarea și se aplică grantul."
-        ]
-       },
-       {
-        "b": "Sursa: Ghidul solicitantului „Diaspora Investește Acasă”, BID, 11.12.2026 (document informativ; prevalează schema de minimis și documentele oficiale ale programului)."
-       }
-      ]
-     }
-    ]
-   }
-  },
   {
    "id": "prnordest-p3-rezidential-mrj",
    "program": "Program Regional",
@@ -4477,17 +4343,6 @@
    "url": "https://www.regiocentru.ro/actiuni/8-1dezvoltare-urbana-integrata-prin-regenerarea-spatiilor-publice-punerea-in-valoare-a-patrimoniului-infrastructurii-culturale-si-a-potentialului-turistic-din-municipiile-regiunii-centru-a/"
   },
   {
-   "id": "prnordest-p1-vinnovate-apel3",
-   "program": "Program Regional",
-   "regiune": "Nord-Est",
-   "titlu": "P1 – VInnovate: colaborare interregională (apel 3)",
-   "beneficiari": "IMM-uri din Regiunea Nord-Est, lider sau partener în consorții interregionale (Inițiativa Vanguard)",
-   "suma": "max. = alocarea apelului (1.126.861 EUR)",
-   "descriere": "Finanțează proiecte de cercetare-dezvoltare-inovare derulate de companii împreună cu organizații din Inițiativa Vanguard, pentru noi produse, servicii și tehnologii și îmbunătățirea proceselor de producție. Proiectele trebuie să avanseze maturitatea tehnologică (TRL5–6, TRL6–7 sau TRL7–8); preselecția în apelul interregional Vanguard este obligatorie.",
-   "termen": "2026-12-04",
-   "url": "https://regionordest.ro/apel-proiect/p1-vinnovate-apel-3/"
-  },
-  {
    "id": "prcentru-2-2-digitalizare-imm",
    "program": "Program Regional",
    "regiune": "Centru",
@@ -8128,6 +7983,17 @@
      }
     ]
    }
+  },
+  {
+   "id": "bid-diaspora-investeste-acasa",
+   "program": "Diaspora Investește Acasă",
+   "regiune": null,
+   "titlu": "BID – Diaspora Investește Acasă: garanție de portofoliu pentru IMM nou-înființate ale diasporei",
+   "beneficiari": "IMM nou-înființate (sub 3 ani), cu majoritatea capitalului deținută de români din diaspora",
+   "suma": "Credit 5.000 – 500.000 EUR; grant max. 60%, până la 200.000 EUR/beneficiar",
+   "descriere": "Creditele bancare garantate de BID (până la 80%), cu grant de maximum 60% din credit, finanțează echipamente și utilaje, tehnologii, software și licențe, construcția sau achiziția de spații pentru activități economice, extinderi și modernizări. Se poate include până la 15% din proiect pentru costuri salariale legate de implementare.",
+   "termen": null,
+   "url": "https://www.bidromania.eu/produse/garantii/diaspora-investeste-acasa"
   }
  ]
 }

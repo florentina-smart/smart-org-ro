@@ -1,4 +1,5 @@
 ---
+import { simplu } from '../../lib/text';
 // Lista finanțărilor active, preluată zilnic de pe finantari.smart.org.ro.
 import Base from '../../layouts/Base.astro';
 import ApelCard from '../../components/ApelCard.astro';
@@ -98,9 +99,9 @@ const data = new Date(actualizat).toLocaleDateString('ro-RO', { day: 'numeric', 
             <tr data-id={a.id} class="align-top transition-colors hover:bg-sky/50">
               <td class="break-words px-3 py-3"><span class:list={['chip', culoare(a.program)]}>{a.program}</span>{a.regiune && <span class="mt-1 block text-[13px]">{a.regiune}</span>}</td>
               <td class="whitespace-nowrap px-4 py-3">{a.termen ? <><b class="text-ink">{formatTermen(a.termen)}</b><span class="termen-badge mt-1 block w-fit rounded-full bg-panel px-2 py-0.5 font-ui text-[11px] font-bold" data-zile={a.termen}></span></> : 'Continuu'}</td>
-              <td class="break-words px-3 py-3 font-semibold text-ink">{a.titlu}</td>
-              <td class="break-words px-3 py-3">{a.beneficiari}</td>
-              <td class="break-words px-3 py-3 font-semibold text-navy">{a.suma}</td>
+              <td class="break-words px-3 py-3 font-semibold text-ink">{simplu(a.titlu)}</td>
+              <td class="break-words px-3 py-3">{simplu(a.beneficiari)}</td>
+              <td class="break-words px-3 py-3 font-semibold text-navy">{simplu(a.suma)}</td>
               <td class="break-words px-3 py-3"><a href={url(`/finantari/${a.id}`)} class="btn-cyan w-full px-2 py-2 text-center text-[12px]">Informații și înscriere</a></td>
             </tr>
           ))}

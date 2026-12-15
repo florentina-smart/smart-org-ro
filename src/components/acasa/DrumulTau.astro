@@ -1,4 +1,5 @@
 ---
+import { simplu } from '../../lib/text';
 // „Ce te aduce la SMART?” — vizitatorul alege cine este și vede imediat apelurile deschise pentru el.
 import { segmente, apartine } from '../../lib/segmente';
 import { formatTermen, type Apel } from '../../lib/finantari';
@@ -58,7 +59,7 @@ const iconite: Record<string, string> = {
                       <span class="chip bg-green/10 text-green"><span class="size-1.5 rounded-full bg-green puls"></span>Deschis</span>
                       <span class="font-ui text-[12px] font-semibold text-muted">{[a.program, a.regiune].filter(Boolean).join(', ')}</span>
                     </span>
-                    <span class="mt-1.5 block font-semibold leading-snug text-ink group-hover:text-blue">{a.titlu}</span>
+                    <span class="mt-1.5 block font-semibold leading-snug text-ink group-hover:text-blue">{simplu(a.titlu)}</span>
                   </span>
                   <span class="text-right font-ui text-[12px] text-muted">
                     {a.termen ? <>până la<span class="block text-[13px] font-bold text-ink">{formatTermen(a.termen)}</span></> : <span class="font-bold text-ink">Depunere continuă</span>}
