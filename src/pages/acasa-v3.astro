@@ -163,7 +163,7 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
         </div>
         <a href={url('/proiecte')} class="inline-flex items-center gap-2 font-ui text-[15px] font-semibold text-blue">Toate cele {proiecte.length} de proiecte<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></a>
       </div>
-      <div class="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[max(1.25rem,calc((100vw-76rem)/2+2rem))] pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div class="mt-12 flex snap-x snap-mandatory scroll-px-[max(1.25rem,calc((100vw-76rem)/2+2rem))] gap-6 overflow-x-auto px-[max(1.25rem,calc((100vw-76rem)/2+2rem))] pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {inDerulare.map((p) => (
           <a href={url(`/proiecte/${p.id}`)} class="group w-[82vw] max-w-[520px] shrink-0 snap-start">
             <div class="overflow-hidden"><img src={url(p.data.imagine ?? '')} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
