@@ -1,0 +1,259 @@
+---
+// PROPUNERE 4 – „SMART”: principiile din referințe (text mare, mult aer, puține casete, mișcare puțină),
+// dar construită din elementele proprii SMART: curba din siglă, casetele violet, verdele „ACTIV”,
+// oamenii din echipă, huburile din Galați și București și formulările voastre.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ZileScript from '../components/ZileScript.astro';
+import Testimoniale from '../components/Testimoniale.astro';
+import { getFinantari, formatTermen, titluScurt } from '../lib/finantari';
+import { imagineApel } from '../lib/imagini-finantari';
+import { simplu } from '../lib/text';
+import { getMedia, tipuriMedia } from '../lib/media';
+import { caseteSmart, imaginePresedinte, parteneriAcasa } from '../data/acasa';
+import { echipa, parteneri } from '../data/echipa';
+import { contact, linkuriExterne } from '../data/site';
+import { url, formatData } from '../lib/site';
+
+const { apeluri } = await getFinantari();
+const azi = new Date().toISOString().slice(0, 10);
+const active = apeluri.filter((a) => !a.termen || a.termen >= azi);
+const curand = active.filter((a) => a.termen).slice(0, 4);
+const servicii = (await getCollection('servicii')).sort((a, b) => a.data.ordine - b.data.ordine);
+const proiecte = (await getCollection('proiecte')).sort((a, b) => a.data.ordine - b.data.ordine);
+const inDerulare = proiecte.filter((p) => p.data.stare === 'in-derulare');
+const [principal, ...altele] = inDerulare;
+const noutati = (await getMedia()).slice(0, 3);
+const logo = [...new Set([...parteneriAcasa, ...parteneri])].slice(0, 12);
+const U = 'https://www.smart.org.ro/wp-content/uploads/';
+const hub = { galati: U + '2019/02/smart-hub-2017-03.jpg', bucuresti: U + 'smart-hub-bucuresti-13.jpg' };
+const fete = echipa.filter((m) => m.foto).slice(0, 9);
+const normal = (t: string) => (t.charAt(0) + t.slice(1).toLowerCase()).replace(/\bsmart\b/gi, 'SMART');
+const iconCasete: Record<string, string> = {
+  chat: 'M4 5h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2V8a3 3 0 0 1 0-3Zm16 4h0a3 3 0 0 1 2 3v5a2 2 0 0 1-1 2v3l-3-2h-5',
+  euro: 'M17 6.5A7 7 0 1 0 17 17.5M4 10h10M4 14h10',
+  stea: 'm12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z',
+};
+const sageata = 'M3 8h10m-4-4 4 4-4 4';
+---
+<Base titlu="Acasă (propunerea 4)" descriere="Propunere pentru noua primă pagină SMART.">
+  <style is:global>
+    .v4 .mare { font-family: var(--font-ui); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; color: #0c1239; }
+    .v4 .curba { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: curbaV4 2.4s .3s cubic-bezier(.6,.1,.2,1) forwards; }
+    @keyframes curbaV4 { to { stroke-dashoffset: 0; } }
+    .v4 .apare { opacity: 0; transform: translateY(22px); animation: apareV4 .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--d, 0s); }
+    @keyframes apareV4 { to { opacity: 1; transform: none; } }
+    .v4 .link { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-ui); font-weight: 600; font-size: 15px; color: #007ac0; }
+    .v4 .link svg { transition: transform .25s; } .v4 a:hover .link svg, .v4 .link:hover svg { transform: translateX(4px); }
+    .v4 .eticheta { font-family: var(--font-ui); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #00baff; }
+    @media (prefers-reduced-motion: reduce) { .v4 .curba, .v4 .apare { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; } }
+  </style>
+
+  <div class="v4">
+    <!-- PRIMA VEDERE: text mare la stânga, fotografia hubului SMART la dreapta, curba din siglă le leagă -->
+    <section class="relative overflow-hidden bg-white">
+      <svg class="pointer-events-none absolute inset-x-0 bottom-16 z-10 h-40 w-full" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path class="curba" d="M-20 140C360 40 900 10 1460 70" stroke="#00baff" stroke-width="5" fill="none" stroke-linecap="round" />
+      </svg>
+      <div class="container-site grid items-center gap-12 pb-32 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-24">
+        <div>
+          <p class="eticheta apare">Centrul de Dezvoltare SMART</p>
+          <h1 class="mare apare mt-5 text-[2.8rem] sm:text-[4rem] lg:text-[4.6rem]" style="--d:.1s">Deschide-ți drumul spre finanțare și dezvoltare</h1>
+          <p class="apare mt-7 max-w-[52ch] text-[1.15rem] leading-relaxed text-ink/75" style="--d:.25s">De peste 20 de ani, ajutăm firme, primării, ONG-uri și fermieri să obțină și să implementeze finanțări nerambursabile. Din București și Galați, pentru toată țara.</p>
+          <div class="apare mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style="--d:.4s">
+            <a href={url(linkuriExterne.programare)} class="btn-green px-7 py-4">Programează o sesiune de consultanță</a>
+            <a href={url('/finantari')} class="link">Vezi cele {active.length} finanțări active<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></a>
+          </div>
+        </div>
+        <div class="apare relative" style="--d:.3s">
+          <img src={hub.galati} alt="Spațiul SMART Hub din Galați" class="aspect-[4/3] w-full object-cover" />
+          <p class="absolute -bottom-6 left-6 bg-white px-5 py-3 font-ui text-[14px] font-semibold text-navy shadow-lg">SMART Hub Galați</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CELE TREI CASETE SMART, pe toată lățimea, în violetul SMART -->
+    <section class="bg-violet text-white">
+      <ul class="container-site grid divide-white/15 md:grid-cols-3 md:divide-x">
+        {caseteSmart.map((c, i) => (
+          <li>
+            <a href={url(c.link)} class="group block h-full border-white/15 py-10 max-md:border-b md:px-8 md:first:pl-0 md:last:pr-0">
+              <svg class="size-9 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconCasete[c.icon]} /></svg>
+              <h2 class="mt-5 font-ui text-[1.35rem] font-semibold leading-tight text-white">{normal(c.titlu)}</h2>
+              <p class="mt-2 text-[15px] text-white/75">{c.text}</p>
+              <span class="mt-5 inline-flex items-center gap-2 font-ui text-[14px] font-semibold text-cyan transition-colors group-hover:text-white">{normal(c.buton)}<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- FINANȚĂRI ACTIVE ÎN ROMÂNIA: rânduri, ca pe site-ul actual, cu eticheta ACTIV -->
+    <section class="py-24">
+      <div class="container-site">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div><p class="eticheta">Finanțări SMART</p><h2 class="mare mt-3 text-[2.2rem] sm:text-[3rem]">Finanțări active în România</h2></div>
+          <a href={url('/finantari')} class="link">Toate cele {active.length}<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></a>
+        </div>
+        <ul class="mt-10 border-t-2 border-navy">
+          {curand.map((a) => (
+            <li class="border-b border-line">
+              <a href={url(`/finantari/${a.id}`)} class="group grid items-center gap-x-8 gap-y-3 py-6 md:grid-cols-[120px_1fr_auto]">
+                <img src={url(imagineApel(a))} alt="" loading="lazy" class="hidden aspect-[4/3] w-full object-cover md:block" />
+                <div>
+                  <p class="flex flex-wrap items-center gap-3 font-ui text-[13px] text-muted"><span class="bg-green px-2 py-0.5 text-[11.5px] font-bold tracking-wider text-white">ACTIV</span>{a.program}{a.regiune ? `, ${a.regiune}` : ''}</p>
+                  <h3 class="mt-2 font-ui text-[1.25rem] font-semibold leading-snug text-navy transition-colors group-hover:text-blue">{titluScurt(simplu(a.titlu))}</h3>
+                  {a.suma && <p class="mt-1 text-[15px] text-muted">{simplu(a.suma)}</p>}
+                </div>
+                <div class="flex items-center gap-6 md:flex-col md:items-end md:gap-2">
+                  <span class="termen-badge whitespace-nowrap rounded-full bg-panel px-3 py-1 font-ui text-[12.5px] font-bold text-ink" data-zile={a.termen}></span>
+                  <span class="whitespace-nowrap font-ui text-[13px] text-muted">până pe {formatTermen(a.termen!)}</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- OAMENII SMART: cifre și fețele echipei -->
+    <section class="bg-[#f4f7fb] py-24">
+      <div class="container-site grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
+        <div>
+          <p class="eticheta">Echipa SMART</p>
+          <h2 class="mare mt-3 max-w-[18ch] text-[2.2rem] sm:text-[3rem]">Oameni care au scris peste 400 de proiecte</h2>
+          <dl class="mt-10 grid grid-cols-3 gap-6 border-t border-navy/15 pt-8">
+            {[['20+', 'ani de experiență'], [String(proiecte.length), 'proiecte proprii'], [String(echipa.length), 'specialiști']].map(([n, t]) => (
+              <div class="flex flex-col"><dt class="order-2 mt-1 text-[14px] text-muted">{t}</dt><dd class="mare text-[2.6rem] text-blue sm:text-[3.2rem]">{n}</dd></div>
+            ))}
+          </dl>
+          <a href={url('/echipa')} class="link mt-8">Cunoaște echipa<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></a>
+        </div>
+        <ul class="grid grid-cols-3 gap-3">
+          {fete.map((m, i) => (
+            <li class="apare" style={`--d:${i * 0.06}s`}>
+              <img src={m.foto} alt={m.nume} loading="lazy" class="aspect-square w-full object-cover grayscale transition-all duration-500 hover:grayscale-0" />
+              <p class="mt-2 font-ui text-[13px] font-semibold text-navy">{m.nume}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICII SMART: patru coloane, fără casete -->
+    <section class="py-24">
+      <div class="container-site">
+        <p class="eticheta">Servicii SMART</p>
+        <h2 class="mare mt-3 max-w-[22ch] text-[2.2rem] sm:text-[3rem]">De la prima idee până la ultima cerere de plată</h2>
+        <ul class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {servicii.map((s) => (
+            <li>
+              <a href={url(`/servicii/${s.id}`)} class="group block">
+                <div class="overflow-hidden"><img src={url(s.data.imagine)} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+                <h3 class="mt-5 border-t-2 border-cyan pt-4 font-ui text-[1.15rem] font-semibold text-navy">{s.data.titlu}</h3>
+                <p class="mt-2 text-[15px] text-muted">{s.data.rezumat}</p>
+                <span class="link mt-4">Detalii<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROIECTE SMART: unul mare, restul listă -->
+    <section class="bg-[#f4f7fb] py-24">
+      <div class="container-site">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div><p class="eticheta">Pentru sprijinirea comunității</p><h2 class="mare mt-3 text-[2.2rem] sm:text-[3rem]">Proiecte SMART</h2></div>
+          <a href={url('/proiecte')} class="link">Toate cele {proiecte.length} de proiecte<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></a>
+        </div>
+        <div class="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <a href={url(`/proiecte/${principal.id}`)} class="group block">
+            <div class="overflow-hidden"><img src={url(principal.data.imagine ?? '')} alt="" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+            <p class="mt-5 font-ui text-[13px] text-muted">{principal.data.program}</p>
+            <h3 class="mt-1 font-ui text-[1.6rem] font-semibold leading-snug text-navy group-hover:text-blue">{principal.data.titlu}</h3>
+            {principal.data.valoare && <p class="mt-2 font-ui text-[15px] font-semibold text-blue">{principal.data.valoare.split(' (')[0]}</p>}
+          </a>
+          <ul class="border-t-2 border-navy">
+            {altele.slice(0, 4).map((p) => (
+              <li class="border-b border-line"><a href={url(`/proiecte/${p.id}`)} class="group grid grid-cols-[96px_1fr] items-center gap-5 py-5"><img src={url(p.data.imagine ?? '')} alt="" loading="lazy" class="aspect-square w-full object-cover" /><span class="font-ui text-[15.5px] font-semibold leading-snug text-navy group-hover:text-blue">{p.data.titlu}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISIUNEA: citatul președintelui -->
+    <section class="py-24">
+      <div class="container-site grid items-center gap-12 lg:grid-cols-[.8fr_1.2fr]">
+        <img src={url(imaginePresedinte)} alt="Iulian Cazacu, președintele Asociației Centrul de Dezvoltare SMART" loading="lazy" class="w-full max-w-[440px]" />
+        <div>
+          <p class="eticheta">Misiunea SMART</p>
+          <p class="mare mt-4 text-[2rem] sm:text-[2.6rem]">„Sprijinirea comunității și succesul în afaceri merg mână în mână.”</p>
+          <p class="mt-6 max-w-[56ch] text-[16.5px] leading-relaxed text-muted">Prin proiectele noastre, vrem să arătăm că este posibil să câștigi și să ajuți în același timp.</p>
+          <p class="mt-6 font-ui text-[16px] font-semibold text-navy">Iulian Cazacu <span class="font-normal text-muted">· Președinte al Asociației Centrul de Dezvoltare SMART</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUBURILE SMART -->
+    <section class="grid md:grid-cols-2">
+      {[['Galați', hub.galati, contact.birouri[0]], ['București', hub.bucuresti, contact.birouri[1]]].map(([oras, img, b]: any) => (
+        <a href={url(`/hub#${oras === 'Galați' ? 'galati' : 'bucuresti'}`)} class="group relative block h-[420px] overflow-hidden">
+          <img src={img} alt={`SMART Hub ${oras}`} loading="lazy" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-8 text-white sm:p-10">
+            <p class="eticheta !text-cyan">SMART Hub</p>
+            <p class="mt-2 font-ui text-[2rem] font-semibold text-white">{oras}</p>
+            <p class="mt-1 text-white/80">{b.adresa} · {b.telefon}</p>
+          </div>
+        </a>
+      ))}
+    </section>
+
+    <!-- PĂRERI ȘI PARTENERI -->
+    <section class="py-24">
+      <div class="container-site">
+        <p class="eticheta">Ce spun clienții și partenerii noștri</p>
+        <div class="mt-10"><Testimoniale inclus /></div>
+      </div>
+      <div class="mt-16 border-y border-line py-8 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <ul class="marquee flex w-max items-center gap-14">
+          {[...logo, ...logo].map((l, i) => <li aria-hidden={i >= logo.length ? 'true' : undefined}><img src={url(l)} alt={i < logo.length ? 'Partener SMART' : ''} loading="lazy" class="h-12 w-auto max-w-[140px] object-contain opacity-70 grayscale hover:opacity-100 hover:grayscale-0" /></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- NOUTĂȚI: listă simplă -->
+    <section class="pb-24">
+      <div class="container-site">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="mare text-[2.2rem] sm:text-[3rem]">Noutăți</h2>
+          <a href={url('/media')} class="link">Toate noutățile<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></a>
+        </div>
+        <ul class="mt-10 grid gap-10 md:grid-cols-3">
+          {noutati.map((n) => (
+            <li><a href={url(`/media/${n.id}`)} class="group block border-t-2 border-navy pt-5">
+              <p class="font-ui text-[13px] text-muted">{formatData(n.data.data)} · {tipuriMedia[n.data.tip]}</p>
+              <h3 class="mt-2 font-ui text-[1.2rem] font-semibold leading-snug text-navy group-hover:text-blue">{n.data.titlu}</h3>
+              {n.data.rezumat && <p class="mt-2 line-clamp-3 text-[15px] text-muted">{n.data.rezumat}</p>}
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- FINAL: albastrul SMART și curba din siglă -->
+    <section class="relative -mb-24 overflow-hidden bg-blue pb-36 pt-24 text-white">
+      <svg class="pointer-events-none absolute inset-x-0 top-0 h-full w-full" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 360C360 200 900 150 1460 230" stroke="#00baff" stroke-width="5" fill="none" /></svg>
+      <div class="container-site relative grid items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div><p class="eticheta !text-white/80">Be SMART!</p><p class="mare mt-4 max-w-[16ch] text-[2.6rem] !text-white sm:text-[3.8rem]">Fii cu un pas mai aproape de finanțare</p></div>
+        <div class="flex flex-wrap gap-x-8 gap-y-4 lg:justify-end">
+          <a href={url(linkuriExterne.programare)} class="btn-green px-7 py-4">Programează o sesiune de consultanță</a>
+          <a href={url(linkuriExterne.informatiiFinantari)} class="link !text-white">Informații și înscriere<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <ZileScript />
+</Base>
