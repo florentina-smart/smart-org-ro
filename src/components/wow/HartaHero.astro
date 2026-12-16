@@ -1,0 +1,150 @@
+---
+// PROBĂ WOW 1 – „Harta finanțărilor”: prima vedere e o hartă vie a României, pe cele 8 regiuni de dezvoltare.
+// Fiecare regiune are culoarea după câte apeluri active are; la clic se deschide lista apelurilor din regiune.
+import { titluScurt } from '../../lib/finantari';
+import { imagineApel } from '../../lib/imagini-finantari';
+import { simplu } from '../../lib/text';
+import { regiuniApel, numeRegiuni } from '../../lib/wow';
+import { regiuniHarta, judeteHarta, viewBoxHarta } from '../../data/harta-romania';
+import { linkuriExterne } from '../../data/site';
+import { url } from '../../lib/site';
+
+import type { Apel } from '../../lib/finantari';
+interface Props { active: Apel[] }
+const { active } = Astro.props;
+const pe = (id: string) => active.filter((a) => regiuniApel(a).includes(id));
+const nationale = pe('national');
+const regiuni = Object.keys(regiuniHarta).map((id) => ({ id, nume: numeRegiuni[id], lista: pe(id) }));
+const max = Math.max(...regiuni.map((r) => r.lista.length), 1);
+// albastru deschis → albastrul SMART, după numărul de apeluri
+const culoare = (n: number) => { const t = n / max; return `color-mix(in oklab, #007ac0 ${Math.round(18 + t * 82)}%, #e6f2fb)`; };
+// Birourile SMART (aproximativ, în coordonatele hărții)
+const birouri = [{ oras: 'Galați', x: 806, y: 398 }, { oras: 'București', x: 618, y: 582 }];
+const date = Object.fromEntries([...regiuni.map((r) => [r.id, r.lista]), ['national', nationale]].map(([id, l]) => [id, (l as typeof active).map((a) => ({ id: a.id, titlu: titluScurt(simplu(a.titlu)), program: a.program, termen: a.termen, img: url(imagineApel(a)), suma: simplu(a.suma ?? '') }))]));
+---
+  <style is:global>
+    .wh .regiune { transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .3s, fill .3s; transform-box: fill-box; transform-origin: center; cursor: pointer; }
+    .wh .regiune:hover, .wh .regiune.activa { transform: translateY(-8px) scale(1.035); filter: drop-shadow(0 18px 18px rgba(12,18,57,.28)); }
+    .wh .regiune.estompata { opacity: .45; }
+    .wh .regiune:focus { outline: none; } .wh .regiune:focus-visible { stroke: #0c1239; stroke-width: 4; }
+    .wh .contur { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: contur 2.2s cubic-bezier(.6,.1,.2,1) forwards; }
+    @keyframes contur { to { stroke-dashoffset: 0; } }
+    .wh .umple { opacity: 0; animation: umple .8s ease forwards; }
+    @keyframes umple { to { opacity: 1; } }
+    .wh .puls-birou { animation: pulsBirou 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulsBirou { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+    .wh .national .regiune { animation: national 1.6s ease-in-out infinite; }
+    @keyframes national { 50% { filter: brightness(1.25) drop-shadow(0 0 14px rgba(0,186,255,.7)); } }
+    @media (prefers-reduced-motion: reduce) { .wh .contur, .wh .umple { animation: none; opacity: 1; stroke-dashoffset: 0; } .wh .puls-birou, .wh .national .regiune { animation: none; } }
+  </style>
+
+  <section class="wh relative overflow-hidden bg-[#f3f8fd]">
+    <div class="pointer-events-none absolute -right-60 -top-60 size-[50rem] rounded-full bg-cyan/10 blur-3xl" aria-hidden="true"></div>
+    <div class="container-site relative grid min-h-[calc(100vh-7rem)] items-center gap-10 py-12 lg:grid-cols-[.8fr_1.4fr]">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-ui text-[13px] font-semibold shadow-sm ring-1 ring-line"><span class="size-2 rounded-full bg-green puls"></span>Actualizat zilnic de echipa SMART</p>
+        <h1 class="mt-6 text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-navy sm:text-[3.6rem]"><span class="text-blue" data-numara={active.length}>{active.length}</span> de finanțări active în România</h1>
+        <p class="mt-5 max-w-md text-[1.15rem] leading-relaxed text-ink/80">Alege regiunea ta pe hartă și vezi pe loc apelurile la care te poți înscrie. Te ajutăm de la idee până la proiect implementat.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button type="button" id="buton-national" aria-pressed="false" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-ui text-[14.5px] font-bold text-navy ring-1 ring-line transition-all hover:ring-blue aria-pressed:bg-navy aria-pressed:text-white">
+            <span class="size-2.5 rounded-full bg-cyan"></span>{nationale.length} apeluri naționale
+          </button>
+          <a href={url(linkuriExterne.programare)} class="inline-flex items-center rounded-full bg-green px-6 py-3 font-ui text-[14.5px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-green-dark">Programează o consultanță</a>
+        </div>
+        <div class="mt-10 flex items-center gap-3 font-ui text-[12.5px] text-muted" aria-hidden="true">
+          <span>Mai puține apeluri</span><span class="h-2.5 w-32 rounded-full bg-gradient-to-r from-[#d7e9f6] to-blue"></span><span>Mai multe</span>
+        </div>
+      </div>
+
+      <div class="relative">
+        <svg id="harta" viewBox={viewBoxHarta} class="w-full overflow-visible" role="img" aria-label="Harta României pe regiuni de dezvoltare, cu numărul de apeluri active">
+          <g>
+            {regiuni.map((r, i) => (
+              <path d={regiuniHarta[r.id]} data-regiune={r.id} class="regiune umple" style={`fill:${culoare(r.lista.length)};animation-delay:${0.6 + i * 0.12}s`} stroke="#fff" stroke-width="2.5" tabindex="0" role="button" aria-label={`${r.nume}: ${r.lista.length} apeluri active`} />
+            ))}
+          </g>
+          <g class="pointer-events-none" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8">
+            {judeteHarta.map((d) => <path d={d} />)}
+          </g>
+          <g class="pointer-events-none" fill="none" stroke="#0c1239" stroke-opacity=".5" stroke-width="1.2">
+            {regiuni.map((r) => <path d={regiuniHarta[r.id]} class="contur" />)}
+          </g>
+          <g id="etichete" class="pointer-events-none font-ui"></g>
+          {birouri.map((b) => (
+            <g class="pointer-events-none" transform={`translate(${b.x} ${b.y})`}>
+              <circle r="9" fill="#36b04a" class="puls-birou" />
+              <circle r="6" fill="#36b04a" stroke="#fff" stroke-width="2.5" />
+              <text x="12" y="-10" class="font-ui" font-size="15" font-weight="700" fill="#0c1239" paint-order="stroke" stroke="#fff" stroke-width="4">SMART {b.oras}</text>
+            </g>
+          ))}
+        </svg>
+        <div id="eticheta-hover" class="pointer-events-none absolute left-0 top-0 hidden rounded-xl bg-navy px-4 py-3 text-white shadow-xl"></div>
+      </div>
+    </div>
+
+    <!-- Panoul cu apelurile regiunii -->
+    <div id="panou" class="invisible fixed inset-y-0 right-0 z-50 w-full max-w-md translate-x-full overflow-y-auto bg-white shadow-[-30px_0_60px_-30px_rgba(12,18,57,.5)] transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)]" aria-hidden="true">
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-white/95 p-6 backdrop-blur">
+        <div><p id="panou-sub" class="font-ui text-[13px] font-semibold text-muted"></p><h2 id="panou-titlu" class="mt-1 text-[1.6rem] font-extrabold text-navy"></h2></div>
+        <button type="button" id="panou-inchide" class="grid size-10 shrink-0 place-items-center rounded-full ring-1 ring-line hover:bg-panel" aria-label="Închide"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+      </div>
+      <ul id="panou-lista" class="space-y-3 p-6"></ul>
+      <div class="p-6 pt-0"><a href={url('/finantari')} class="flex justify-center rounded-full bg-blue px-6 py-3.5 font-ui text-[14.5px] font-bold text-white hover:bg-blue-deep">Toate finanțările active</a></div>
+    </div>
+    <div id="fundal-panou" class="fixed inset-0 z-40 hidden bg-navy/30 backdrop-blur-[2px]"></div>
+  </section>
+
+<script define:vars={{ date, nume: { ...numeRegiuni, national: 'Apeluri naționale' }, baza: url('/finantari/') }}>
+  const harta = document.getElementById('harta');
+  const etichete = document.getElementById('etichete');
+  const hover = document.getElementById('eticheta-hover');
+  const panou = document.getElementById('panou');
+  const fundal = document.getElementById('fundal-panou');
+  const regiuni = [...harta.querySelectorAll('.regiune')];
+  const ns = 'http://www.w3.org/2000/svg';
+
+  // Numărul de apeluri în mijlocul fiecărei regiuni
+  regiuni.forEach((p, i) => {
+    const b = p.getBBox(); const n = date[p.dataset.regiune].length;
+    if (!n) return;
+    const muta = { 'sud-muntenia': [-70, -10], 'sud-est': [25, 10], 'nord-est': [0, 10] }[p.dataset.regiune] || [0, 0];
+    const g = document.createElementNS(ns, 'g'); g.setAttribute('transform', `translate(${b.x + b.width / 2 + muta[0]} ${b.y + b.height / 2 + muta[1]})`);
+    g.innerHTML = `<text text-anchor="middle" y="6" font-size="30" font-weight="800" fill="${n / 12 > .55 ? '#fff' : '#0c1239'}" opacity="0">${n}<animate attributeName="opacity" from="0" to="1" begin="${1.4 + i * .12}s" dur=".5s" fill="freeze"/></text>`;
+    etichete.append(g);
+  });
+
+  const zile = (t) => { if (!t) return 'Depunere continuă'; const z = Math.round((new Date(t + 'T23:59:59') - new Date()) / 864e5); return z <= 0 ? 'Ultima zi' : z === 1 ? 'Mâine' : `${z} zile`; };
+  let ascunde;
+  function deschide(id) {
+    clearTimeout(ascunde);
+    const lista = date[id] || [];
+    regiuni.forEach((r) => { r.classList.toggle('activa', r.dataset.regiune === id); r.classList.toggle('estompata', id !== 'national' && r.dataset.regiune !== id); });
+    document.getElementById('panou-titlu').textContent = nume[id];
+    document.getElementById('panou-sub').textContent = `${lista.length} apeluri active${id === 'national' ? ', valabile în toată țara' : ' în regiune'}`;
+    const ul = document.getElementById('panou-lista');
+    ul.innerHTML = lista.map((a) => `<li><a href="${baza}${a.id}/" class="group flex gap-4 rounded-2xl p-2 ring-1 ring-line transition-all hover:-translate-y-0.5 hover:ring-blue"><img src="${a.img}" alt="" class="size-20 shrink-0 rounded-xl object-cover"><span class="min-w-0 py-1"><span class="block font-ui text-[12px] font-semibold text-blue">${a.program} · ${zile(a.termen)}</span><span class="mt-1 line-clamp-2 block text-[14.5px] font-bold leading-snug text-ink group-hover:text-blue">${a.titlu}</span>${a.suma ? `<span class="mt-1 line-clamp-1 block font-ui text-[12.5px] text-muted">${a.suma}</span>` : ''}</span></a></li>`).join('') || '<li class="text-muted">Nu sunt apeluri active aici acum. Vezi apelurile naționale.</li>';
+    [...ul.children].forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateX(30px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: 120 + i * 50, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' }));
+    panou.classList.remove('translate-x-full', 'invisible'); panou.setAttribute('aria-hidden', 'false'); fundal.classList.remove('hidden');
+  }
+  function inchide() {
+    panou.classList.add('translate-x-full'); ascunde = setTimeout(() => panou.classList.add('invisible'), 500); panou.setAttribute('aria-hidden', 'true'); fundal.classList.add('hidden');
+    regiuni.forEach((r) => r.classList.remove('activa', 'estompata'));
+  }
+  regiuni.forEach((r) => {
+    r.addEventListener('click', () => deschide(r.dataset.regiune));
+    r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); deschide(r.dataset.regiune); } });
+    r.addEventListener('pointermove', (e) => {
+      const box = harta.parentElement.getBoundingClientRect(); const id = r.dataset.regiune; const n = date[id].length;
+      hover.innerHTML = `<span class="block font-ui text-[12px] text-white/70">Regiunea</span><span class="block text-[17px] font-bold">${nume[id]}</span><span class="block font-ui text-[13px] text-cyan">${n} apeluri active · clic pentru listă</span>`;
+      hover.style.transform = `translate(${e.clientX - box.left + 16}px, ${e.clientY - box.top + 16}px)`; hover.classList.remove('hidden');
+    });
+    r.addEventListener('pointerleave', () => hover.classList.add('hidden'));
+  });
+  document.getElementById('panou-inchide').addEventListener('click', inchide);
+  fundal.addEventListener('click', inchide);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') inchide(); });
+  const btnNat = document.getElementById('buton-national');
+  btnNat.addEventListener('mouseenter', () => harta.classList.add('national'));
+  btnNat.addEventListener('mouseleave', () => harta.classList.remove('national'));
+  btnNat.addEventListener('click', () => deschide('national'));
+</script>

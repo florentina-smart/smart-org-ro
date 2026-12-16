@@ -1,0 +1,233 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ZileScript from '../components/ZileScript.astro';
+import ApeluriStiva from '../components/acasa/ApeluriStiva.astro';
+import HartaHero from '../components/wow/HartaHero.astro';
+import Intrebare from '../components/wow/Intrebare.astro';
+import Scene from '../components/wow/Scene.astro';
+import SceneScript from '../components/wow/SceneScript.astro';
+import Testimoniale from '../components/Testimoniale.astro';
+import { getFinantari, titluScurt, type Slide } from '../lib/finantari';
+import { imagineApel } from '../lib/imagini-finantari';
+import { simplu } from '../lib/text';
+import { linkuriExterne, contact } from '../data/site';
+import { echipa, parteneri } from '../data/echipa';
+import { imaginePresedinte, parteneriAcasa, caseteSmart } from '../data/acasa';
+import { url } from '../lib/site';
+import CardNoutate from '../components/CardNoutate.astro';
+import SectiuneAntet from '../components/SectiuneAntet.astro';
+import { getMedia } from '../lib/media';
+
+const { apeluri } = await getFinantari();
+const azi = new Date().toISOString().slice(0, 10);
+const active = apeluri.filter((a) => !a.termen || a.termen >= azi);
+
+const servicii = (await getCollection('servicii')).sort((a, b) => a.data.ordine - b.data.ordine);
+const proiecte = (await getCollection('proiecte')).sort((a, b) => a.data.ordine - b.data.ordine);
+const inDerulare = proiecte.filter((p) => p.data.stare === 'in-derulare');
+// Pe prima pagină: un proiect principal (primul în derulare) și o listă cu următoarele patru
+const [principal, ...restul] = [...inDerulare, ...proiecte.filter((p) => p.data.stare === 'finalizat')];
+const lista = restul.slice(0, 4);
+const eticheta = (p: (typeof proiecte)[number]) => (p.data.stare === 'in-derulare' ? 'În derulare' : 'Finalizat');
+const noutati = (await getMedia()).slice(0, 3);
+const logoBanda = [...new Set([...parteneriAcasa, ...parteneri])];
+
+// Fotografiile din prima vedere: câte un apel activ din programe diferite, cu termen în cel puțin 7 zile, apoi proiectele SMART
+const peste7 = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+const programeVazute = new Set<string>();
+const slideuri: Slide[] = active
+  .filter((a) => !a.termen || a.termen >= peste7)
+  .filter((a) => (programeVazute.has(a.program) ? false : (programeVazute.add(a.program), true)))
+  .slice(0, 6)
+  .map((a) => ({
+    eticheta: [a.program, a.regiune?.replace(/ · /g, ', ')].filter(Boolean).join(', '),
+    titlu: titluScurt(simplu(a.titlu)),
+    text: simplu(a.suma),
+    imagine: imagineApel(a),
+    link: `/finantari/${a.id}`,
+    buton: 'Informații și înscriere',
+    termen: a.termen,
+  }));
+const proiectFoto = inDerulare.find((p) => p.data.imagine) ?? proiecte.find((p) => p.data.imagine);
+slideuri.push({
+  eticheta: 'Pentru sprijinirea comunității',
+  titlu: 'Proiecte SMART: afaceri și oameni de succes',
+  text: `${inDerulare.length} proiecte în derulare, ${proiecte.length} implementate`,
+  imagine: proiectFoto?.data.imagine ?? '',
+  link: '/proiecte',
+  buton: 'Descoperă proiectele',
+});
+
+// Cifrele de experiență (provizorii, de actualizat de echipa SMART)
+const cifre = [
+  { n: 20, plus: '+', text: 'ani de experiență în fonduri nerambursabile' },
+  { n: 400, plus: '+', text: 'proiecte scrise pentru clienți' },
+  { n: proiecte.length, plus: '', text: 'proiecte proprii implementate de asociație' },
+  { n: echipa.length, plus: '', text: 'specialiști în echipa SMART' },
+];
+const poze = active.slice(0, 12).map((a) => url(imagineApel(a)));
+const iconCasete: Record<string, string> = {
+  chat: 'M4 5h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3v-3a3 3 0 0 1-1-2V8a3 3 0 0 1 0-3Zm16 4h0a3 3 0 0 1 2 3v5a2 2 0 0 1-1 2v3l-3-2h-5',
+  euro: 'M17 6.5A7 7 0 1 0 17 17.5M4 10h10M4 14h10',
+  stea: 'm12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z',
+};
+---
+<Base titlu="Acasă (variantă nouă)" descriere="Varianta nouă a primei pagini SMART, pentru comparație.">
+  <style is:global>
+    /* Același limbaj vizual în toată pagina: titluri mari bleumarin, colțuri rotunjite, butoane rotunde */
+    .pn .titlu-sectiune { color: #0c1239; font-weight: 800; letter-spacing: -.02em; font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.08; }
+    .pn .titlu-sectiune.linie::after { display: none; }
+    .pn .card-smart, .pn .carte-stiva { border-radius: 20px; }
+    .pn .carte-stiva > div > div:last-child > p:first-child { background: #fff; color: #0c1239; border-bottom: 1px solid #e1e6ee; }
+    .pn [class*="btn"] { border-radius: 999px; }
+    .pn #finantari-active { background: #f3f8fd; }
+  </style>
+  <div class="pn">
+  <!-- 1. Harta finanțărilor -->
+  <HartaHero active={active} />
+
+  <!-- 2. Cele trei casete SMART -->
+  <section class="relative bg-[#f3f8fd] pb-16">
+    <div class="container-site">
+      <ul class="grid gap-4 md:grid-cols-3">
+        {caseteSmart.map((c) => (
+          <li>
+            <a href={url(c.link)} class="group flex h-full items-start gap-4 rounded-[20px] bg-white p-6 shadow-[0_16px_40px_-28px_rgba(12,18,57,.5)] ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-blue">
+              <span class="grid size-12 shrink-0 place-items-center rounded-full bg-sky text-blue transition-colors group-hover:bg-blue group-hover:text-white"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconCasete[c.icon]} /></svg></span>
+              <span><span class="block font-ui text-[16px] font-bold text-navy">{c.titlu}</span><span class="mt-1 block text-[14.5px] text-muted">{c.text}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Ce vrei să finanțezi? -->
+  <Intrebare active={active} />
+
+  <!-- 4. Finanțări active: casetele glisante -->
+  <ApeluriStiva apeluri={active.filter((a) => a.termen).slice(0, 5)} active={active} />
+
+  <!-- 5. Experiența în cifre (scenă la derulare) -->
+  <Scene tip="cifre" poze={poze.slice(4)} activeN={active.length} />
+
+  <!-- 6. De la idee la proiect implementat (pași pe orizontală) -->
+  <Scene tip="pasi" poze={poze} activeN={active.length} />
+
+  <!-- 7. Servicii SMART -->
+  <section class="py-24">
+    <div class="container-site">
+      <SectiuneAntet titlu="Servicii SMART" text="De la prima idee până la ultima cerere de plată, sub același acoperiș." link="/servicii" linkText="Toate serviciile" />
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {servicii.map((s, i) => (
+          <li data-reveal style={`--d:${i * 90}ms`}>
+            <a href={url(`/servicii/${s.id}`)} class="card-smart group flex h-full flex-col">
+              <div class="overflow-hidden"><img src={url(s.data.imagine)} alt="" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-[1.15rem] font-bold leading-snug text-ink transition-colors group-hover:text-blue">{s.data.titlu}</h3>
+                <p class="mt-2.5 text-[15px] leading-relaxed">{s.data.rezumat}</p>
+                <span class="mt-auto inline-flex items-center gap-2 pt-5 font-ui text-[14px] font-bold text-blue">Detalii<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Proiecte SMART -->
+  <section class="bg-panel py-24">
+    <div class="container-site">
+      <SectiuneAntet titlu="Proiecte SMART" text={`Pentru sprijinirea comunității, ca să dezvoltăm afaceri și oameni de succes. ${inDerulare.length} proiecte în implementare acum.`} link="/proiecte" linkText={`Toate cele ${proiecte.length} de proiecte`} />
+      <div class="mt-12 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+        <a href={url(`/proiecte/${principal.id}`)} class="card-smart group flex flex-col" data-reveal>
+          <div class="relative overflow-hidden">
+            <img src={url(principal.data.imagine ?? '')} alt="" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <span class="chip absolute left-4 top-4 bg-cyan text-white">{eticheta(principal)}</span>
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            {principal.data.program && <p class="font-ui text-[13px] font-semibold text-muted">{principal.data.program}</p>}
+            <h3 class="mt-2 text-[1.45rem] font-bold leading-tight text-ink transition-colors group-hover:text-blue sm:text-[1.7rem]">{principal.data.titlu}</h3>
+            {principal.data.rezumat && <p class="mt-3 text-[16px] leading-relaxed">{principal.data.rezumat}</p>}
+            <dl class="mt-5 flex flex-wrap gap-x-10 gap-y-3">
+              {principal.data.valoare && <div><dt class="font-ui text-[12px] font-bold text-muted">Valoare</dt><dd class="mt-1 font-ui text-[15px] font-bold text-blue">{principal.data.valoare.split(' (')[0]}</dd></div>}
+              {principal.data.perioada && <div><dt class="font-ui text-[12px] font-bold text-muted">Perioadă</dt><dd class="mt-1 font-ui text-[15px] font-semibold text-ink">{principal.data.perioada}</dd></div>}
+            </dl>
+            <span class="mt-auto inline-flex items-center gap-2 pt-6 font-ui text-[14px] font-bold text-blue">Detalii proiect<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span>
+          </div>
+        </a>
+        <ul class="grid gap-4" data-reveal style="--d:120ms">
+          {lista.map((p) => (
+            <li>
+              <a href={url(`/proiecte/${p.id}`)} class="card-smart group grid h-full grid-cols-[110px_1fr] items-center gap-4 p-3 sm:grid-cols-[132px_1fr]">
+                <span class="block overflow-hidden rounded-[8px]"><img src={url(p.data.imagine ?? '')} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-110" /></span>
+                <span class="min-w-0 pr-2">
+                  <span class:list={['chip', p.data.stare === 'in-derulare' ? 'bg-sky text-blue' : 'bg-panel text-muted']}>{eticheta(p)}</span>
+                  <span class="mt-2 line-clamp-3 block font-semibold leading-snug text-ink transition-colors group-hover:text-blue">{p.data.titlu}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="mt-8 flex flex-col items-start gap-5 rounded-[12px] border border-line bg-white p-7 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+        <div>
+          <p class="text-[1.2rem] font-bold leading-snug text-ink">Pregătești un proiect asemănător?</p>
+          <p class="mt-1">Echipa care a implementat proiectele SMART te poate ajuta de la idee până la ultima cerere de plată.</p>
+        </div>
+        <a href={url(linkuriExterne.programare)} class="btn-green shrink-0 px-6 py-3.5">Programează o sesiune de consultanță</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Misiunea SMART -->
+  <section class="py-24">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <img src={url(imaginePresedinte)} alt="Iulian Cazacu, președintele Asociației Centrul de Dezvoltare SMART" loading="lazy" class="w-full max-w-[520px] rounded-[12px]" data-reveal />
+      <div>
+        <SectiuneAntet titlu="Misiunea SMART" text="Sprijinirea comunității și succesul în afaceri merg mână în mână." />
+        <p class="mt-5 text-[17px] leading-relaxed" data-reveal>Pe lângă ajutorul pentru obținerea finanțărilor nerambursabile și programele de dezvoltare personală și profesională, oferim mentorat, consultanță pentru planul de afaceri și suport juridic specific pentru proiectele cu fonduri europene. Prin proiectele noastre, vrem să arătăm că este posibil să câștigi și să ajuți în același timp.</p>
+        <p class="mt-7 font-ui text-lg font-bold text-ink" data-reveal>Iulian Cazacu</p>
+        <p class="text-[15px] font-semibold text-blue" data-reveal>Președinte al Asociației Centrul de Dezvoltare SMART</p>
+        <div class="mt-7 flex flex-wrap gap-3" data-reveal>
+          <a href={url('/asociatia')} class="btn-blue">Despre asociație</a>
+          <a href={url('/echipa')} class="btn-ghost">Cunoaște echipa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Noutăți -->
+  <section class="bg-panel py-24">
+    <div class="container-site">
+      <SectiuneAntet titlu="Noutăți" text="Comunicatele asociației și cele mai importante schimbări din apelurile de finanțare." link="/media" linkText="Toate noutățile" />
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {noutati.map((n, i) => <li data-reveal style={`--d:${i * 90}ms`}><CardNoutate n={n} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. Ce spun clienții și partenerii noștri -->
+  <section class="py-24" aria-label="Ce spun clienții și partenerii noștri">
+    <div class="container-site">
+      <SectiuneAntet titlu="Ce spun clienții și partenerii noștri" />
+      <div class="mt-12"><Testimoniale inclus /></div>
+      <p class="mt-16 border-t border-line pt-10 font-ui text-[13px] font-semibold text-muted">Parteneri SMART</p>
+    </div>
+    <div class="relative mt-6 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+      <ul class="marquee flex w-max items-center gap-14">
+        {[...logoBanda, ...logoBanda].map((l, i) => (
+          <li aria-hidden={i >= logoBanda.length ? 'true' : undefined}><img src={url(l)} alt={i < logoBanda.length ? 'Logo partener SMART' : ''} loading="lazy" class="h-14 w-auto max-w-[150px] object-contain grayscale transition-all duration-300 hover:grayscale-0" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 12. Final: cercul albastru -->
+  <Scene tip="final" poze={poze} activeN={active.length} />
+
+  </div>
+  <SceneScript />
+  <ZileScript />
+</Base>

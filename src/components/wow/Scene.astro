@@ -1,0 +1,63 @@
+---
+// Scenele care stau pe ecran cât derulezi (cifra 400+, pașii pe orizontală, cercul final).
+// `tip` alege scena; scriptul de la final dă fiecărei scene --p, de la 0 la 1, după derulare.
+import { linkuriExterne } from '../../data/site';
+import { url } from '../../lib/site';
+interface Props { tip: 'cifre' | 'pasi' | 'final'; poze: string[]; activeN: number }
+const { tip, poze, activeN } = Astro.props;
+const pasi = [
+  { n: '01', titlu: 'Alegi finanțarea', text: `Urmărim zilnic ${activeN} de apeluri active și îți arătăm ce ți se potrivește.` },
+  { n: '02', titlu: 'Analizăm eligibilitatea', text: 'Un consultant SMART verifică firma sau instituția ta și îți spune unde te încadrezi.' },
+  { n: '03', titlu: 'Scriem proiectul', text: 'Plan de afaceri, cerere de finanțare și dosar complet, cu experiența a peste 400 de proiecte scrise.' },
+  { n: '04', titlu: 'Te însoțim la implementare', text: 'Management de proiect și consiliere juridică, până la ultima cerere de plată.' },
+];
+const mozaic = [[6, 14, 13], [78, 10, 15], [14, 66, 11], [70, 64, 14], [30, 3, 9], [88, 40, 9], [2, 40, 8], [40, 78, 10]];
+---
+{tip === 'cifre' && (
+  <section class="scena relative" style="height:200vh" data-scena aria-label="Experiența SMART în cifre">
+    <div class="lipit grid place-items-center bg-[#f3f8fd]">
+      {mozaic.map(([x, y, w], i) => poze[i] && (
+        <img src={poze[i]} alt="" class="foto-moz absolute rounded-[18px] object-cover shadow-xl" style={`left:${x}%;top:${y}%;width:${w}vw;aspect-ratio:1;--v:${(i % 2 ? -1 : 1) * (120 + i * 30)}`} />
+      ))}
+      <div class="relative z-10 text-center">
+        <p class="cifra font-ui text-[26vw] font-extrabold leading-none tracking-tighter text-navy sm:text-[17vw]">400<span class="text-cyan">+</span></p>
+        <p class="mt-2 font-ui text-[1.3rem] font-bold text-blue sm:text-[1.6rem]">proiecte scrise pentru clienți</p>
+        <p class="mx-auto mt-6 inline-flex flex-wrap justify-center gap-x-8 gap-y-2 rounded-full bg-white/90 px-6 py-3 font-ui text-[15px] font-semibold text-navy shadow-lg backdrop-blur">
+          <span><b class="text-blue">20+</b> ani de experiență</span><span><b class="text-blue">42</b> proiecte proprii</span><span><b class="text-blue">19</b> specialiști</span>
+        </p>
+      </div>
+    </div>
+  </section>
+)}
+{tip === 'pasi' && (
+  <section class="scena relative" style="height:300vh" data-scena data-orizontal>
+    <div class="lipit flex flex-col justify-center bg-white">
+      <div class="container-site"><h2 class="text-[2.2rem] font-extrabold leading-tight tracking-tight text-navy sm:text-[3rem]">De la idee la proiect implementat</h2></div>
+      <div class="banda mt-10 flex w-max gap-6 pl-[max(1.25rem,calc((100vw-76rem)/2+2rem))] pr-8">
+        {pasi.map((p, i) => (
+          <article class="relative flex h-[56vh] max-h-[480px] w-[78vw] max-w-[560px] flex-col justify-end overflow-hidden rounded-[28px] bg-navy p-8 text-white shadow-2xl">
+            <img src={poze[i]} alt="" loading="lazy" class="absolute inset-0 size-full object-cover opacity-55" />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent"></div>
+            <p class="relative font-ui text-[5rem] font-extrabold leading-none text-cyan/90">{p.n}</p>
+            <h3 class="relative mt-2 text-[1.8rem] font-bold text-white">{p.titlu}</h3>
+            <p class="relative mt-2 max-w-[40ch] text-[16px] text-white/85">{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+{tip === 'final' && (
+  <section class="scena relative -mb-24" style="height:180vh" data-scena>
+    <div class="lipit grid place-items-center bg-white">
+      <div class="cerc absolute inset-0 bg-blue"></div>
+      <div class="relative px-6 text-center text-white">
+        <p class="mx-auto max-w-[16ch] text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-[4rem]">Fii cu un pas mai aproape de finanțare</p>
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
+          <a href={url(linkuriExterne.programare)} class="rounded-full bg-green px-7 py-4 font-ui text-[15px] font-bold text-white transition-transform hover:-translate-y-0.5">Programează o consultanță</a>
+          <a href={url(linkuriExterne.informatiiFinantari)} class="rounded-full bg-white px-7 py-4 font-ui text-[15px] font-bold text-blue transition-transform hover:-translate-y-0.5">Informații și înscriere</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

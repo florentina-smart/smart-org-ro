@@ -1,0 +1,26 @@
+---
+// Stilurile și scriptul comune scenelor (se pun o singură dată pe pagină).
+---
+<style is:global>
+  .lipit { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .cifra { transform: scale(calc(.55 + var(--p, 1) * .7)); }
+  .foto-moz { transform: translateY(calc((var(--p, .5) - .5) * var(--v) * 1px)) scale(calc(.8 + var(--p, 1) * .35)); opacity: calc(.2 + var(--p, 1) * 1.6); }
+  .banda { transform: translateX(calc(var(--p, 0) * -1 * (var(--lat, 100vw) - 100vw + 8rem))); }
+  .cerc { clip-path: circle(calc(var(--p, 1) * 150%) at 50% 55%); }
+  @media (prefers-reduced-motion: reduce) { .cifra, .foto-moz { transform: none; opacity: 1; } .cerc { clip-path: none; } [data-scena] { height: auto !important; } .lipit { position: static; height: auto; min-height: 100vh; padding: 4rem 0; } .banda { transform: none; width: auto; overflow-x: auto; } }
+</style>
+<script>
+  const scene = [...document.querySelectorAll<HTMLElement>('[data-scena]')];
+  const faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function actualizeaza() {
+    for (const s of scene) {
+      const r = s.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      s.style.setProperty('--p', faraMiscare ? '1' : p.toFixed(4));
+      if (s.dataset.orizontal !== undefined) s.style.setProperty('--lat', `${s.querySelector<HTMLElement>('.banda')!.scrollWidth}px`);
+    }
+  }
+  addEventListener('scroll', () => requestAnimationFrame(actualizeaza), { passive: true });
+  addEventListener('resize', actualizeaza);
+  actualizeaza();
+</script>

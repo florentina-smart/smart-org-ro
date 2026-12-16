@@ -1,0 +1,89 @@
+---
+// PROBĂ WOW 3 – „Ce vrei să finanțezi?”: prima vedere e o întrebare. La fiecare răspuns,
+// pagina se reorganizează pe loc: câte apeluri se potrivesc, cele mai apropiate și serviciul potrivit.
+import { titluScurt } from '../../lib/finantari';
+import { imagineApel } from '../../lib/imagini-finantari';
+import { simplu } from '../../lib/text';
+import { teme, temeApel } from '../../lib/wow';
+import { linkuriExterne } from '../../data/site';
+import { url } from '../../lib/site';
+
+import type { Apel } from '../../lib/finantari';
+interface Props { active: Apel[] }
+const { active } = Astro.props;
+const servicii: Record<string, { titlu: string; link: string }> = {
+  afacere: { titlu: 'Plan de afaceri și cerere de finanțare', link: '/servicii/consultanta-fonduri-europene' },
+  digital: { titlu: 'Consultanță fonduri europene și securitate cibernetică', link: '/servicii/securitate-cibernetica' },
+  energie: { titlu: 'Consultanță fonduri europene și amprenta de carbon', link: '/servicii/amprenta-de-carbon' },
+  rural: { titlu: 'Consultanță pentru fermieri și mediul rural', link: '/servicii/consultanta-fonduri-europene' },
+  comunitate: { titlu: 'Proiecte sociale și de educație, cu experiența proiectelor SMART', link: '/proiecte' },
+  inovare: { titlu: 'Consultanță fonduri europene și consiliere juridică', link: '/servicii/consiliere-juridica-finantari' },
+};
+const date = Object.fromEntries(teme.map((t) => [t.id, active.filter((a) => temeApel(a).includes(t.id)).map((a) => ({ id: a.id, titlu: titluScurt(simplu(a.titlu)), program: a.program, regiune: a.regiune ?? '', termen: a.termen, img: url(imagineApel(a)), suma: simplu(a.suma ?? '') }))]));
+---
+  <style is:global>
+    .wi .optiune { transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .25s, color .25s, box-shadow .25s; }
+    .wi .optiune:hover { transform: translateY(-4px) rotate(-1deg); }
+    .wi .optiune[aria-pressed="true"] { background: #0c1239; color: #fff; box-shadow: 0 20px 40px -20px rgba(12,18,57,.7); }
+    .wi .optiune[aria-pressed="true"] .ic { background: #00baff; color: #fff; }
+    .wi .intrebare { transition: font-size .6s cubic-bezier(.2,.8,.2,1), margin .6s; }
+    .wi.ales .intrebare { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+    .wi .rezultat { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s cubic-bezier(.2,.8,.2,1); }
+    .wi.ales .rezultat { grid-template-rows: 1fr; }
+  </style>
+
+  <section class="wi relative overflow-hidden bg-white">
+    <div class="pointer-events-none absolute -left-40 -top-40 size-[40rem] rounded-full bg-cyan/10 blur-3xl" aria-hidden="true"></div>
+    <div class="container-site relative py-24">
+      <p class="font-ui text-[15px] font-bold text-blue">Spune-ne ce ai în plan</p>
+      <h2 class="intrebare mt-4 max-w-[14ch] text-[2.8rem] font-extrabold leading-[1.02] tracking-tight text-navy sm:text-[4rem] lg:text-[4.6rem]">Ce vrei să finanțezi?</h2>
+      <div class="mt-10 flex flex-wrap gap-3" role="group" aria-label="Alege un răspuns">
+        {teme.map((t, i) => (
+          <button type="button" data-tema={t.id} aria-pressed="false" class="optiune inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-2.5 pr-6 font-ui text-[16px] font-bold text-navy shadow-[0_14px_30px_-20px_rgba(12,18,57,.5)] ring-1 ring-line sm:text-[18px]" style={`animation: apare .6s ${0.2 + i * 0.08}s both cubic-bezier(.2,.8,.2,1)`}>
+            <span class="ic grid size-11 place-items-center rounded-full bg-sky text-blue transition-colors"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={t.icon} /></svg></span>
+            {t.titlu}
+          </button>
+        ))}
+        <a href={url(linkuriExterne.programare)} class="optiune inline-flex items-center rounded-full bg-green px-6 py-3.5 font-ui text-[16px] font-bold text-white sm:text-[18px]" style="animation: apare .6s .8s both cubic-bezier(.2,.8,.2,1)">Nu știu încă, vreau să vorbesc cu cineva</a>
+      </div>
+
+      <!-- Răspunsul: apare sub întrebare -->
+      <div class="rezultat" aria-live="polite">
+        <div class="overflow-hidden">
+          <div class="mt-14 grid gap-8 lg:grid-cols-[.7fr_1.6fr]">
+            <div>
+              <p class="font-ui text-[15px] font-semibold text-muted">Apeluri active pentru tine</p>
+              <p id="numar" class="font-ui text-[6rem] font-extrabold leading-none tracking-tighter text-blue">0</p>
+              <p class="mt-4 text-[16px] text-ink/80">Te poate ajuta: <a id="serviciu" class="font-bold text-blue underline underline-offset-4" href="#"></a></p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a id="toate" href={url('/finantari')} class="rounded-full bg-navy px-6 py-3.5 font-ui text-[14.5px] font-bold text-white hover:bg-blue">Vezi toate</a>
+                <a href={url(linkuriExterne.informatiiFinantari)} class="rounded-full bg-white px-6 py-3.5 font-ui text-[14.5px] font-bold text-navy ring-1 ring-line hover:ring-blue">Informații și înscriere</a>
+              </div>
+            </div>
+            <ul id="carduri" class="grid gap-4 sm:grid-cols-3"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<style is:global>@keyframes apare { from { opacity: 0; transform: translateY(24px) scale(.96); } }</style>
+<script define:vars={{ date, servicii, baza: url('/finantari/'), bazaSite: url('/') }}>
+  const sectiune = document.querySelector('.wi');
+  const numar = document.getElementById('numar');
+  const carduri = document.getElementById('carduri');
+  const serviciu = document.getElementById('serviciu');
+  const zile = (t) => { if (!t) return 'Depunere continuă'; const z = Math.round((new Date(t + 'T23:59:59') - new Date()) / 864e5); return z <= 0 ? 'Ultima zi' : z === 1 ? 'Mâine' : `${z} zile`; };
+  let anim;
+  document.querySelectorAll('[data-tema]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-tema]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    sectiune.classList.add('ales');
+    const lista = date[b.dataset.tema];
+    // cifra crește până la numărul de apeluri
+    cancelAnimationFrame(anim); const start = performance.now(); const tinta = lista.length;
+    const pas = (t) => { const k = Math.min(1, (t - start) / 700); numar.textContent = String(Math.round(tinta * (1 - Math.pow(1 - k, 3)))); if (k < 1) anim = requestAnimationFrame(pas); };
+    anim = requestAnimationFrame(pas);
+    const s = servicii[b.dataset.tema]; serviciu.textContent = s.titlu; serviciu.href = bazaSite + s.link.replace(/^\//, '');
+    carduri.innerHTML = lista.slice(0, 3).map((a) => `<li><a href="${baza}${a.id}/" class="group block h-full overflow-hidden rounded-[22px] bg-white shadow-[0_24px_50px_-30px_rgba(12,18,57,.55)] ring-1 ring-line transition-transform hover:-translate-y-1"><div class="relative"><img src="${a.img}" alt="" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"><span class="absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 font-ui text-[12px] font-bold text-ink">${zile(a.termen)}</span></div><div class="p-5"><p class="font-ui text-[12px] font-semibold text-blue">${a.program}</p><p class="mt-1 line-clamp-3 font-bold leading-snug text-ink">${a.titlu}</p>${a.suma ? `<p class="mt-2 line-clamp-1 font-ui text-[13px] text-muted">${a.suma}</p>` : ''}</div></a></li>`).join('');
+    [...carduri.children].forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(40px) rotate(2deg)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 150 + i * 90, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+  }));
+</script>
