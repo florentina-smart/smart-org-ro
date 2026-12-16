@@ -1,0 +1,113 @@
+---
+// PROBĂ WOW 2 – „Povestea”: homepage-ul se parcurge ca un film. Fiecare scenă stă pe ecran cât derulezi,
+// iar textul, cifrele și fotografiile se mișcă după derulare.
+import Base from '../layouts/Base.astro';
+import { getFinantari } from '../lib/finantari';
+import { imagineApel } from '../lib/imagini-finantari';
+import { linkuriExterne } from '../data/site';
+import { url } from '../lib/site';
+
+const { apeluri } = await getFinantari();
+const azi = new Date().toISOString().slice(0, 10);
+const active = apeluri.filter((a) => !a.termen || a.termen >= azi);
+const poze = active.slice(0, 10).map((a) => url(imagineApel(a)));
+const fraza = 'De peste 20 de ani transformăm idei în proiecte finanțate, pentru firme, primării, ONG-uri și fermieri din toată România.'.split(' ');
+const pasi = [
+  { n: '01', titlu: 'Alegi finanțarea', text: `Urmărim zilnic ${active.length} de apeluri active și îți arătăm ce ți se potrivește.`, img: poze[1] },
+  { n: '02', titlu: 'Analizăm eligibilitatea', text: 'Un consultant SMART verifică firma sau instituția ta și îți spune unde te încadrezi.', img: poze[2] },
+  { n: '03', titlu: 'Scriem proiectul', text: 'Plan de afaceri, cerere de finanțare și dosar complet, cu experiența a peste 400 de proiecte scrise.', img: poze[3] },
+  { n: '04', titlu: 'Te însoțim la implementare', text: 'Management de proiect și consiliere juridică, până la ultima cerere de plată.', img: poze[4] },
+];
+// poziții pentru fotografiile din jurul cifrei (procente din ecran)
+const mozaic = [[6, 14, 13], [78, 10, 15], [14, 66, 11], [70, 64, 14], [30, 3, 9], [88, 40, 9], [2, 40, 8], [40, 78, 10]];
+---
+<Base titlu="Probă – Povestea SMART" descriere="Probă vizuală pentru noul site SMART.">
+  <style is:global>
+    .wp .scena { position: relative; }
+    .wp .lipit { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .wp .cuvant { opacity: calc(.12 + .88 * clamp(0, (var(--p) * var(--n) - var(--i)) , 1)); transition: opacity .15s linear; }
+    .wp .cifra { transform: scale(calc(.55 + var(--p) * .75)); }
+    .wp .foto-moz { transform: translateY(calc((var(--p) - .5) * var(--v) * 1px)) scale(calc(.8 + var(--p) * .35)); opacity: calc(.2 + var(--p) * 1.6); }
+    .wp .banda { transform: translateX(calc(var(--p) * -1 * (var(--lat) - 100vw + 8rem))); }
+    .wp .cerc { clip-path: circle(calc(var(--p) * 150%) at 50% 55%); }
+    @media (prefers-reduced-motion: reduce) { .wp .cuvant { opacity: 1; } .wp .cifra, .wp .foto-moz { transform: none; opacity: 1; } .wp .cerc { clip-path: none; } }
+  </style>
+
+  <div class="wp">
+    <!-- SCENA 1: fraza care se aprinde cuvânt cu cuvânt -->
+    <section class="scena" style="height:260vh" data-scena>
+      <div class="lipit flex items-center bg-white">
+        <img src={poze[0]} alt="" class="absolute right-[6%] top-[14%] hidden w-[22vw] max-w-[340px] rotate-3 rounded-[24px] object-cover shadow-2xl lg:block" style="aspect-ratio:4/5" />
+        <div class="container-site relative">
+          <p class="font-ui text-[15px] font-bold text-blue">Centrul de Dezvoltare SMART</p>
+          <p class="mt-6 max-w-[17ch] text-[2.4rem] font-extrabold leading-[1.08] tracking-tight text-navy sm:text-[3.6rem] lg:max-w-[20ch] lg:text-[4.4rem]">
+            {fraza.map((c, i) => <span class="cuvant" style={`--i:${i};--n:${fraza.length + 2}`}>{c} </span>)}
+          </p>
+          <p class="mt-10 flex items-center gap-3 font-ui text-[14px] font-semibold text-muted"><span class="grid size-9 animate-bounce place-items-center rounded-full ring-1 ring-line">↓</span>Derulează</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENA 2: cifra care crește, cu fotografiile apelurilor în jur -->
+    <section class="scena" style="height:220vh" data-scena>
+      <div class="lipit grid place-items-center bg-[#f3f8fd]">
+        {mozaic.map(([x, y, w], i) => poze[i + 2] && (
+          <img src={poze[i + 2]} alt="" class="foto-moz absolute rounded-[18px] object-cover shadow-xl" style={`left:${x}%;top:${y}%;width:${w}vw;aspect-ratio:1;--v:${(i % 2 ? -1 : 1) * (120 + i * 30)}`} />
+        ))}
+        <div class="relative text-center">
+          <p class="cifra font-ui text-[26vw] font-extrabold leading-none tracking-tighter text-navy sm:text-[18vw]">400<span class="text-cyan">+</span></p>
+          <p class="mt-2 font-ui text-[1.3rem] font-bold text-blue sm:text-[1.6rem]">proiecte scrise pentru clienți</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENA 3: pașii trec pe orizontală cât derulezi în jos -->
+    <section class="scena" style="height:320vh" data-scena data-orizontal>
+      <div class="lipit flex flex-col justify-center bg-white">
+        <div class="container-site"><h2 class="text-[2.2rem] font-extrabold leading-tight tracking-tight text-navy sm:text-[3rem]">De la idee la proiect implementat</h2></div>
+        <div class="banda mt-10 flex w-max gap-6 pl-[max(1.25rem,calc((100vw-76rem)/2+2rem))] pr-8">
+          {pasi.map((p) => (
+            <article class="relative flex h-[56vh] max-h-[480px] w-[78vw] max-w-[560px] flex-col justify-end overflow-hidden rounded-[28px] bg-navy p-8 text-white shadow-2xl">
+              <img src={p.img} alt="" class="absolute inset-0 size-full object-cover opacity-55" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent"></div>
+              <p class="relative font-ui text-[5rem] font-extrabold leading-none text-cyan/90">{p.n}</p>
+              <h3 class="relative mt-2 text-[1.8rem] font-bold text-white">{p.titlu}</h3>
+              <p class="relative mt-2 max-w-[40ch] text-[16px] text-white/85">{p.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENA 4: cercul albastru se deschide peste ecran -->
+    <section class="scena" style="height:200vh" data-scena>
+      <div class="lipit grid place-items-center bg-white">
+        <div class="cerc absolute inset-0 bg-blue"></div>
+        <div class="relative px-6 text-center text-white">
+          <p class="mx-auto max-w-[16ch] text-[2.4rem] font-extrabold leading-[1.05] tracking-tight sm:text-[4rem]">Fii cu un pas mai aproape de finanțare</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-3">
+            <a href={url(linkuriExterne.programare)} class="rounded-full bg-green px-7 py-4 font-ui text-[15px] font-bold text-white transition-transform hover:-translate-y-0.5">Programează o consultanță</a>
+            <a href={url('/finantari')} class="rounded-full bg-white px-7 py-4 font-ui text-[15px] font-bold text-blue transition-transform hover:-translate-y-0.5">Vezi cele {active.length} finanțări active</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p class="container-site py-8 text-[13px] text-muted">Probă WOW 2, „Povestea”: homepage-ul parcurs ca o succesiune de scene.</p>
+</Base>
+<script>
+  // Fiecare scenă primește --p între 0 și 1, după cât din ea ai derulat
+  const scene = [...document.querySelectorAll<HTMLElement>('[data-scena]')];
+  const faraMiscare = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function actualizeaza() {
+    for (const s of scene) {
+      const r = s.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      s.style.setProperty('--p', faraMiscare ? '1' : p.toFixed(4));
+      if (s.dataset.orizontal !== undefined) { const b = s.querySelector<HTMLElement>('.banda')!; s.style.setProperty('--lat', `${b.scrollWidth}px`); }
+    }
+  }
+  addEventListener('scroll', () => requestAnimationFrame(actualizeaza), { passive: true });
+  addEventListener('resize', actualizeaza);
+  actualizeaza();
+</script>
