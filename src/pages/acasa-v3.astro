@@ -52,7 +52,7 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
     @keyframes apareV3 { to { opacity: 1; transform: none; } }
     .v3 .lipit { position: sticky; top: 8rem; }
     .v3 .rand-serviciu { transition: padding .4s cubic-bezier(.2,.8,.2,1), background-color .3s; }
-    .v3 .rand-serviciu:hover { padding-left: 1.5rem; background: #f3f8fd; }
+    .v3 .rand-serviciu:hover { padding-left: 1.5rem; }
     .v3 .rand-serviciu .poza-serviciu { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(.85); transition: all .45s cubic-bezier(.2,.8,.2,1); }
     .v3 .rand-serviciu:hover .poza-serviciu { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
     .v3 .buton { display: inline-flex; align-items: center; gap: .6rem; border-radius: 999px; padding: 1rem 1.7rem; font-family: var(--font-ui); font-weight: 600; font-size: 15px; transition: transform .25s, background-color .25s; }
@@ -97,18 +97,17 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
           <p class="mt-4 max-w-[32ch] text-[16px] text-muted">Apelurile verificate de echipa SMART care se închid primele.</p>
           <a href={url('/finantari')} class="buton mt-8 bg-blue text-white hover:bg-navy">Toate cele {active.length}<span class="cerc-sageata"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d={sageata}/></svg></span></a>
         </div></div>
-        <ul class="space-y-6">
+        <ul class="border-t border-navy/15">
           {curand.map((a, i) => (
-            <li>
-              <a href={url(`/finantari/${a.id}`)} class="group grid overflow-hidden rounded-[32px] bg-[#0e1430] text-white sm:grid-cols-[1fr_1.1fr]">
-                <div class="relative overflow-hidden"><img src={url(imagineApel(a))} alt="" loading="lazy" class="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-full" />
-                  <span class="termen-badge absolute left-5 top-5 rounded-full bg-white px-3 py-1 font-ui text-[12.5px] font-bold text-ink" data-zile={a.termen}></span></div>
-                <div class="flex flex-col p-7 sm:p-9">
-                  <p class="flex items-center justify-between font-ui text-[12.5px] text-white/60"><span>{a.program}{a.regiune ? `, ${a.regiune}` : ''}</span><span>{String(i + 1).padStart(2, '0')}</span></p>
-                  <h3 class="mt-4 text-[1.45rem] font-semibold leading-snug !text-white">{titluScurt(simplu(a.titlu))}</h3>
-                  {a.suma && <p class="mt-3 font-ui text-[15px] font-semibold text-cyan">{simplu(a.suma)}</p>}
-                  <p class="mt-auto pt-8 font-ui text-[13.5px] text-white/60">Termen: {formatTermen(a.termen!)}</p>
-                  <p class="mt-2 inline-flex items-center gap-2 font-ui text-[14.5px] font-semibold text-white">Informații și înscriere<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></p>
+            <li class="border-b border-navy/15">
+              <a href={url(`/finantari/${a.id}`)} class="group grid gap-6 py-8 sm:grid-cols-[220px_1fr]">
+                <div class="relative overflow-hidden"><img src={url(imagineApel(a))} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span class="termen-badge absolute left-3 top-3 rounded-full bg-white px-2.5 py-0.5 font-ui text-[12px] font-bold text-ink" data-zile={a.termen}></span></div>
+                <div class="flex flex-col">
+                  <p class="flex items-center justify-between font-ui text-[12.5px] text-muted"><span>{a.program}{a.regiune ? `, ${a.regiune}` : ''}</span><span>{String(i + 1).padStart(2, '0')}</span></p>
+                  <h3 class="mt-2 font-ui text-[1.45rem] font-medium leading-snug tracking-tight text-navy transition-colors group-hover:text-blue">{titluScurt(simplu(a.titlu))}</h3>
+                  {a.suma && <p class="mt-2 font-ui text-[15px] font-semibold text-blue">{simplu(a.suma)}</p>}
+                  <p class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 font-ui text-[13.5px] text-muted">Termen: {formatTermen(a.termen!)}<span class="inline-flex items-center gap-2 font-semibold text-navy">Informații și înscriere<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></span></p>
                 </div>
               </a>
             </li>
@@ -125,12 +124,12 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
         <ul class="mt-12 border-t border-navy/15">
           {servicii.map((s, i) => (
             <li class="border-b border-navy/15">
-              <a href={url(`/servicii/${s.id}`)} class="rand-serviciu group relative grid items-center gap-4 rounded-[20px] py-8 sm:grid-cols-[5rem_1.2fr_1fr_auto] sm:py-10">
+              <a href={url(`/servicii/${s.id}`)} class="rand-serviciu group relative grid items-center gap-4 py-8 sm:grid-cols-[5rem_1.2fr_1fr_auto] sm:py-10">
                 <span class="font-ui text-[14px] text-muted">{String(i + 1).padStart(2, '0')}</span>
                 <span class="font-ui text-[1.8rem] font-medium tracking-tight text-navy sm:text-[2.4rem]">{s.data.titlu}</span>
                 <span class="max-w-[40ch] text-[15px] text-muted">{s.data.rezumat}</span>
                 <span class="grid size-12 place-items-center rounded-full ring-1 ring-navy/20 transition-colors group-hover:bg-navy group-hover:text-white"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d={sageata}/></svg></span>
-                <img src={url(s.data.imagine)} alt="" loading="lazy" class="poza-serviciu pointer-events-none absolute left-[58%] top-1/2 z-10 hidden h-40 w-56 rounded-[18px] object-cover shadow-2xl lg:block" />
+                <img src={url(s.data.imagine)} alt="" loading="lazy" class="poza-serviciu pointer-events-none absolute left-[58%] top-1/2 z-10 hidden h-40 w-56 object-cover shadow-2xl lg:block" />
               </a>
             </li>
           ))}
@@ -143,9 +142,9 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
       <div class="container-site">
         <p class="font-ui text-[13px] font-semibold text-muted"><span class="serif text-[3.6rem] leading-none text-blue">03</span> / 05</p>
         <h2 class="mare mt-4 max-w-[16ch] text-[2.4rem] sm:text-[3rem]">De la idee la proiect <span class="serif">implementat</span></h2>
-        <ol class="mt-14 grid gap-px overflow-hidden rounded-[32px] bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {pasi.map(([t, x], i) => (
-            <li class="bg-white p-8">
+            <li class="border-t-2 border-navy pt-6">
               <span class="serif text-[4.2rem] leading-none text-cyan">{i + 1}</span>
               <h3 class="mt-6 font-ui text-[1.2rem] font-semibold tracking-tight text-navy">{t}</h3>
               <p class="mt-2 text-[15px] text-muted">{x}</p>
@@ -167,7 +166,7 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
       <div class="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[max(1.25rem,calc((100vw-76rem)/2+2rem))] pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {inDerulare.map((p) => (
           <a href={url(`/proiecte/${p.id}`)} class="group w-[82vw] max-w-[520px] shrink-0 snap-start">
-            <div class="overflow-hidden rounded-[32px]"><img src={url(p.data.imagine ?? '')} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+            <div class="overflow-hidden"><img src={url(p.data.imagine ?? '')} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
             <p class="mt-5 font-ui text-[12.5px] text-muted">{p.data.program}</p>
             <h3 class="mt-1 font-ui text-[1.35rem] font-semibold leading-snug tracking-tight text-navy">{p.data.titlu}</h3>
           </a>
@@ -222,7 +221,7 @@ const sageata = 'M3 8h10m-4-4 4 4-4 4';
       </div>
     </section>
   </div>
-  <style is:global>.v3-noutati .card-smart { border-radius: 28px; }</style>
+  <style is:global>.v3-noutati .card-smart { border: 0; border-radius: 0; background: transparent; } .v3-noutati .card-smart:hover { transform: none; box-shadow: none; } .v3-noutati .card-smart > div:last-child { padding-left: 0; padding-right: 0; }</style>
   <ZileScript />
 </Base>
 <script>
