@@ -83,32 +83,29 @@ const cifre = [
       --color-panel: #f1f4f7;      /* gri foarte deschis, din aceeași familie cu #69727d */
       --color-sky: #e7f7fe;        /* nuanța foarte deschisă a lui #11b9fb */
     }
-    /* Pe #11b9fb și pe #5cb85c textul alb nu se citește (contrast 2,2 și 2,5), așa că textul devine închis */
-    body:has(#paleta-smart) :is(.btn-cyan, .btn-green, .bg-green, .bg-cyan) { color: #0d1238 !important; }
-    body:has(#paleta-smart) .bg-green .bg-white { background: #0d1238; }
-    /* MAI PUȚIN ALBASTRU: albastrul rămâne pentru siglă, linkuri, butoane și accente.
-       Suprafețele mari sunt albe sau gri foarte deschis, iar titlurile sunt în culoarea închisă. */
+    /* Verdele: aceeași familie cu #5cb85c, cu un pas mai închis (#449d44), ca textul alb să se citească */
+    body:has(#paleta-smart) { --color-green: #449d44; --color-green-dark: #3d8b3d; }
+    body:has(#paleta-smart) :is(.btn-green, .bg-green) { color: #fff !important; }
+    /* Pe albastrul deschis #11b9fb textul alb nu se citește, așa că devine închis */
+    body:has(#paleta-smart) :is(.btn-cyan, .bg-cyan) { color: #0d1238 !important; }
+
+    /* ECHILIBRU: o singură zonă albastră mare (finalul), restul alb și bleu foarte deschis, accente albastre */
     body:has(#paleta-smart) .titlu-sectiune { color: #0d1238; }
     body:has(#paleta-smart) .carte-stiva h3 { color: #0d1238; }
-    /* Bara de sus: gri foarte deschis, cu text gri */
-    body:has(#paleta-smart) .hidden.bg-navy { background: #f1f4f7; color: #69727d; border-bottom: 1px solid #e2e6ea; }
-    body:has(#paleta-smart) .hidden.bg-navy a:hover { color: #017ac0; }
-    body:has(#paleta-smart) .hidden.bg-navy [aria-pressed="false"] { color: #69727d; }
-    /* Prima vedere: fotografia se vede mai bine, cu o umbră închisă ușoară în loc de albastru */
-    body:has(#paleta-smart) section:has(> #slider) .bg-gradient-to-r { background-image: linear-gradient(90deg, rgb(13 18 56 / .82) 0%, rgb(13 18 56 / .5) 55%, rgb(13 18 56 / .1) 100%); }
-    body:has(#paleta-smart) section:has(> #slider) .bg-gradient-to-t { background-image: linear-gradient(0deg, rgb(13 18 56 / .6), transparent); }
-    body:has(#paleta-smart) :is(section:has(> #slider) :is(.erou-text, .backdrop-blur-md)) .text-cyan { color: #a9e6fe; }
-    body:has(#paleta-smart) section:has(> #slider) { background: #f1f4f7; }
-    /* Cardurile cu apeluri: banda de sus devine gri deschis, nu albastră */
-    body:has(#paleta-smart) .carte-stiva p.bg-blue { background: #f1f4f7; color: #69727d; border-bottom: 1px solid #e2e6ea; }
-    /* Secțiunea finală: luminoasă, pe gri foarte deschis */
-    body:has(#paleta-smart) .final-paleta { background: #f1f4f7; color: #0d1238; }
-    body:has(#paleta-smart) .final-paleta .val-desen { color: #11b9fb; }
-    body:has(#paleta-smart) .final-paleta :is(.text-white, .\!text-white) { color: #0d1238 !important; }
-    body:has(#paleta-smart) .final-paleta :is(.text-white\/85, .text-white\/80, .text-white\/75, .text-white\/70) { color: #69727d; }
-    body:has(#paleta-smart) .final-paleta .bg-white\/\[\.07\] { background: #fff; --tw-ring-color: #e2e6ea; }
-    body:has(#paleta-smart) .final-paleta .text-cyan { color: #017ac0; }
-    body:has(#paleta-smart) .final-paleta .card-smart { box-shadow: 0 20px 40px -30px rgb(13 18 56 / .4); }
+    /* Bara de sus: subțire, în închisul SMART */
+    body:has(#paleta-smart) .hidden.bg-navy { background: #0d1238; color: rgb(255 255 255 / .8); }
+    /* Prima vedere: închis în stânga pentru text, apoi o tentă ușoară din albastrul siglei peste fotografie */
+    body:has(#paleta-smart) section:has(> #slider) { background: #fff; }
+    body:has(#paleta-smart) section:has(> #slider) .bg-gradient-to-r { background-image: linear-gradient(90deg, rgb(13 18 56 / .88) 0%, rgb(13 18 56 / .6) 45%, rgb(1 122 192 / .25) 100%); }
+    body:has(#paleta-smart) section:has(> #slider) .bg-gradient-to-t { background-image: linear-gradient(0deg, rgb(13 18 56 / .55), transparent); }
+    body:has(#paleta-smart) :is(section:has(> #slider) :is(.erou-text, .backdrop-blur-md), .hidden.bg-navy) .text-cyan { color: #11b9fb; }
+    /* Fundalurile secțiunilor deschise: bleu foarte deschis (din #11b9fb), nu gri */
+    body:has(#paleta-smart) .bg-panel { background: #eaf6fd; }
+    /* Cardurile cu apeluri: banda de sus în bleu foarte deschis */
+    body:has(#paleta-smart) .carte-stiva p.bg-blue { background: #eaf6fd; color: #017ac0; border-bottom: 1px solid #d4ecfa; }
+    /* Finalul: singura bandă mare albastră, din albastrul siglei spre închis */
+    body:has(#paleta-smart) .final-paleta { background: linear-gradient(135deg, #017ac0 0%, #015c94 100%); }
+    body:has(#paleta-smart) .final-paleta .text-cyan { color: #bfeaff; }
   </style>
   <!-- 1–2. Prima vedere și cele trei casete SMART -->
   <HeroSlider slideuri={slideuri} totalActive={active.length} />
